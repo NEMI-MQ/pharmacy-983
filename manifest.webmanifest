@@ -1,0 +1,17 @@
+{
+ "name": "NEMI — صيدلية 983",
+ "short_name": "NEMI 983",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0A1828",
+ "theme_color": "#0A1828",
+ "icons": [
+  { "src": "/jeddah-training-platform/icon-192.png", "sizes": "192x192", "type": "image/png" },
+  { "src": "/jeddah-training-platform/icon-512.png", "sizes": "512x512", "type": "image/png" },
+  { "src": "/jeddah-training-platform/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+ ]
+}
