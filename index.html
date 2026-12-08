@@ -503,6 +503,12 @@ details.more>summary{list-style:none;cursor:pointer;margin-top:6px}details.more>
 .cpitems.up>div{grid-template-columns:auto 1fr 90px}.cpitems.up input{width:100%;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 1rem var(--f-display);text-align:center}
 .tgimg{width:100%;border-radius:14px;box-shadow:var(--shadow-lg)}
 
+/* ===== 1.3.1: بحث الريفل والترحيل ===== */
+.rfsearch{position:relative;margin-top:10px}.rfsearch input{width:100%;font:500 1rem var(--f-body);padding:12px 44px 12px 14px;border-radius:12px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+[dir="rtl"] .rfsearch input{padding:12px 14px 12px 44px}.rfsearch input:focus{outline:none;border-color:var(--gold)}
+.rfsearch .x{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%)}
+.rfmv{display:flex;gap:8px;align-items:center}.rfmv svg{width:18px;height:18px;flex:none}.rfmv span{flex:1}
+.rfmvbox>summary .ttl b{display:inline-flex;gap:8px;align-items:center}.rfmvbox>summary svg{width:18px;height:18px;color:var(--icon-fg)}
 /* ===== Chronic Refill ===== */
 .rfsel{width:auto;padding:7px 12px;font:600 .88rem var(--f-body)}
 .rfkpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -553,7 +559,7 @@ a.home{display:block;flex:none;border-radius:12px}
    حط رابط الـ Web app بتاع Apps Script هنا ↓ (من غيره التطبيق بيشتغل ببيانات تجريبية)
    ============================================================ */
 const API_URL = 'https://script.google.com/macros/s/AKfycbz9x4w2hm69_BxISE_oDXsy4R2Q4jKcUcDy9-U-B4e1TOu1T8nTRfqjGN_qvF-paaWI/exec';
-const APP_VERSION = '1.3';
+const APP_VERSION = '1.3.1';
 const NEMI_HOME = 'https://nemi-mq.github.io/';
 const LOGO = '/jeddah-training-platform/icon-192.png';
 const logoImg = cls => '<img class="' + (cls || 'mark') + '" src="' + LOGO + '" alt="NEMI" onerror="this.outerHTML=\'<div class=&quot;mark&quot;>983</div>\'">';
@@ -1284,6 +1290,7 @@ function render() {
   $('#layer').innerHTML = sheetHtml() + alarmHtml() + demoBar() + toastHtml();
   applyI18n(); if (S.tab === 'map') fitSvgLabels();
   if (S.keepScroll) window.scrollTo(0, y);
+  navSync();
 }
 function toastHtml() { return S.toast ? '<div class="toast" role="status"><span>' + esc(S.toast.text) + '</span>' + (S.toast.undo ? '<button data-act="undo" data-key="' + esc(S.toast.undo) + '">Undo</button>' : '') + '</div>' : ''; }
 let toastT;
@@ -1613,20 +1620,21 @@ Object.assign(I, {
 });
 const EXCELJS = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';
 const RF_MO = { 1: 'شهر', 2: 'شهرين', 3: '3 شهور', 6: '6 شهور' };
-const RF = { month: '', loaded: '', rx: [], acts: [], view: 'cal', day: '', filter: 'all', parsed: null, red: null, up: '', exp: '', upMonth: '' };
+const RF = { q: '', found: null, open: '', month: '', loaded: '', rx: [], acts: [], view: 'cal', day: '', filter: 'all', parsed: null, red: null, up: '', exp: '', upMonth: '' };
 const rfB = () => (S.B && S.B.refill) || { responses: [], files: [] };
 const rfMoney = n => Math.round(Number(n) || 0).toLocaleString('en-US');
 const rfDmy = d => d ? d.slice(8) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : '';
 const rfResp = id => rfB().responses.find(r => r.id === id);
 function rfLatest(id) { let a = null; RF.acts.forEach(x => { if (x.rx === id && x.state === 'ok' && (!a || x.at > a.at)) a = x; }); return a; }
-function rfSt(rx) { const a = rfLatest(rx.id), r = a ? rfResp(a.resp) : null; return { a: a, r: r, closed: !!(a && (r ? r.closes : true)), color: r ? r.color : (a ? '#E0E0E0' : '') }; }
+function rfSt(rx) { if (rx.movedOut) return { a: null, r: null, closed: true, color: '#DCE6F2', out: true }; const a = rfLatest(rx.id), r = a ? rfResp(a.resp) : null; return { a: a, r: r, closed: !!(a && (r ? r.closes : true)), color: r ? r.color : (a ? '#E0E0E0' : '') }; }
 function rfLate() { const t = calToday(); return RF.rx.filter(r => r.due <= t && !rfSt(r).closed).sort((a, b) => a.due < b.due ? -1 : a.due > b.due ? 1 : b.value - a.value); }
-function rfMonths() { const set = new Set(rfB().files.map(f => f.month)); set.add(calToday().slice(0, 7)); return [...set].sort().reverse(); }
+function rfMonths() { const set = new Set(rfB().files.map(f => f.month).concat(rfB().moveMonths || [])); set.add(calToday().slice(0, 7)); return [...set].sort().reverse(); }
 async function rfLoad(m) {
   RF.month = m;
   try {
-    if (rfB().files.some(f => f.month === m)) { const r = await call('rf.month', { month: m }); RF.rx = r.rx; RF.acts = r.acts; } else { RF.rx = []; RF.acts = []; }
+    if (rfB().files.some(f => f.month === m) || (rfB().moveMonths || []).includes(m)) { const r = await call('rf.month', { month: m }); RF.rx = rfApplyMoves(r, m); RF.acts = r.acts; } else { RF.rx = []; RF.acts = []; }
     RF.loaded = m;
+    if (RF.open && RF.rx.some(x => x.id === RF.open)) { S.sheet = { type: 'rx', id: RF.open, pick: '', note: '' }; } RF.open = '';
   } catch (e) { toast(e.message); RF.loaded = m; }
   rerender();
 }
@@ -1642,13 +1650,14 @@ function viewRefill() {
   if (RF.view === 'day' && !RF.day) RF.view = 'cal';
   let h = '<section class="sect"><div class="sect-h"><h2>Chronic Refill</h2><select class="rfsel" data-act="rfMonth" aria-label="الشهر">' +
     rfMonths().map(m => '<option value="' + m + '"' + (m === RF.month ? ' selected' : '') + '>' + monthLbl(m) + '</option>').join('') + '</select></div>' +
-    '<div class="seg">' + segs.map(([k, l]) => '<button data-act="rfView" data-v="' + k + '" aria-pressed="' + (RF.view === k || (k === 'cal' && RF.view === 'day')) + '">' + l + '</button>').join('') + '</div></section>';
+    rfSearchBox().replace('<div id="rfRes">', '</section><div id="rfRes">').replace(/<\/div>$/, '') + '</div><section class="sect"' + (RF.q && RF.q.trim().length >= 2 ? ' hidden' : '') + '><div class="seg">' + segs.map(([k, l]) => '<button data-act="rfView" data-v="' + k + '" aria-pressed="' + (RF.view === k || (k === 'cal' && RF.view === 'day')) + '">' + l + '</button>').join('') + '</div></section>';
+  if (RF.q && RF.q.trim().length >= 2) return h;
   if (RF.view === 'day') h += rfDay(); else if (RF.view === 'late') h += rfLateView(); else if (RF.view === 'stats') h += rfStats(); else if (RF.view === 'admin' && admin) h += rfAdmin(); else h += rfCal();
   return h;
 }
 function rfKpi(v, l) { return '<div class="kpi"><b class="num">' + v + '</b><span>' + l + '</span></div>'; }
 function rfCal() {
-  const has = rfB().files.some(f => f.month === RF.month);
+  const has = rfB().files.some(f => f.month === RF.month) || RF.rx.length > 0;
   if (!has) return '<div class="empty">مفيش ملف للشهر ده' + (B().me.role === 'admin' ? '<div style="margin-top:10px"><button class="btn sm" data-act="rfView" data-v="admin">' + ic('upload') + 'Upload</button></div>' : '') + '</div>';
   const [y, m] = RF.month.split('-').map(Number), days = new Date(Date.UTC(y, m, 0)).getUTCDate(), today = calToday();
   const by = {}; let closed = 0, done = 0;
@@ -1671,7 +1680,7 @@ function rfCard(r, showDate) {
   const st = rfSt(r);
   return '<button class="rxc" data-act="rfOpen" data-id="' + esc(r.id) + '"><span class="strip" style="background:' + (st.a ? esc(st.color) : 'var(--line)') + '"></span>' +
     '<span class="b"><b>' + esc(r.name || '—') + '</b><span class="sub"><span>' + esc(r.ins) + '</span>' + (showDate ? '<span>' + dateLbl(r.due) + '</span>' : '') +
-    (r.late ? '<span class="chip bad">متأخر</span>' : '') + (st.a ? '<span class="chip" style="background:' + esc(st.color) + ';color:#14203A">' + esc(st.a.label) + '</span>' : '') + '</span></span>' +
+    (r.late ? '<span class="chip bad">متأخر</span>' : '') + (r.moved ? '<span class="chip">' + esc('مرحّلة من ' + rfDmy(r.moved.due0).slice(0, 5)) + '</span>' : '') + (r.movedOut ? '<span class="chip" style="background:#DCE6F2;color:#14203A">' + esc('اترحّلت لـ ' + rfDmy(r.movedOut.date).slice(0, 5)) + '</span>' : '') + (st.a ? '<span class="chip" style="background:' + esc(st.color) + ';color:#14203A">' + esc(st.a.label) + '</span>' : '') + '</span></span>' +
     '<span class="amt num">' + rfMoney(r.value) + '</span></button>';
 }
 function rfDay() {
@@ -1743,18 +1752,71 @@ function sheetRx(sh) {
     '<div><span>آخر صرف</span><b class="num">' + rfDmy(r.last) + ' · ' + (RF_MO[r.mo] || r.mo) + '</b></div></div>';
   h += '<div class="card" style="display:grid;gap:4px;padding:12px 14px"><div class="sect-h"><h3>الأدوية (' + r.items.length + ')</h3><button class="btn ghost sm" data-act="rfCopy" data-t="' + esc(r.items.map(i => i.c).join('\n')) + '">' + ic('copy') + 'Copy codes</button></div>' +
     r.items.map(i => '<div class="med"><span class="ds">' + esc(i.d) + '</span><span class="cd num">' + esc(i.c) + '</span><span class="qt num">× ' + esc(i.q) + '</span></div>').join('') + '</div>';
+  if (r.movedOut) return h + rfMoveBox(r);
   h += '<div style="display:grid;gap:8px"><span class="lbl">الإجراء</span><div class="ropts">' + rfB().responses.filter(x => x.active).map(x => '<button class="ropt" data-act="rfPick" data-r="' + esc(x.id) + '" aria-pressed="' + (sh.pick === x.id) + '" style="background:' + esc(x.color) + '"><i></i>' + esc(x.label) + '</button>').join('') + '</div>' +
     '<textarea id="rfNote" placeholder="ملاحظة">' + esc(sh.note || '') + '</textarea><button class="btn ok block" data-act="rfSave"' + (sh.pick && !S.busy ? '' : ' disabled') + '>' + ic('check') + (S.busy ? 'Saving…' : 'Save') + '</button></div>';
+  h += rfMoveBox(r);
   if (hist.length) h += '<div class="feed">' + hist.map(a => { const can = a.state === 'ok' && (B().me.role === 'admin' || (a.uid === B().me.uid && Date.now() - Date.parse(a.at) < 12 * 36e5));
     return '<div' + (a.state === 'void' ? ' style="opacity:.5;text-decoration:line-through"' : '') + '><time>' + dateLbl(rParts(Date.parse(a.at)).date, false) + ' ' + timeLbl(a.at) + '</time><span style="flex:1"><b>' + esc(a.label) + '</b>' + (a.note ? ' — ' + esc(a.note) : '') + ' · ' + esc(a.name) + '</span>' +
       (can ? '<button class="linkbtn" data-act="rfUndo" data-id="' + esc(a.id) + '">Undo</button>' : '') + '</div>'; }).join('') + '</div>';
   return h;
 }
+/* ---------- 1.3.1: بحث الريفل + ترحيل الوصفة ---------- */
+function rfApplyMoves(r, m) {
+  const rx = (r.rx || []).map(x => Object.assign({}, x)), byId = {}; rx.forEach(x => { byId[x.id] = x; });
+  (r.moves || []).forEach(mv => { const x = byId[mv.rx]; if (!x) return; if (mv.date.slice(0, 7) === m) { x.moved = mv; x.due = mv.date; } else x.movedOut = mv; });
+  (r.rxIn || []).forEach(x => { const mv = (r.moves || []).find(z => z.rx === x.id); rx.push(Object.assign({}, x, { moved: mv || null, inFrom: true })); });
+  return rx;
+}
+let RFQ_T = 0;
+function rfSearchBox() {
+  return '<div class="rfsearch"><input data-rfq placeholder="دوّر بالاسم أو رقم الهوية أو الجوال" value="' + esc(RF.q || '') + '" autocomplete="off" enterkeyhint="search">' + (RF.q ? '<button class="x" data-act="rfQClear" aria-label="مسح">' + ic('x') + '</button>' : '') + '</div><div id="rfRes">' + rfResHtml() + '</div>';
+}
+function rfResHtml() {
+  const q = (RF.q || '').trim(); if (q.length < 2) return '';
+  const ql = q.toLowerCase(), qd = q.replace(/\D/g, '').replace(/^0/, ''), local = RF.rx.filter(r => (r.name || '').toLowerCase().indexOf(ql) > -1 || (qd.length >= 3 && (String(r.mid).indexOf(qd) > -1 || String(r.phone).indexOf(qd) > -1))).slice(0, 25);
+  const ids = {}; local.forEach(r => { ids[r.id] = 1; });
+  const other = (RF.found && RF.found.q === q ? RF.found.list : []).filter(x => !ids[x.id] && x.month !== RF.month);
+  return '<section class="sect"><div class="list">' + (local.length ? local.map(r => rfCard(r, true)).join('') : '<div class="empty">' + esc('مفيش نتايج في ' + monthLbl(RF.month)) + '</div>') + '</div>' +
+    (other.length ? '<span class="lbl">في شهور تانية</span><div class="list">' + other.map(x => '<button class="rxc" data-act="rfGo" data-id="' + esc(x.id) + '" data-m="' + esc(x.month) + '"><span class="strip" style="background:var(--line)"></span><span class="b"><b>' + esc(x.name || '—') + '</b><span class="sub"><span>' + esc(x.ins) + '</span><span>' + esc(monthLbl(x.month)) + '</span><span>' + dateLbl(x.due) + '</span>' + (x.moved ? '<span class="chip">مرحّلة</span>' : '') + '</span></span><span class="amt num">' + rfMoney(x.value) + '</span></button>').join('') + '</div>' : (RF.found && RF.found.q === q ? '' : '<p class="muted small">بدوّر في الشهور التانية…</p>')) + '</section>';
+}
+document.addEventListener('input', e => {
+  const el = e.target; if (!el.dataset || el.dataset.rfq == null) return;
+  RF.q = el.value; const box = document.getElementById('rfRes'); if (box) { box.innerHTML = rfResHtml(); applyI18n(); }
+  clearTimeout(RFQ_T); const q = RF.q.trim();
+  if (q.length >= 2) RFQ_T = setTimeout(async () => { try { const r = await call('rf.find', { q: q }); RF.found = { q: q, list: r.list || [] }; if (RF.q.trim() === q) { const b2 = document.getElementById('rfRes'); if (b2) { b2.innerHTML = rfResHtml(); applyI18n(); } } } catch (er) { } }, 450);
+});
+function rfMoveBox(r) {
+  const today = bizToday(), me = B().me, mv = r.movedOut || r.moved;
+  const canU = mv && (me.role === 'admin' || (mv.uid === me.uid && Date.now() - Date.parse(String(mv.at).replace(' ', 'T') + ':00+03:00') < 12 * 36e5));
+  if (r.movedOut) return '<div class="banner info rfmv">' + ic('clock') + '<span>' + esc('اترحّلت لـ ' + dateLbl(r.movedOut.date) + ' · ' + bare(r.movedOut.by) + (r.movedOut.note ? ' · ' + r.movedOut.note : '')) + '</span></div>' +
+    '<div class="actions"><button class="btn sm" data-act="rfGo" data-id="' + esc(r.id) + '" data-m="' + r.movedOut.date.slice(0, 7) + '">' + esc('افتحها في ' + monthLbl(r.movedOut.date.slice(0, 7))) + '</button>' + (canU ? '<button class="btn ghost sm" data-act="rfUnmove" data-id="' + esc(r.movedOut.id) + '">Undo</button>' : '') + '</div>';
+  const sh = S.sheet, nm = addMonths(today.slice(0, 7), 1) + '-01';
+  return (r.moved ? '<div class="banner info rfmv">' + ic('clock') + '<span>' + esc('مرحّلة من ' + dateLbl(r.moved.due0 || today) + ' · ' + bare(r.moved.by) + (r.moved.note ? ' · ' + r.moved.note : '')) + '</span>' + (canU ? '<button class="linkbtn" data-act="rfUnmove" data-id="' + esc(r.moved.id) + '">Undo</button>' : '') + '</div>' : '') +
+    '<details class="acc rfmvbox"' + (sh.mvOpen ? ' open' : '') + '><summary><div class="ttl"><b>' + ic('clock') + ' ترحيل لتاريخ تاني</b></div></summary><div class="in" style="display:grid;gap:10px">' +
+    '<p class="muted small">لو التأمين رفض علشان المعاد لسه ماجاش، اختار التاريخ اللي الوصفة تتصرف فيه — هتظهر في اليوم ده في التقويم.</p>' +
+    '<div class="pills">' + [[3, 'بعد 3 أيام'], [7, 'بعد أسبوع'], [14, 'بعد أسبوعين']].map(([n, l]) => '<button data-act="rfMvQuick" data-v="' + addDays(today, n) + '" aria-pressed="' + (sh.mvDate === addDays(today, n)) + '">' + l + '</button>').join('') +
+    '<button data-act="rfMvQuick" data-v="' + nm + '" aria-pressed="' + (sh.mvDate === nm) + '">أول الشهر الجاي</button></div>' +
+    '<div class="grid2"><div class="field"><label>التاريخ الجديد</label><input type="date" id="rfMvDate" min="' + today + '" value="' + esc(sh.mvDate || '') + '"></div><div class="field"><label>السبب</label><input id="rfMvNote" value="' + esc(sh.mvNote != null ? sh.mvNote : 'رد التأمين: المعاد لسه ماجاش') + '" maxlength="200"></div></div>' +
+    '<button class="btn block" data-act="rfMove">' + ic('check') + 'ترحيل</button></div></details>';
+}
+
 async function rfAct(a, D, el) {
   switch (a) {
     case 'rfView': RF.view = D.v; if (D.v !== 'day') RF.day = ''; render(); window.scrollTo(0, 0); break;
     case 'rfDay': RF.day = D.d; RF.view = 'day'; RF.filter = 'all'; render(); window.scrollTo(0, 0); break;
     case 'rfFilter': RF.filter = D.f; rerender(); break;
+    case 'rfQClear': RF.q = ''; RF.found = null; rerender(); break;
+    case 'rfGo': RF.q = ''; RF.found = null; S.sheet = null; RF.open = D.id; if (D.m === RF.month && RF.loaded === RF.month) { RF.open = ''; S.sheet = { type: 'rx', id: D.id, pick: '', note: '' }; rerender(); } else { RF.month = D.m; RF.loaded = ''; RF.view = 'cal'; render(); } break;
+    case 'rfMvQuick': S.sheet.mvNote = ($('#rfMvNote') || {}).value; S.sheet.mvDate = D.v; S.sheet.mvOpen = true; rerender(); break;
+    case 'rfMove': {
+      const sh = S.sheet, date = ($('#rfMvDate') || {}).value || sh.mvDate, note = ($('#rfMvNote') || {}).value || '';
+      if (!date) { sh.err = 'اختار التاريخ الجديد.'; sh.mvOpen = true; rerender(); break; }
+      try { const r = await call('rf.move', { rx: sh.id, date: date, note: note }); B().refill = r.refill; S.sheet = null; toast('اترحّلت لـ ' + dateLbl(date)); RF.loaded = ''; render(); }
+      catch (e) { sh.err = e.message; sh.mvOpen = true; rerender(); }
+      break;
+    }
+    case 'rfUnmove': try { const r = await call('rf.unmove', { id: D.id }); B().refill = r.refill; S.sheet = null; toast('الترحيل اتلغى'); if (!rfMonths().includes(RF.month)) RF.month = rfMonths()[0]; RF.loaded = ''; render(); } catch (e) { toast(e.message); } break;
     case 'rfOpen': S.sheet = { type: 'rx', id: D.id, pick: '', note: '' }; rerender(); break;
     case 'rfPick': S.sheet.note = ($('#rfNote') || {}).value || ''; S.sheet.pick = D.r; rerender(); break;
     case 'rfCopy': try { await navigator.clipboard.writeText(D.t); toast('Copied'); } catch (e) { toast('Copy failed'); } break;
@@ -1954,12 +2016,23 @@ const RFMock = (() => {
   const team = [['1', 'د. قاسم'], ['2045', 'د. بهاء'], ['3101', 'د. وليد']];
   rx.filter(r => r.due < today).forEach((r, i) => { if (R() < .68) { const rs = R() < .55 ? resp[0] : pick(resp), t = pick(team); acts.push({ id: 'A' + i, rx: r.id, mid: r.mid, resp: rs.id, label: rs.label, note: '', uid: t[0], name: t[1], at: r.due + 'T1' + Math.floor(R() * 9) + ':' + pad(Math.floor(R() * 59)) + ':00+03:00', state: 'ok' }); } });
   const store = {}; store[month] = { rx: rx, acts: acts };
-  const boot = () => ({ responses: JSON.parse(JSON.stringify(resp)), files: files.map(f => Object.assign({}, f)) });
+  const moves = [];
+  const boot = () => ({ responses: JSON.parse(JSON.stringify(resp)), files: files.map(f => Object.assign({}, f)), moveMonths: [...new Set(moves.filter(x => x.st !== 'ملغي').map(x => x.date.slice(0, 7)))] });
   const where = id => store[id.slice(0, 7)] || { rx: [], acts: [] };
   return {
     boot: boot,
     call(a, b, me) {
-      if (a === 'rf.month') { const st = store[b.month] || { rx: [], acts: [] }; return { rx: st.rx, acts: st.acts }; }
+      if (a === 'rf.month') { const st = store[b.month] || { rx: [], acts: [] }, ids = {}; st.rx.forEach(r => { ids[r.id] = 1; });
+        const live = {}; moves.filter(x => x.st !== 'ملغي').forEach(x => { live[x.rx] = x; });
+        const mv = Object.values(live).filter(x => ids[x.rx] || x.date.slice(0, 7) === b.month), rxIn = mv.filter(x => !ids[x.rx] && x.date.slice(0, 7) === b.month).map(x => Object.assign({}, x.snap, { due: x.date }));
+        const inIds = {}; rxIn.forEach(r => { inIds[r.id] = 1; });
+        return { rx: st.rx, acts: st.acts.concat(Object.values(store).filter(o => o !== st).reduce((a2, o) => a2.concat(o.acts.filter(z => inIds[z.rx])), [])), moves: mv, rxIn: rxIn }; }
+      if (a === 'rf.move') { const src = Object.values(store).reduce((a2, o) => a2.concat(o.rx), []).find(z => z.id === b.rx); if (!b.date || b.date < bizToday()) throw new Error('التاريخ الجديد لازم يكون النهارده أو بعد كده.');
+        const prev = moves.filter(x => x.rx === b.rx && x.st !== 'ملغي').slice(-1)[0], snap = Object.assign({}, src); delete snap.moved; delete snap.movedOut;
+        const mv = { id: 'MV' + Date.now(), rx: b.rx, from: b.rx.slice(0, 7), due0: prev ? prev.date : src.due, mid: src.mid, name: src.name, date: b.date, note: b.note || '', uid: me.uid, by: me.name, at: calToday() + ' ' + timeLbl(new Date().toISOString()).replace(/ [صم]$/, ''), snap, st: 'شغال' };
+        moves.push(mv); return { move: mv, refill: boot() }; }
+      if (a === 'rf.unmove') { const x = moves.find(z => z.id === b.id); if (x) x.st = 'ملغي'; return { undone: b.id, refill: boot() }; }
+      if (a === 'rf.find') { const q = String(b.q || '').toLowerCase(), qd = q.replace(/\D/g, '').replace(/^0/, ''); return { list: Object.keys(store).reduce((a2, mo) => a2.concat(store[mo].rx.filter(r => r.name.toLowerCase().indexOf(q) > -1 || (qd.length >= 3 && (r.mid.indexOf(qd) > -1 || r.phone.indexOf(qd) > -1))).map(r => ({ id: r.id, month: mo, due: r.due, name: r.name, mid: r.mid, ins: r.ins, value: r.value }))), []).slice(0, 40) }; }
       if (a === 'rf.act') { const st = where(b.rx), r = resp.find(x => x.id === b.resp), x = st.rx.find(z => z.id === b.rx);
         const ac = { id: 'A' + Date.now(), rx: x.id, mid: x.mid, resp: r.id, label: r.label, note: (b.note || '').trim(), uid: me.uid, name: me.name, at: new Date().toISOString(), state: 'ok' }; st.acts.push(ac); return { act: ac }; }
       if (a === 'rf.undo') { Object.values(store).forEach(st => { const x = st.acts.find(z => z.id === b.id); if (x) x.state = 'void'; }); return { undone: b.id }; }
@@ -2431,7 +2504,7 @@ const I18N = {
   'استدعاء عامل': ['Call a worker'],
   'باقي عميل': ['Owed item'],
   'الشهر': ['Month'],
-  'و': ['and', 'ও', 'और'], 'الإدارة': ['Admin'], 'الصيدلي': ['Pharmacist'], 'تسجيلات': ['entries'], 'القيمة': ['Value'],
+  'و': ['and', 'ও', 'और'], 'الإدارة': ['Admin'], 'اسحب للرجوع تاني علشان تخرج': ['Swipe back again to exit', 'বের হতে আবার পিছনে সোয়াইপ করুন', 'बाहर निकलने के लिए फिर से पीछे स्वाइप करें'], 'ترحيل لتاريخ تاني': ['Reschedule'], 'التاريخ الجديد': ['New date'], 'في شهور تانية': ['Other months'], 'الصيدلي': ['Pharmacist'], 'تسجيلات': ['entries'], 'القيمة': ['Value'],
 };
 const I18N_WORDS = {
   en: { 'الأحد': 'Sun', 'الاثنين': 'Mon', 'الثلاثاء': 'Tue', 'الأربعاء': 'Wed', 'الخميس': 'Thu', 'الجمعة': 'Fri', 'السبت': 'Sat',
@@ -3792,6 +3865,51 @@ const TGMock = (() => {
     return r;
   };
 }
+
+/* ---------- 1.3.1: زرار/سحبة الرجوع جوه التطبيق ----------
+   فيه خانة "حارس" واحدة في سجل المتصفح. أي رجوع من الموبايل بيقفل الشاشة المفتوحة أو يرجّع للصفحة اللي قبلها
+   جوه التطبيق، ومن الرئيسية لازم تدوس رجوع مرتين علشان تخرج. */
+const NAV = { stack: [], restoring: false, y: 0, exitAt: 0, armed: false, leaving: false };
+function navSnap() {
+  return { t: S.tab, rv: S.tab === 'refill' ? RF.view : '', rd: S.tab === 'refill' ? RF.day : '', rm: S.tab === 'refill' ? RF.month : '',
+    fm: S.tab === 'map' ? FM.mid : '', fz: S.tab === 'map' ? FM.zone : '', os: S.tab === 'ops' ? OPS.seg : '', ts: S.tab === 'targets' ? TG.seg : '', tm: S.tab === 'team' ? S.teamSeg : '' };
+}
+const navKey = s => [s.t, s.rv, s.rd, s.rm, s.fm, s.fz, s.os, s.ts, s.tm].join('|');
+function navArm() { if (NAV.armed || NAV.leaving) return; NAV.armed = true; try { if (!(history.state && history.state.nemi === 'g')) history.pushState({ nemi: 'g' }, ''); } catch (e) { } }
+function navSync() {
+  if (!S.B) return; navArm();
+  const s = navSnap(), top = NAV.stack[NAV.stack.length - 1];
+  if (NAV.restoring) { NAV.restoring = false; if (top) NAV.stack[NAV.stack.length - 1] = Object.assign(s, { y: top.y }); return; }
+  if (top && navKey(top) === navKey(s)) return;
+  if (top) top.y = NAV.y;
+  NAV.stack.push(s); if (NAV.stack.length > 40) NAV.stack.shift();
+}
+function navRestore(s) {
+  NAV.restoring = true; S.sheet = null; S.tab = s.t;
+  if (s.t === 'refill') { RF.view = s.rv || 'cal'; RF.day = s.rd || ''; if (s.rm && s.rm !== RF.month) { RF.month = s.rm; RF.loaded = ''; } }
+  if (s.t === 'map') { FM.mid = s.fm || ''; FM.zone = s.fz || ''; }
+  if (s.t === 'ops' && s.os) OPS.seg = s.os;
+  if (s.t === 'targets' && s.ts) TG.seg = s.ts;
+  if (s.t === 'team' && s.tm) S.teamSeg = s.tm;
+  render(); window.scrollTo(0, s.y || 0);
+}
+function navBack() {   // true = اتعامل معاه جوه التطبيق
+  if (!S.B) return false;
+  if (S.sheet) { S.sheet = null; rerender(); return true; }
+  if (S.tab === 'refill' && RF.q) { RF.q = ''; RF.found = null; rerender(); return true; }
+  if (NAV.stack.length > 1) { NAV.stack.pop(); navRestore(NAV.stack[NAV.stack.length - 1]); return true; }
+  const home = tabsFor(B().me.role)[0][0];
+  if (S.tab !== home) { NAV.stack = []; navRestore({ t: home }); NAV.stack = [navSnap()]; NAV.restoring = false; return true; }
+  return false;
+}
+window.addEventListener('click', () => { NAV.y = window.scrollY; }, true);
+window.addEventListener('popstate', () => {
+  if (NAV.leaving) return;
+  NAV.armed = false;
+  if (navBack()) { navArm(); return; }
+  if (Date.now() - NAV.exitAt < 2200) { NAV.leaving = true; history.back(); return; }
+  NAV.exitAt = Date.now(); navArm(); toast('اسحب للرجوع تاني علشان تخرج');
+});
 
 function themePref() { try { return localStorage.getItem('j3-theme') || 'auto'; } catch (e) { return 'auto'; } }
 function applyTheme() { const t = themePref(), r = document.documentElement; if (t === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', t);
