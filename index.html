@@ -504,6 +504,31 @@ details.more>summary{list-style:none;cursor:pointer;margin-top:6px}details.more>
 .tgimg{width:100%;border-radius:14px;box-shadow:var(--shadow-lg)}
 
 /* ===== 1.3.1: بحث الريفل والترحيل ===== */
+.qbadge{background:#F3B94A!important;color:#1E1D45!important;font-weight:800}
+.tghero{position:relative;overflow:hidden;border-radius:22px;padding:18px;color:#fff;background:radial-gradient(120% 90% at 0% 0%,#1F5E86 0%,#16325A 45%,#101C36 100%);box-shadow:0 10px 30px -14px rgba(16,28,54,.6);display:grid;gap:14px}
+.tghero:after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:linear-gradient(90deg,#46C7DA,#F3B94A,#F08A2E)}
+.tgh-top{display:flex;gap:14px;align-items:center}.tgh-ring{position:relative;flex:none;width:176px;height:176px}.tgh-c{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:2px}
+.tgh-c b{font-size:2rem;font-weight:800;letter-spacing:-.5px;color:#FFD66B}.tgh-c span{font-size:.78rem;opacity:.75}
+.tgh-t{display:grid;gap:4px;min-width:0}.tgh-t .eyebrow{color:#F3B94A;font-size:.8rem;font-weight:700}.tgh-t h2{margin:0;font-size:1.05rem;font-weight:700;opacity:.9}
+.tgh-n{font-size:1.75rem;font-weight:800;line-height:1.1}.tgh-of{font-size:.85rem;opacity:.7}
+.tgst{display:inline-flex;align-items:center;gap:6px;justify-self:start;margin-top:6px;padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:700;background:rgba(255,255,255,.12)}
+.tgst svg{width:15px;height:15px}.tgst.ok{color:#7DE2AE}.tgst.warn{color:#FFD66B}.tgst.bad{color:#FF9C92}
+.tgh-f{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tgh-f div{display:grid;gap:2px;padding:10px;border-radius:14px;background:rgba(255,255,255,.08);text-align:center}
+.tgh-f b{font-size:1.05rem}.tgh-f span{font-size:.72rem;opacity:.75}
+.tgh-k{margin:0;font-size:.72rem;opacity:.7;display:flex;align-items:center;gap:6px}.tgh-k i{width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #1B2A4A;box-shadow:0 0 0 1px #fff}
+.tgring.anim .arc{animation:tgArc 1.3s cubic-bezier(.2,.8,.2,1) both}@keyframes tgArc{from{stroke-dasharray:0 1000}to{stroke-dasharray:var(--len) 1000}}
+.tgday{display:grid;gap:8px}.tgdh{display:flex;justify-content:space-between;align-items:center;gap:8px}.tgdh b{display:inline-flex;gap:6px;align-items:center}.tgdh svg{width:18px;height:18px;color:var(--icon-fg)}
+.tgbars{width:100%;height:auto;overflow:visible}.tgax{font-size:9px;fill:var(--muted)}.tgax.gold{fill:var(--gold-deep);font-weight:700;font-size:10px}
+.tgb{cursor:pointer}.tgb.on rect:first-child{fill:var(--gold-deep);fill-opacity:1}
+.tgbars.anim .tgb rect:first-child{transform-box:fill-box;transform-origin:bottom;animation:tgBar .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 35ms)}@keyframes tgBar{from{transform:scaleY(0)}}
+.tglg{display:flex;flex-wrap:wrap;gap:12px;font-size:.72rem;color:var(--muted)}.tglg span{display:inline-flex;align-items:center;gap:5px}.tglg i{width:10px;height:10px;border-radius:3px}.tglg i.dash{width:16px;height:0;border-top:2px dashed var(--gold-deep);border-radius:0}
+.tgminis{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tgmini{display:grid;gap:8px;justify-items:center;text-align:center;padding:14px 10px}
+.tgm-ring{position:relative;width:74px;height:74px}.tgm-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:.92rem;font-weight:800}
+.tgm-t{display:grid;gap:3px;justify-items:center}.tgm-t>b{font-size:.95rem}.tgm-t .num{font-size:.82rem}
+.tgm-s{display:inline-flex;align-items:center;gap:4px;font-size:.76rem;font-weight:700}.tgm-s svg{width:14px;height:14px}.tgm-s.ok{color:var(--ok)}.tgm-s.warn{color:var(--warn)}.tgm-s.bad{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){.tgring.anim .arc,.tgbars.anim .tgb rect:first-child{animation:none}}
+@media (max-width:370px){.tgh-ring{width:150px;height:150px}.tgh-ring svg{width:150px;height:150px}.tgh-c b{font-size:1.6rem}}
+.gseg .sdot{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#C0392B;color:#fff;font-size:.72rem;font-weight:700;margin-inline-start:4px;vertical-align:1px}
 .rfsearch{position:relative;margin-top:10px}.rfsearch input{width:100%;font:500 1rem var(--f-body);padding:12px 44px 12px 14px;border-radius:12px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
 [dir="rtl"] .rfsearch input{padding:12px 14px 12px 44px}.rfsearch input:focus{outline:none;border-color:var(--gold)}
 .rfsearch .x{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%)}
@@ -559,7 +584,7 @@ a.home{display:block;flex:none;border-radius:12px}
    حط رابط الـ Web app بتاع Apps Script هنا ↓ (من غيره التطبيق بيشتغل ببيانات تجريبية)
    ============================================================ */
 const API_URL = 'https://script.google.com/macros/s/AKfycbz9x4w2hm69_BxISE_oDXsy4R2Q4jKcUcDy9-U-B4e1TOu1T8nTRfqjGN_qvF-paaWI/exec';
-const APP_VERSION = '1.3.1';
+const APP_VERSION = '1.4';
 const NEMI_HOME = 'https://nemi-mq.github.io/';
 const LOGO = '/jeddah-training-platform/icon-192.png';
 const logoImg = cls => '<img class="' + (cls || 'mark') + '" src="' + LOGO + '" alt="NEMI" onerror="this.outerHTML=\'<div class=&quot;mark&quot;>983</div>\'">';
@@ -607,6 +632,7 @@ const I = {
   x: '<path d="M6 6l12 12M18 6L6 18"/>', wa: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-1.5-1-2-2l1-1-1-2z"/>',
   alert: '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>', key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/>', logout: '<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
   chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', box: '<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>', refresh: '<path d="M20 11a8 8 0 0 0-14.9-3M4 13a8 8 0 0 0 14.9 3M5 4v4h4M19 20v-4h-4"/>',
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   up: '<path d="M12 19V5M6 11l6-6 6 6"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>', mega: '<path d="M3 10v4h4l7 5V5L7 10z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/>', down: '<path d="M12 5v14M6 13l6 6 6-6"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',
 };
 const ic = (n, cls = 'i') => '<svg class="' + cls + '" viewBox="0 0 24 24" aria-hidden="true">' + I[n] + '</svg>';
@@ -620,17 +646,139 @@ function loadTok() { try { return localStorage.getItem('p983_tok') || sessionSto
 
 async function call(action, body) {
   body = body || {};
-  if (DEMO) { await new Promise(r => setTimeout(r, 220)); return Mock.call(action, action.indexOf('rf.') === 0 ? body : JSON.parse(JSON.stringify(body))); }
-  let j;
-  try {
-    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: action, token: S.token }, body)) });
-    j = await r.json();
-  } catch (e) { throw new Error('مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.'); }
+  const qable = !!Q_OK[action] && !!S.B;
+  if (qable && !body.cid) body.cid = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  if (DEMO) { await new Promise(r => setTimeout(r, 220)); if (qable && S.fakeOffline) qPut(action, body); return Mock.call(action, action.indexOf('rf.') === 0 ? body : JSON.parse(JSON.stringify(body))); }
+  if (qable && navigator.onLine === false) qPut(action, body);
+  let j, r;
+  try { r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: action, token: S.token }, body)) }); }
+  catch (e) { if (qable) qPut(action, body); throw new Error('مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.'); }
+  try { j = await r.json(); } catch (e) { throw new Error('السيرفر ما ردّش صح. جرّب تاني بعد شوية.'); }
   if (!j.ok) {
     if (j.error === 'AUTH') { logout(true); throw new Error('الجلسة انتهت. ادخل تاني.'); }
     throw new Error(j.error || 'حصل خطأ.');
   }
   return j;
+}
+
+/* ---------- 1.4: لما النت يقطع — الطلب بيتحفظ على الموبايل ويتبعت لوحده أول ما النت يرجع ---------- */
+const Q_OK = { 'note.add': 'نوتة', 'note.done': 'نوتة', 'note.del': 'نوتة', 'sh.add': 'ناقص', 'sh.order': 'ناقص', 'sh.unorder': 'ناقص', 'sh.del': 'ناقص',
+  'cu.add': 'باقي عميل', 'cu.done': 'باقي عميل', 'cu.del': 'باقي عميل', 'st.add': 'رصيد غلط', 'st.done': 'رصيد غلط', 'st.del': 'رصيد غلط', 'item.add': 'صنف',
+  'task.done': 'مهمة', 'fm.face': 'جرد', 'exp.edit': 'إكسباير', 'tg.day': 'تحديث المبيعات', 'rf.act': 'ريفل', 'rf.move': 'ترحيل وصفة' };
+const QMSG = 'اتحفظ على الموبايل — هيتبعت لوحده أول ما النت يرجع';
+function qLoad() { try { return JSON.parse(localStorage.getItem('p983_q') || '[]'); } catch (e) { return []; } }
+function qSave(q) { try { localStorage.setItem('p983_q', JSON.stringify(q)); return true; } catch (e) { return false; } }
+function qMine() { const u = S.B && S.B.me.uid; return qLoad().filter(x => x.uid === u); }
+function qPut(action, body) {
+  const json = JSON.stringify(body);
+  if (json.length > 250000) throw new Error('مفيش نت دلوقتي، والصور محتاجة نت. جرّب تاني بعد ما النت يرجع.');
+  const q = qLoad(); q.push({ cid: body.cid, action: action, body: body, at: new Date().toISOString(), uid: S.B ? S.B.me.uid : '', lbl: Q_OK[action] || 'تعديل' });
+  if (!qSave(q)) throw new Error('مفيش نت، ومساحة الموبايل مش كفاية للحفظ. جرّب تاني.');
+  S.sheet = null; toast(QMSG); const e = new Error(QMSG); e.queued = true; throw e;
+}
+let QBUSY = false;
+async function qFlush(manual) {
+  if (QBUSY || !S.token || !S.B) return; const mine = qMine(); if (!mine.length) return;
+  if (!DEMO && navigator.onLine === false) { if (manual) toast('لسه مفيش نت.'); return; }
+  QBUSY = true; let sent = 0; const bad = [];
+  for (const it of mine) {
+    let j;
+    try {
+      if (DEMO) { if (S.fakeOffline) throw new TypeError('offline'); j = { ok: true }; try { Object.assign(j, Mock.call(it.action, JSON.parse(JSON.stringify(it.body)))); } catch (er) { j = { ok: false, error: er.message }; } }
+      else { const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: it.action, token: S.token }, it.body)) }); j = await r.json(); }
+    } catch (e) { break; }   // النت لسه مش ثابت — نحاول بعدين
+    if (!j.ok && j.error === 'AUTH') break;
+    qSave(qLoad().filter(x => x.cid !== it.cid));
+    if (j.ok) sent++; else bad.push(it.lbl + ': ' + (j.error || 'اترفض'));
+  }
+  QBUSY = false;
+  if (sent || bad.length) { await boot(); toast(bad.length ? 'اتبعت ' + sent + ' · اترفض ' + bad.length + ' (' + bad[0] + ')' : 'اتبعت ' + sent + ' من اللي كان مستني النت ✓'); }
+  else if (manual) toast('لسه مفيش نت.');
+  rerender();
+}
+window.addEventListener('online', () => setTimeout(() => qFlush(), 1200));
+setInterval(() => { if (qMine().length) qFlush(); }, 45000);
+function qBadge() { const n = qMine().length; return n ? '<button class="who qbadge" data-act="qShow" title="مستني النت">' + ic('clock').replace('class="i"', 'class="i" style="width:14px;height:14px;vertical-align:-2px"') + ' <span class="num">' + n + '</span></button>' : ''; }
+function sheetQueue() {
+  const list = qMine();
+  return '<div class="hd"><h2>مستني النت</h2><button class="x" data-act="close" aria-label="قفل">' + ic('x') + '</button></div>' +
+    '<p class="muted small">دول اتحفظوا على الموبايل وقت ما النت كان قاطع، وهيتبعتوا لوحدهم أول ما يرجع. ما تقفلش الحساب قبل ما يتبعتوا.</p>' +
+    (list.length ? '<div class="feed card">' + list.map(x => '<div><time class="num">' + esc(timeLbl(x.at)) + '</time><span>' + esc(x.lbl + ' · ' + qDesc(x)) + '</span><button class="linkbtn" data-act="qDel" data-cid="' + esc(x.cid) + '">Delete</button></div>').join('') + '</div>' : '<div class="empty">مفيش حاجة مستنية ✓</div>') +
+    '<button class="btn block" data-act="qSend">' + ic('refresh') + 'ابعت دلوقتي</button>';
+}
+function qDesc(x) { const b = x.body || {}; return String(b.name || b.text || b.code || b.phone || b.note || (b.days ? 'يوم ' + b.days : '') || (b.rx ? String(b.rx).slice(8) : '') || '').slice(0, 40); }
+
+/* ---------- 1.4: القفل التلقائي بالـ PIN (للمدير والصيادلة) ---------- */
+const LOCK = { on: false, tries: 0, last: (() => { try { return +localStorage.getItem('p983_act') || Date.now(); } catch (e) { return Date.now(); } })(), saved: 0, err: '' };
+function lockMin() { return S.B && S.B.me.role !== 'worker' ? (S.B.lockMin != null ? +S.B.lockMin : 10) : 0; }
+function touch() { if (LOCK.on) return; LOCK.last = Date.now(); if (LOCK.last - LOCK.saved > 15000) { LOCK.saved = LOCK.last; try { localStorage.setItem('p983_act', String(LOCK.last)); } catch (e) { } } }
+['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(ev => window.addEventListener(ev, touch, { passive: true, capture: true }));
+function lockCheck() {
+  const m = lockMin(); if (!m || LOCK.on || !S.B) return;
+  let last = LOCK.last; try { last = Math.max(last, +localStorage.getItem('p983_act') || 0); } catch (e) { }
+  if (Date.now() - last > m * 60000) { LOCK.on = true; LOCK.err = ''; S.sheet = null; render(); }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') lockCheck(); else touch(); });
+setInterval(lockCheck, 20000);
+async function sha256(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join(''); }
+async function pinMark(uid, pin) { try { const s = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('p983_pinh', JSON.stringify({ u: uid, s: s, h: await sha256(s + ':' + uid + ':' + pin) })); } catch (e) { } }
+async function pinCheck(pin) {
+  const me = S.B.me; let o = null; try { o = JSON.parse(localStorage.getItem('p983_pinh') || 'null'); } catch (e) { }
+  if (o && o.u === me.uid && window.crypto && crypto.subtle) return (await sha256(o.s + ':' + me.uid + ':' + pin)) === o.h;
+  try { await call('auth.recheck', { pin: pin }); await pinMark(me.uid, pin); return true; }
+  catch (e) { if (/PIN/.test(e.message)) return false; throw e; }
+}
+function viewLock() {
+  const me = B().me;
+  return '<div class="login"><form class="lbox" data-act="unlockSubmit" autocomplete="off">' + logoImg() + '<h1>NEMI</h1>' +
+    '<p class="lede">' + esc('أهلاً ' + bare(me.name)) + ' 🔒<br><span class="muted small">' + esc('التطبيق اتقفل علشان محدش استخدمه ' + lockMin() + ' دقايق. اكتب الـ PIN بتاعك.') + '</span></p>' +
+    '<input id="lkPin" class="pin" type="password" inputmode="numeric" maxlength="' + PIN_LEN + '" autocomplete="off" autofocus>' + (LOCK.err ? '<p class="err">' + esc(LOCK.err) + '</p>' : '') +
+    (DEMO ? '<p class="muted small" style="text-align:center">' + esc('في المعاينة: PIN المدير 111983 · الصيدلي 482915') + '</p>' : '') + '<button class="btn gold block" type="submit">Unlock</button><div class="actions" style="justify-content:center"><button type="button" class="linkbtn" data-act="lockOut">Sign out</button></div></form></div>';
+}
+document.addEventListener('submit', async e => {
+  if (!e.target.matches('[data-act="unlockSubmit"]')) return; e.preventDefault();
+  const pin = ($('#lkPin') || {}).value || ''; if (!pin) return;
+  try {
+    if (await pinCheck(pin)) { LOCK.on = false; LOCK.tries = 0; LOCK.err = ''; touch(); render(); qFlush(); return; }
+    LOCK.tries++;
+    if (LOCK.tries >= 5) { LOCK.on = false; LOCK.tries = 0; logout(); toast('خرجنا من الحساب بعد 5 محاولات غلط. ادخل تاني.'); return; }
+    LOCK.err = 'الـ PIN غلط. فاضل ' + (5 - LOCK.tries) + ' محاولات.';
+  } catch (er) { LOCK.err = er.message; }
+  render(); const f = $('#lkPin'); if (f) f.focus();
+});
+
+/* ---------- 1.4: إعدادات التشغيل التلقائي (المدير) ---------- */
+const hourLbl = h => { h = +h; return (h % 12 || 12) + (h < 12 ? ' ص' : ' م'); };
+function viewAuto() {
+  const A = S.auto;
+  if (!A) { if (!S.autoLoading) { S.autoLoading = true; call('auto.state').then(r => { S.auto = r; S.autoLoading = false; rerender(); }).catch(e => { S.autoLoading = false; S.auto = { err: e.message }; rerender(); }); } return '<div class="empty">بحمّل…</div>'; }
+  if (A.err) return '<div class="banner warn">' + esc(A.err) + '</div>';
+  const c = A.auto, host = (A.ntfy || 'https://ntfy.sh').replace(/^https?:\/\//, ''), link = 'ntfy://' + host + '/' + A.myTopic + '?display=' + encodeURIComponent('ملخص صيدلية 983');
+  const pills = (k, opts, cur) => '<div class="pills">' + opts.map(([v, l]) => '<button data-act="autoCfg" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (String(cur) === String(v)) + '">' + l + '</button>').join('') + '</div>';
+  let h = c.installed ? '<div class="banner ok">' + ic('check') + '<span>' + esc('التشغيل التلقائي شغال' + (c.lastTick ? ' · آخر مرة ' + atL(c.lastTick) : '')) + '</span></div>'
+    : '<div class="banner warn">' + ic('alert') + '<span>الملخص والنسخة الاحتياطية لسه مش متفعّلين: افتح Apps Script ← اختار <b>setupAuto</b> من القايمة فوق ← Run ← وافق على الصلاحيات. مرة واحدة بس.</span></div>';
+  h += '<section class="card" style="display:grid;gap:10px"><h3>' + ic('lock') + ' القفل التلقائي</h3><p class="muted small">لو الموبايل فضل من غير استخدام، التطبيق يتقفل ويطلب الـ PIN (للمدير والصيادلة).</p>' +
+    pills('lockMin', [[0, 'مقفول'], [5, '5 د'], [10, '10 د'], [15, '15 د'], [30, '30 د']], c.lockMin) + '</section>';
+  h += '<section class="card" style="display:grid;gap:10px"><h3>' + ic('bell') + ' ملخص آخر اليوم</h3><p class="muted small">إشعار على ntfy بالنواقص والريفل والتحقيقات والمهام.</p>' +
+    pills('eodOn', [[1, 'شغال'], [0, 'متوقف']], c.eodOn ? 1 : 0) + (c.eodOn ? '<div class="field"><label>الساعة</label><select data-autohour>' + Array.from({ length: 24 }, (_, i) => '<option value="' + i + '"' + (+c.eodHour === i ? ' selected' : '') + '>' + hourLbl(i) + '</option>').join('') + '</select></div>' : '') +
+    '<div class="actions"><a class="btn ghost sm" href="' + esc(link) + '">' + ic('bell') + 'اشترك في ntfy</a><button class="btn ghost sm" data-act="autoEod">' + ic('share') + 'ابعت تجربة دلوقتي</button></div>' +
+    (c.lastEod ? '<p class="muted small">' + esc('آخر ملخص: ' + c.lastEod) + '</p>' : '') + '</section>';
+  h += '<section class="card" style="display:grid;gap:10px"><h3>' + ic('upload') + ' النسخة الاحتياطية</h3><p class="muted small">نسخة كاملة من الشيت كل جمعة الساعة 3 الفجر في فولدر على Drive بتاعك.</p>' +
+    pills('bkOn', [[1, 'شغالة'], [0, 'متوقفة']], c.bkOn ? 1 : 0) + '<div class="field"><label>نحتفظ بكام نسخة</label>' + pills('bkKeep', [[4, '4'], [8, '8'], [12, '12']], c.bkKeep) + '</div>' +
+    '<div class="actions"><button class="btn ghost sm" data-act="autoBk">' + ic('upload') + 'اعمل نسخة دلوقتي</button>' + (c.bkUrl ? '<a class="btn ghost sm" href="' + esc(c.bkUrl) + '" target="_blank" rel="noopener">الفولدر</a>' : '') + '</div>' +
+    (c.lastBk ? '<p class="muted small">' + esc('آخر نسخة: ' + c.lastBk) + '</p>' : '') + '</section>';
+  return h;
+}
+document.addEventListener('change', async e => {
+  const el = e.target; if (!el.dataset || el.dataset.autohour == null) return;
+  try { const r = await call('auto.cfg', { eodHour: +el.value }); S.auto.auto = r.auto; toast('الملخص هيوصل الساعة ' + hourLbl(el.value)); } catch (er) { toast(er.message); }
+});
+async function autoAct(a, D) {
+  try {
+    if (a === 'autoCfg') { const v = D.k === 'eodOn' || D.k === 'bkOn' ? D.v === '1' : +D.v, r = await call('auto.cfg', { [D.k]: v }); S.auto.auto = r.auto; if (D.k === 'lockMin') B().lockMin = r.auto.lockMin; rerender(); }
+    else if (a === 'autoEod') { S.busy = true; const r = await call('auto.eodTest'); toast('اتبعت ✓ — ' + r.sent.title); }
+    else if (a === 'autoBk') { toast('بعمل النسخة…'); const r = await call('auto.backup'); S.auto.auto = r.auto; toast('اتعملت نسخة ✓'); rerender(); }
+  } catch (e) { toast(e.message); }
 }
 
 /* ---------------- حسابات المهام ---------------- */
@@ -884,9 +1032,9 @@ function viewRoster() {
 
 /* ---- الإعدادات ---- */
 function viewSettings() {
-  let h = '<div class="seg"><button data-act="setSeg" data-seg="tasks" aria-pressed="' + (S.setSeg === 'tasks') + '">المهام</button><button data-act="setSeg" data-seg="shifts" aria-pressed="' + (S.setSeg === 'shifts') + '">الشيفتات</button><button data-act="setSeg" data-seg="me" aria-pressed="' + (S.setSeg === 'me') + '">حسابي</button></div>';
+  let h = '<div class="seg"><button data-act="setSeg" data-seg="tasks" aria-pressed="' + (S.setSeg === 'tasks') + '">المهام</button><button data-act="setSeg" data-seg="shifts" aria-pressed="' + (S.setSeg === 'shifts') + '">الشيفتات</button><button data-act="setSeg" data-seg="auto" aria-pressed="' + (S.setSeg === 'auto') + '">التلقائي</button></div>';
   if (S.setSeg === 'shifts') return h + viewShifts();
-  if (S.setSeg === 'me') return h + viewMe();
+  if (S.setSeg === 'auto') return h + viewAuto();
   const g = [['مهام بداية الشهر', t => t.freq === 'monthly'], ['المهام اليومية للصيادلة', t => t.cat === 'pharmacist' && t.freq === 'daily'], ['مهام أسبوعية', t => t.freq === 'weekly'],
     ['مهام العمال', t => t.cat === 'worker' && t.freq === 'daily'], ['مهام خاصة (مرة واحدة)', t => t.freq === 'once']];
   h += '<div class="sect-h"><p>أي تعديل بيظهر للفريق فوراً. السجل القديم ما بيتأثرش.</p><button class="btn gold" data-act="taskForm">' + ic('plus') + 'مهمة جديدة</button></div>';
@@ -1132,6 +1280,7 @@ function sheetHtml() {
   else if (sh.type === 'shift') body = '<div class="hd"><h2>شيفتك النهارده</h2><button class="x" data-act="close" aria-label="قفل">' + ic('x') + '</button></div><div class="pills">' +
     phShifts().map(s => '<button data-act="setShift" data-shift="' + s.id + '" aria-pressed="' + (myShift(bizToday()) === s.id) + '">' + esc(s.name) + ' · ' + esc(s.start) + '</button>').join('') +
     '<button data-act="setShift" data-shift="">مش شغّال النهارده</button></div>';
+  else if (sh.type === 'queue') body = sheetQueue();
   else if (sh.type === 'user') body = sheetUser(sh);
   else if (sh.type === 'userMenu') body = sheetUserMenu(sh);
   else if (sh.type === 'temp') body = '<div class="hd"><h2>كود مؤقت لـ ' + esc(sh.name) + '</h2><button class="x" data-act="close">' + ic('x') + '</button></div>' +
@@ -1245,7 +1394,8 @@ async function loginSubmit() {
       const r = await call('auth.start', { uid: v('lId') });
       Object.assign(L, { uid: r.uid, first: r.first, hasPin: r.hasPin, email: r.email, sent: false, step: r.hasPin ? 'pin' : 'verify' });
     } else if (L.step === 'pin') {
-      const r = await call('auth.pin', { uid: L.uid, pin: v('lPin'), remember: rem });
+      const pin = v('lPin'), r = await call('auth.pin', { uid: L.uid, pin: pin, remember: rem });
+      await pinMark(r.user ? r.user.uid : L.uid, pin); touch();
       return done(r.token, rem);
     } else if (L.step === 'verify') {
       const r = await call('auth.verifyCode', { uid: L.uid, code: v('lCode') });
@@ -1255,6 +1405,7 @@ async function loginSubmit() {
       if (!new RegExp('^\\d{' + PIN_LEN + '}$').test(p1)) throw new Error('الـ PIN لازم يكون ' + PIN_LEN + ' أرقام.');
       if (p1 !== p2) throw new Error('الـ PIN والتأكيد مش زي بعض.');
       const r = await call('auth.setPin', { uid: L.uid, ticket: L.ticket, pin: p1, remember: rem });
+      await pinMark(r.user ? r.user.uid : L.uid, p1); touch();
       return done(r.token, rem);
     }
   } catch (e) { L.err = e.message; }
@@ -1264,45 +1415,69 @@ async function loginSubmit() {
 }
 
 /* ---------------- الهيكل ---------------- */
-// التبويبات اللي ممكن تتفتح من الأيقونات حتى لو مش في الشريط اللي تحت
-const TAB_EXTRA = { admin: ['map', 'refill', 'month', 'settings', 'me'], pharmacist: ['map', 'month'], worker: [] };
+// 1.4: كل تبويب تحت ليه حاجة واحدة بس. «المهام» و«المزيد» جواهم أقسام فوق.
+const TAB_EXTRA = { admin: ['month', 'map', 'team', 'settings', 'me'], pharmacist: ['month', 'map'], worker: [] };
+const GROUPS = { today: [['today', 'النهارده', 'today'], ['month', 'الشهر', 'month'], ['map', 'الجرد', 'map']], more: [['team', 'الفريق', 'team'], ['settings', 'الإعدادات', 'gear'], ['me', 'حسابي', 'user']] };
 function tabsFor(role) {
-  if (role === 'admin') return [['dash', 'الرئيسية', 'home'], ['today', 'اليوم', 'today'], ['ops', 'النواقص', 'cart'], ['targets', 'التحقيقات', 'target'], ['team', 'الفريق', 'team']];
+  if (role === 'admin') return [['targets', 'التحقيقات', 'target'], ['today', 'المهام', 'today'], ['ops', 'النواقص', 'cart'], ['refill', 'الريفل', 'pill'], ['more', 'المزيد', 'team']];
   if (role === 'worker') return [['today', 'مهامي', 'today'], ['map', 'الخريطة', 'map'], ['me', 'حسابي', 'user']];
-  return [['today', 'اليوم', 'today'], ['ops', 'النواقص', 'cart'], ['refill', 'الريفل', 'pill'], ['targets', 'التحقيقات', 'target'], ['me', 'حسابي', 'user']];
+  return [['targets', 'التحقيقات', 'target'], ['today', 'المهام', 'today'], ['ops', 'النواقص', 'cart'], ['refill', 'الريفل', 'pill'], ['me', 'حسابي', 'user']];
+}
+const homeTab = role => role === 'worker' ? 'today' : 'targets';   // المدير والصيادلة يفتحوا على داشبورد التحقيقات
+function groupOf(tab, role) {
+  if (role === 'worker') return tab;
+  if (tab === 'month' || tab === 'map' || tab === 'today') return 'today';
+  if (role === 'admin' && (tab === 'team' || tab === 'settings' || tab === 'me')) return 'more';
+  return tab;
+}
+S.lastIn = {};
+function tabBadges() {
+  const me = B().me, today = bizToday(), month = calToday().slice(0, 7), all = dayInst(today), mo = monthInst(month);
+  const missed = all.filter(i => !i.noStaff).filter(isMissed).concat(mo.filter(isMissed)).concat(onceInst().filter(isMissed));
+  const mine = all.filter(isMine).filter(i => !i.entry).length;
+  return { today: me.role === 'admin' ? missed.length : mine, ops: opsCounts().sh, month: mo.filter(i => !i.entry && i.t.cat !== 'worker').length, map: fmActive().length };
+}
+function groupSeg(g, bd) {
+  const list = GROUPS[g].filter(([k]) => k !== 'month' || B().me.role !== 'worker');
+  return '<section class="sect"><div class="seg gseg">' + list.map(([k, l, i]) => '<button data-act="tab" data-tab="' + k + '" aria-pressed="' + (S.tab === k) + '">' + l + (bd[k] && k !== S.tab ? ' <span class="sdot num">' + bd[k] + '</span>' : '') + '</button>').join('') + '</div></section>';
 }
 function render() {
   if (DRAG) return;
   const app = $('#app');
   syncPlan();
   if (!S.B) { app.innerHTML = S.token && !S.loginShown ? '<div class="loading"><div class="spin"></div></div>' : viewLogin(); $('#layer').innerHTML = demoBar() + toastHtml(); applyI18n(); return; }
+  if (LOCK.on) { $('#app').innerHTML = viewLock(); $('#layer').innerHTML = demoBar() + toastHtml(); applyI18n(); const f = $('#lkPin'); if (f && document.activeElement !== f) f.focus(); return; }
   indexLog();
   const me = B().me, tabs = tabsFor(me.role);
-  if (!tabs.some(t => t[0] === S.tab) && !(TAB_EXTRA[me.role] || []).includes(S.tab)) S.tab = tabs[0][0];
+  if (!tabs.some(t => t[0] === S.tab && t[0] !== 'more') && !(TAB_EXTRA[me.role] || []).includes(S.tab)) S.tab = homeTab(me.role);
+  const grp = groupOf(S.tab, me.role), bd = tabBadges(); S.lastIn[grp] = S.tab;
   const month = calToday().slice(0, 7), openMonth = monthInst(month).filter(i => !i.entry && i.t.cat !== 'worker').length;
   const y = window.scrollY;
-  let main = S.tab === 'dash' ? viewDash() : S.tab === 'month' ? viewMonth() : S.tab === 'team' ? viewTeam() : S.tab === 'settings' ? viewSettings() : S.tab === 'refill' ? viewRefill() : S.tab === 'map' ? viewMap() : S.tab === 'ops' ? viewOps() : S.tab === 'targets' ? viewTargets() : S.tab === 'me' ? viewMe() : viewToday();
+  let main = (me.role !== 'worker' && (grp === 'today' || grp === 'more') ? groupSeg(grp, bd) : '') + (S.tab === 'today' && me.role === 'admin' ? viewDash() : S.tab === 'month' ? viewMonth() : S.tab === 'team' ? viewTeam() : S.tab === 'settings' ? viewSettings() : S.tab === 'refill' ? viewRefill() : S.tab === 'map' ? viewMap() : S.tab === 'ops' ? viewOps() : S.tab === 'targets' ? viewTargets() : S.tab === 'me' ? viewMe() : viewToday());
   app.innerHTML = '<header class="top"><div class="wrap"><div class="bar"><a class="home" href="' + NEMI_HOME + '" aria-label="NEMI">' + logoImg() + '</a><div class="brand"><h1>NEMI</h1><p>صيدلية 983' + (DEMO ? ' · Preview' : '') + '</p></div>' +
     (me.role !== 'worker' ? '<button class="who callbtn" data-act="callSheet">' + ic('mega').replace('class="i"', 'class="i" style="width:15px;height:15px;vertical-align:-3px"') + ' استدعاء عامل</button>' : '') +
-    '<button class="who" data-act="refresh" title="تحديث"' + (me.role !== 'worker' ? ' style="margin-inline-start:6px"' : '') + '>' + ic('refresh').replace('class="i"', 'class="i" style="width:14px;height:14px;vertical-align:-2px"') + '<span class="wn"> ' + esc(bare(me.name)) + ' · ' + ROLE[me.role] + '</span></button></div>' +
-    '<nav class="tabs" role="tablist">' + tabs.map(([k, l, i]) => '<button role="tab" data-act="tab" data-tab="' + k + '" aria-selected="' + (S.tab === k) + '">' + ic(i) + '<span>' + l + '</span>' + (k === 'month' && openMonth ? '<span class="dot">' + openMonth + '</span>' : '') + (k === 'ops' && opsCounts().sh ? '<span class="dot">' + opsCounts().sh + '</span>' : '') + '</button>').join('') + '</nav></div>' +
+    qBadge() + '<button class="who" data-act="refresh" title="تحديث"' + (me.role !== 'worker' ? ' style="margin-inline-start:6px"' : '') + '>' + ic('refresh').replace('class="i"', 'class="i" style="width:14px;height:14px;vertical-align:-2px"') + '<span class="wn"> ' + esc(bare(me.name)) + ' · ' + ROLE[me.role] + '</span></button></div>' +
+    '<nav class="tabs" role="tablist">' + tabs.map(([k, l, i]) => '<button role="tab" data-act="tab" data-tab="' + k + '" aria-selected="' + (grp === k) + '">' + ic(i) + '<span>' + l + '</span>' + ((k === 'today' || k === 'ops') && bd[k] && me.role !== 'worker' ? '<span class="dot">' + bd[k] + '</span>' : '') + '</button>').join('') + '</nav></div>' +
     '<div class="ribbon"></div></header><main class="wrap">' + main + '</main>';
   $('#layer').innerHTML = sheetHtml() + alarmHtml() + demoBar() + toastHtml();
   applyI18n(); if (S.tab === 'map') fitSvgLabels();
   if (S.keepScroll) window.scrollTo(0, y);
   navSync();
 }
+// وقت التسجيل: «12/08 09:32» حتى لو الشيت رجّعه كتاريخ كامل
+function atL(s) { s = String(s || ''); if (!/^\d{4}-\d{2}-\d{2}/.test(s)) { const d = new Date(s); if (!isNaN(d)) { const x = new Date(d.getTime() + 3 * 36e5).toISOString(); s = x.slice(0, 10) + ' ' + x.slice(11, 16); } } return s.slice(5).replace('-', '/'); }
 function toastHtml() { return S.toast ? '<div class="toast" role="status"><span>' + esc(S.toast.text) + '</span>' + (S.toast.undo ? '<button data-act="undo" data-key="' + esc(S.toast.undo) + '">Undo</button>' : '') + '</div>' : ''; }
 let toastT;
 function toast(text, undo) { S.toast = { text: text, undo: undo || '' }; clearTimeout(toastT); toastT = setTimeout(() => { S.toast = null; rerender(); }, undo ? 6000 : 3500); rerender(); }
 function rerender() { S.keepScroll = true; render(); S.keepScroll = false; }
 async function boot() {
-  try { const was = S.B && S.B.me.uid; S.B = await call('boot'); if (was !== S.B.me.uid) { FM.mid = ''; FM.zone = ''; } S.users = null; S.notif = null; syncLang(); rerender(); pollCalls(); startSSE(); }
+  try { const was = S.B && S.B.me.uid; S.B = await call('boot'); if (was !== S.B.me.uid) { FM.mid = ''; FM.zone = ''; } S.users = null; S.notif = null; syncLang(); rerender(); pollCalls(); startSSE(); lockCheck(); setTimeout(() => qFlush(), 800); }
   catch (e) { if (!S.B) { S.loginShown = true; S.login = { step: 'id', err: e.message }; render(); } else toast(e.message); }
 }
 function logout(silent) {
   stopSSE(); stopSiren(); S.token = ''; S.B = null; S.users = null; S.sheet = null; S.calls = null; S.alarm = null; S.notif = null; S.loginShown = true; S.login = { step: 'id', err: silent ? 'الجلسة انتهت. ادخل تاني.' : '' };
-  try { localStorage.removeItem('p983_tok'); sessionStorage.removeItem('p983_tok'); } catch (e) { }
+  try { localStorage.removeItem('p983_tok'); sessionStorage.removeItem('p983_tok'); localStorage.removeItem('p983_pinh'); localStorage.removeItem('p983_act'); } catch (e) { }
+  LOCK.on = false; S.auto = null;
   if (DEMO) Mock.logout();
   render();
 }
@@ -1357,7 +1532,7 @@ document.addEventListener('click', async e => {
   if (/^(tg|cp)[A-Z]/.test(a)) { await tgAct(a, D, el); return; }
   if (/^(ops[A-Z]|sh(Order|OrderAll|Unorder|Del|Copy)$|cu(Done|Undo|Del)$|st(Done|Undo|Del)$|note(Add|Tag|Keep|Done|Del)$)/.test(a)) { await opsAct(a, D, el); return; }
   switch (a) {
-    case 'tab': S.tab = D.tab; if (D.seg) S.teamSeg = D.seg; S.sheet = null; render(); window.scrollTo(0, 0); break;
+    case 'tab': S.tab = D.tab === 'more' ? (S.lastIn.more || 'team') : (D.tab === 'today' && B().me.role !== 'worker' && S.lastIn.today && groupOf(S.tab, B().me.role) !== 'today' ? S.lastIn.today : D.tab); if (D.seg) S.teamSeg = D.seg; S.sheet = null; render(); window.scrollTo(0, 0); break;
     case 'refresh': await boot(); RF.loaded = ''; toast('Updated'); break;
     case 'close': S.sheet = null; rerender(); break;
     case 'lStep': S.login.step = D.step; S.login.err = ''; if (D.step === 'id') S.login = { step: 'id', uid: S.login.uid }; render(); break;
@@ -1370,6 +1545,11 @@ document.addEventListener('click', async e => {
     case 'rep': S.rep = +D.n; rerender(); break;
     case 'teamSeg': S.teamSeg = D.seg; render(); break;
     case 'setSeg': S.setSeg = D.seg; S.shiftDraft = null; render(); break;
+    case 'qShow': S.sheet = { type: 'queue' }; rerender(); break;
+    case 'qDel': qSave(qLoad().filter(x => x.cid !== D.cid)); if (!qMine().length) S.sheet = null; rerender(); break;
+    case 'qSend': await qFlush(true); if (!qMine().length) S.sheet = null; rerender(); break;
+    case 'lockOut': LOCK.on = false; logout(); break;
+    case 'autoCfg': case 'autoEod': case 'autoBk': await autoAct(a, D); break;
     case 'week': S.week = +D.n === 0 ? bizToday() : addDays(S.week || bizToday(), +D.n); render(); break;
     case 'copyWeek': weekDays().forEach(d => B().users.filter(u => u.role !== 'worker').forEach(u => { const src = rosterOn(addDays(d, -7))[u.uid] || ''; if (src !== (rosterOn(d)[u.uid] || '')) S.rosterEdits[d + '|' + u.uid] = src; })); rerender(); break;
     case 'saveRoster': try { const items = Object.keys(S.rosterEdits).map(k => { const [d, u] = k.split('|'); return { date: d, uid: u, shift: S.rosterEdits[k] }; }); const r = await call('roster.set', { items: items }); B().roster = r.roster; S.rosterEdits = {}; toast('الجدول اتحفظ ✓'); } catch (er) { toast(er.message); } break;
@@ -1421,6 +1601,8 @@ document.addEventListener('click', async e => {
     case 'setLang': setLang(D.l); break;
     case 'theme': try { localStorage.setItem('j3-theme', D.t); } catch (er) { } applyTheme(); rerender(); break;
     case 'demoAs': Mock.switchTo(D.uid); break;
+    case 'demoNet': S.fakeOffline = !S.fakeOffline; toast(S.fakeOffline ? 'معاينة: النت قاطع — جرّب تضيف ناقص أو نوتة' : 'معاينة: النت رجع'); if (!S.fakeOffline) qFlush(); rerender(); break;
+    case 'demoLock': LOCK.on = true; LOCK.err = ''; render(); break;
     case 'callSheet': S.sheet = { type: 'call', reason: 'counter', note: '' }; rerender(); pollCalls(); break;
     case 'callW': sendCall(D.uid, D.reason); break;
     case 'cReason': S.sheet.reason = D.k; rerender(); break;
@@ -1469,7 +1651,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 const Mock = (() => {
   let seed = 983; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const hr = str => { let h = 2166136261; for (let c of str) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15; return (h >>> 0) / 4294967296; };
-  const db = { users: [], shifts: [], tasks: [], log: [], roster: [] }, PINS = {}, me = { uid: '' };
+  const db = { users: [], shifts: [], tasks: [], log: [], roster: [] }, PINS = {}, me = { uid: '' }, AUTOC = { lockMin: 10, eodOn: true, eodHour: 22, bkOn: true, bkKeep: 8 };
   const U = (uid, role, name, phone, email, pin) => { db.users.push({ uid, role, name, phone, email, state: 'نشط', shift: '', hasPin: !!pin, locked: false, tempActive: false, last: pin ? '2026-11-30 21:40' : '' }); if (pin) PINS[uid] = pin; };
   U('1', 'admin', 'د. قاسم', '0500000001', 'q•••@gmail.com', '111983');
   U('2045', 'pharmacist', 'د. بهاء', '0500000002', 'b•••@gmail.com', '482915'); U('2046', 'pharmacist', 'د. هشام', '0500000003', '', '482915');
@@ -1558,6 +1740,11 @@ const Mock = (() => {
   const cur = () => db.users.find(u => u.uid === me.uid);
   const routes = {
     'auth.start': b => { const u = find(b.uid); return { uid: u.uid, first: bare(u.name).split(' ')[0], role: u.role, hasPin: !!PINS[u.uid], email: u.email, pinLen: 6 }; },
+    'auth.recheck': b => { const u = cur(); if (PINS[u.uid] !== String(b.pin)) fail('الـ PIN غلط.'); return { okPin: true }; },
+    'auto.state': () => ({ auto: Object.assign({ installed: true, lastTick: calToday() + ' 08:00', lastEod: calToday().slice(0, 10), lastBk: '', bkUrl: '' }, AUTOC), myTopic: 'p983-demo-admin', ntfy: 'https://ntfy.sh' }),
+    'auto.cfg': b => { Object.keys(b).forEach(k => { if (k in AUTOC) AUTOC[k] = b[k]; }); return { auto: Object.assign({ installed: true, lastTick: calToday() + ' 08:00' }, AUTOC) }; },
+    'auto.eodTest': () => ({ sent: { title: 'ملخص صيدلية 983 (معاينة)', body: '' } }),
+    'auto.backup': () => ({ backup: { name: 'نسخة' }, auto: Object.assign({ installed: true, lastBk: calToday() + ' 09:00' }, AUTOC) }),
     'auth.pin': b => { const u = find(b.uid); if (PINS[u.uid] !== String(b.pin)) fail('الـ PIN غلط. فاضل 4 محاولات.'); me.uid = u.uid; return { token: 'demo', user: pub(u) }; },
     'auth.sendCode': b => { const u = find(b.uid); return { sent: true, email: u.email }; },
     'auth.verifyCode': b => { find(b.uid); if (String(b.code) !== '000000') fail('الكود غلط أو انتهت صلاحيته. (في المعاينة: 000000)'); return { ticket: 't' }; },
@@ -1606,7 +1793,7 @@ const Mock = (() => {
 function demoBar() {
   if (!DEMO) return '';
   const cur = Mock.current();
-  return '<div class="demo-bar"><span>معاينة كـ</span>' + [['1', 'المدير'], ['3101', 'صيدلي'], ['5001', 'عامل'], ['login', 'الدخول']].map(([u, l]) => '<button data-act="demoAs" data-uid="' + u + '" aria-pressed="' + (u === 'login' ? !cur : cur === u) + '">' + l + '</button>').join('') + '</div>';
+  return '<div class="demo-bar"><span>معاينة كـ</span>' + [['1', 'المدير'], ['3101', 'صيدلي'], ['5001', 'عامل'], ['login', 'الدخول']].map(([u, l]) => '<button data-act="demoAs" data-uid="' + u + '" aria-pressed="' + (u === 'login' ? !cur : cur === u) + '">' + l + '</button>').join('') + (cur && cur !== '5001' ? '<button data-act="demoNet" aria-pressed="' + !!S.fakeOffline + '">' + (S.fakeOffline ? 'النت قاطع' : 'اقطع النت') + '</button><button data-act="demoLock">قفل</button>' : '') + '</div>';
 }
 
 
@@ -2848,7 +3035,7 @@ function sheetFace(sh) {
   }
   const p = fmProg(m.id)[sh.f];
   if (p) {
-    h += '<div class="banner ok">' + ic('check') + esc('اتعمل بواسطة ' + p.name + ' — ' + p.at.slice(5).replace('-', '/')) + (p.n ? esc(' · العدد ' + p.n) : '') + '</div>' + (p.note ? '<p class="muted">' + esc(p.note) + '</p>' : '') +
+    h += '<div class="banner ok">' + ic('check') + esc('اتعمل بواسطة ' + p.name + ' — ' + atL(p.at)) + (p.n ? esc(' · العدد ' + p.n) : '') + '</div>' + (p.note ? '<p class="muted">' + esc(p.note) + '</p>' : '') +
       (p.photo && p.photo.indexOf('http') === 0 ? '<a class="linkbtn" target="_blank" rel="noopener" href="' + esc(p.photo) + '">الصورة</a>' : '');
     if (m.type === 'exp_record' || m.type === 'exp_pull') { const mine = fmB().exp.filter(e => e.m === m.id && e.face === sh.f && e.st !== 'ملغي'); if (mine.length) h += '<div class="fmitems">' + mine.map(e => expRow(e, null, false)).join('') + '</div>'; }
     const canU = me.role === 'admin' || (p.uid === me.uid && Date.now() - Date.parse(p.at.replace(' ', 'T') + ':00+03:00') < 12 * 36e5);
@@ -3345,13 +3532,13 @@ function viewShort() {
   if (A.length) h += '<section class="sect"><div class="list">' + A.map(a => '<details class="card shrow"><summary><span class="code ltr">' + esc(a.code) + '</span><span class="shn">' + esc(a.name) + '</span><b class="shq num">' + a.qty + '</b>' +
     '<span class="meta">' + (a.ns ? '<span class="chip">' + esc(a.ns === 1 ? 'زميل' : a.ns + ' زملاء') + '</span>' : '') + (a.nc ? '<span class="chip gold">' + esc(a.nc === 1 ? 'عميل' : a.nc + ' عملاء') + '</span>' : '') + '</span>' +
     '<button class="btn ok sm shbtn" data-act="shOrder" data-code="' + esc(a.code) + '">' + ic('check') + 'اتطلب</button></summary>' +
-    '<div class="in feed">' + a.lines.map(l => '<div><time class="num">' + esc(l.at.slice(5).replace('-', '/')) + '</time><span>' + esc(bare(l.by)) + ' — ' + l.qty + (l.kind === 'عميل' ? ' · عميل' : '') + (l.note ? ' · ' + esc(l.note) : '') + '</span>' +
+    '<div class="in feed">' + a.lines.map(l => '<div><time class="num">' + esc(atL(l.at)) + '</time><span>' + esc(bare(l.by)) + ' — ' + l.qty + (l.kind === 'عميل' ? ' · عميل' : '') + (l.note ? ' · ' + esc(l.note) : '') + '</span>' +
       (l.kind !== 'عميل' && (B().me.role === 'admin' || l.uid === B().me.uid) ? '<button class="linkbtn" data-act="shDel" data-id="' + esc(l.id) + '">Delete</button>' : '') + '</div>').join('') + '</div></details>').join('') + '</div></section>';
   else h += '<div class="empty">أي زميل ينقص معاه صنف يضيفه من «ناقص»، والقايمة بتتجمع هنا لحد ما حد يطلبها.</div>';
   const ord = {}; opsB().lines.filter(l => l.st === 'اتطلب').forEach(l => { const k = l.stAt + '|' + l.code, o = ord[k] || (ord[k] = { at: l.stAt, by: l.stBy, code: l.code, name: l.name, qty: 0 }); o.qty += l.qty; });
   const O = Object.values(ord).sort((a, b) => a.at < b.at ? 1 : -1);
   if (O.length) h += '<section class="sect"><details class="acc"><summary><div class="ttl"><b>اتطلب (آخر 3 أيام)</b></div><span class="frac num">' + O.length + '</span></summary><div class="in feed">' +
-    O.map(o => '<div><time class="num">' + esc(o.at.slice(5).replace('-', '/')) + '</time><span><span class="ltr">' + esc(o.code) + '</span> ' + esc(o.name) + ' — ' + o.qty + ' · ' + esc(bare(o.by)) + '</span><button class="linkbtn" data-act="shUnorder" data-code="' + esc(o.code) + '" data-at="' + esc(o.at) + '">Undo</button></div>').join('') + '</div></details></section>';
+    O.map(o => '<div><time class="num">' + esc(atL(o.at)) + '</time><span><span class="ltr">' + esc(o.code) + '</span> ' + esc(o.name) + ' — ' + o.qty + ' · ' + esc(bare(o.by)) + '</span><button class="linkbtn" data-act="shUnorder" data-code="' + esc(o.code) + '" data-at="' + esc(o.at) + '">Undo</button></div>').join('') + '</div></details></section>';
   return h;
 }
 function custWa(c) {
@@ -3364,7 +3551,7 @@ function viewCust() {
   let h = '<section class="card opshead"><div class="fmh"><span class="fmi">' + ic('user') + '</span><div style="display:grid;gap:2px"><b>الأصناف الباقية للعملاء</b><span class="muted small">' + esc(P.length ? P.length + ' عميل مستني' : 'مفيش عملاء مستنيين') + '</span></div><button class="btn sm" data-act="opsSheet" data-t="cust">' + ic('plus') + 'عميل</button></div>' +
     '<input class="ltr opsfind" data-opsv="phoneQ" inputmode="tel" placeholder="دوّر برقم جوال العميل" value="' + esc(OPS.phone || '') + '"></section>';
   const card = c => { const ls = opsB().lines.filter(l => l.cust === c.id), me = B().me;
-    return '<article class="card cust' + (c.st === 'اتسلّم' ? ' done' : '') + '"><div class="cuh"><a class="ltr num cuphone" href="tel:' + esc(c.phone) + '">' + esc(c.phone) + '</a>' + (c.type ? '<span class="chip">' + esc(c.type) + '</span>' : '') + '<span class="muted small">' + esc(c.at.slice(5).replace('-', '/') + ' · ' + bare(c.by)) + '</span></div>' +
+    return '<article class="card cust' + (c.st === 'اتسلّم' ? ' done' : '') + '"><div class="cuh"><a class="ltr num cuphone" href="tel:' + esc(c.phone) + '">' + esc(c.phone) + '</a>' + (c.type ? '<span class="chip">' + esc(c.type) + '</span>' : '') + '<span class="muted small">' + esc(atL(c.at) + ' · ' + bare(c.by)) + '</span></div>' +
       '<div class="culist">' + ls.map(l => '<div><span class="code ltr">' + esc(l.code) + '</span><span>' + esc(l.name) + '</span><b class="num">' + l.qty + '</b><span class="chip ' + (l.st === 'اتطلب' ? 'ok' : 'wait') + '">' + (l.st === 'اتطلب' ? 'اتطلب' : 'لسه') + '</span></div>').join('') + '</div>' +
       (c.note ? '<p class="muted small">' + esc(c.note) + '</p>' : '') +
       '<div class="actions">' + (c.st === 'مستني' ? '<button class="btn ok sm" data-act="cuDone" data-id="' + esc(c.id) + '">' + ic('check') + 'اتسلّم</button><a class="btn wa sm" target="_blank" rel="noopener" href="' + esc(custWa(c)) + '">' + ic('wa') + 'بلّغ العميل</a>' + (me.role === 'admin' || c.uid === me.uid ? '<button class="btn ghost sm" data-act="cuDel" data-id="' + esc(c.id) + '">Delete</button>' : '') : '<span class="muted small">' + esc('اتسلّم ' + c.stAt.slice(5).replace('-', '/') + ' · ' + bare(c.stBy)) + '</span><button class="linkbtn" data-act="cuUndo" data-id="' + esc(c.id) + '">Undo</button>') + '</div></article>'; };
@@ -3376,7 +3563,7 @@ function viewStock() {
   const all = opsB().stock, O = all.filter(t => t.st === 'مفتوح').sort((a, b) => a.at < b.at ? 1 : -1), D = all.filter(t => t.st === 'اتعدّل').sort((a, b) => a.stAt < b.stAt ? 1 : -1), me = B().me;
   let h = '<section class="card opshead"><div class="fmh"><span class="fmi">' + ic('scale') + '</span><div style="display:grid;gap:2px"><b>أصناف رصيدها غلط</b><span class="muted small">' + esc(O.length ? O.length + ' صنف محتاج تعديل على السيستم' : 'كل الأرصدة اتظبطت') + '</span></div><button class="btn sm" data-act="opsSheet" data-t="stock">' + ic('plus') + 'رصيد</button></div></section>';
   const row = t => '<article class="card strow' + (t.st === 'اتعدّل' ? ' done' : '') + '"><div class="sth"><span class="code ltr">' + esc(t.code) + '</span><b>' + esc(t.name) + '</b><span class="stq num ' + (t.dir === 'زيادة' ? 'plus' : 'minus') + '">' + (t.dir === 'زيادة' ? '+' : '−') + t.qty + '</span></div>' +
-    '<span class="muted small">' + esc((t.dir === 'زيادة' ? 'السيستم محتاج يزيد ' : 'السيستم محتاج يقل ') + t.qty + ' · ' + bare(t.by) + ' · ' + t.at.slice(5).replace('-', '/')) + '</span>' + (t.note ? '<p class="muted small">' + esc(t.note) + '</p>' : '') +
+    '<span class="muted small">' + esc((t.dir === 'زيادة' ? 'السيستم محتاج يزيد ' : 'السيستم محتاج يقل ') + t.qty + ' · ' + bare(t.by) + ' · ' + atL(t.at)) + '</span>' + (t.note ? '<p class="muted small">' + esc(t.note) + '</p>' : '') +
     '<div class="actions">' + (t.st === 'مفتوح' ? '<button class="btn ok sm" data-act="stDone" data-id="' + esc(t.id) + '">' + ic('check') + 'اتعدّل</button>' + (me.role === 'admin' || t.uid === me.uid ? '<button class="btn ghost sm" data-act="stDel" data-id="' + esc(t.id) + '">Delete</button>' : '') : '<span class="muted small">' + esc('اتعدّل ' + t.stAt.slice(5).replace('-', '/') + ' · ' + bare(t.stBy)) + '</span><button class="linkbtn" data-act="stUndo" data-id="' + esc(t.id) + '">Undo</button>') + '</div></article>';
   h += O.length ? '<section class="sect"><div class="list">' + O.map(row).join('') + '</div></section>' : '<div class="empty">لو لقيت صنف رصيده على السيستم مش مظبوط، سجّله من «رصيد» وأي زميل يصلّحه ويعلّم عليه.</div>';
   if (D.length) h += '<section class="sect"><details class="acc"><summary><div class="ttl"><b>اتعدّل (آخر 7 أيام)</b></div><span class="frac num">' + D.length + '</span></summary><div class="in list">' + D.map(row).join('') + '</div></details></section>';
@@ -3404,7 +3591,7 @@ function sheetOps(sh) {
 }
 
 /* ---------- الأحداث ---------- */
-async function opsCall(action, body, ok) { try { S.busy = true; const r = await call(action, body); opsMerge(r); S.busy = false; if (ok) toast(ok); else rerender(); return r; } catch (er) { S.busy = false; if (S.sheet && S.sheet.type === 'ops') { S.sheet.err = er.message; rerender(); } else toast(er.message); return null; } }
+async function opsCall(action, body, ok) { try { S.busy = true; const r = await call(action, body); opsMerge(r); S.busy = false; if (ok) toast(ok); else rerender(); return r; } catch (er) { S.busy = false; if (er.queued) { rerender(); return { queued: true }; } if (S.sheet && S.sheet.type === 'ops') { S.sheet.err = er.message; rerender(); } else toast(er.message); return null; } }
 async function opsAct(a, D) {
   const sh = S.sheet && S.sheet.items ? S.sheet : null;
   if (sh || a.indexOf('note') === 0) opsGrab();
@@ -3552,19 +3739,13 @@ function viewToday() {
   const mine = all.filter(isMine).concat(once.filter(isMine));
   let h = heroToday(mine);
   if (me.role === 'worker') {
-    return h + '<section class="sect worker"><div class="list">' + (mine.length ? sortInst(mine).map(i => taskCard(i)).join('') : '<div class="empty">مفيش مهام النهارده</div>') + '</div></section>' + fmCompact('today');
+    return h + '<section class="sect worker"><div class="list">' + (mine.length ? sortInst(mine).map(i => taskCard(i)).join('') : '<div class="empty">مفيش مهام النهارده</div>') + '</div></section>';
   }
-  const sh = myShift(today), ws = workersNow(), on = ws.filter(w => w.on)[0];
-  h += tilesHtml([
-    on ? ['استدعاء ' + bare(on.u.name), 'mega', 'callW', ' data-uid="' + esc(on.u.uid) + '" data-reason="counter"', '', '#E58A2E'] : ['استدعاء عامل', 'mega', 'callSheet', '', '', '#E58A2E'],
-    ['ناقص', 'cart', 'opsSheet', ' data-t="short"', '', '#2463D6'], ['باقي عميل', 'user', 'opsSheet', ' data-t="cust"', '', '#14805A'], ['رصيد غلط', 'scale', 'opsSheet', ' data-t="stock"', '', '#B83A8F']]);
+  const sh = myShift(today);
   if (!sh) h += '<div class="card" style="display:grid;gap:10px"><h3>إنت في أنهي شيفت النهارده؟</h3><div class="pills">' + phShifts().map(s => '<button data-act="setShift" data-shift="' + s.id + '">' + esc(s.name) + ' <span class="muted small">' + esc(s.start) + '</span></button>').join('') + '</div></div>';
   h += '<section class="sect"><div class="sect-h"><h2>مهامي النهارده</h2><p>' + (sh ? esc(shiftName(sh)) : '') + '</p></div><div class="list">' +
     (mine.length ? sortInst(mine).map(i => taskCard(i, { showShift: true })).join('') : '<div class="empty">مفيش مهام ليك دلوقتي</div>') + '</div></section>';
   h += notesCard();
-  h += fmCompact('today');
-  const month = calToday().slice(0, 7), open = monthInst(month).filter(i => !i.entry), late = open.filter(isMissed).length;
-  if (open.length) h += '<section class="sect"><button class="card rowlink" data-act="tab" data-tab="month"><span class="fmi sm">' + ic('month') + '</span><span class="mt"><b>مهام بداية الشهر</b><span class="muted small">' + esc(open.length + ' لسه' + (late ? ' · ' + late + ' متأخرة' : '')) + '</span></span>' + ic('chevron', 'i chev') + '</button></section>';
   const byShift = {};
   all.filter(i => i.t.cat === 'pharmacist' && i.shift !== '-').forEach(i => { (byShift[i.shift] = byShift[i.shift] || []).push(i); });
   const order = B().shifts.filter(s => s.active && byShift[s.id] && s.id !== sh);
@@ -3579,12 +3760,11 @@ function viewDash() {
   let h = '<section class="hero"><div class="row"><div style="display:grid;gap:8px;min-width:0"><span class="eyebrow">' + dateLbl(today) + '</span><h2>' + esc(greet() + '، د. ' + bare(B().me.name)) + '</h2>' +
     '<div class="facts"><div><b class="num">' + pct(done, req.length) + '%</b><span>إنجاز النهارده</span></div><div><b class="num">' + missed.length + '</b><span>محتاجة متابعة</span></div></div></div>' +
     '<div class="ring" style="--p:' + pct(done, req.length) + '"><div><div><b class="num">' + done + '/' + req.length + '</b><br><span>النهارده</span></div></div></div></div></section>';
-  h += tilesHtml([['اليوم', 'today', 'tab', ' data-tab="today"', mine, '#2463D6'], ['النواقص', 'cart', 'tab', ' data-tab="ops"', c.sh, '#1FA3BA'], ['التحقيقات', 'target', 'tab', ' data-tab="targets"', '', '#E58A2E'], ['الخريطة', 'map', 'tab', ' data-tab="map"', act, '#14805A'],
-    ['الريفل', 'pill', 'tab', ' data-tab="refill"', '', '#8E6BBF'], ['مهام الشهر', 'month', 'tab', ' data-tab="month"', mo.length - modone, '#C0392B'], ['الفريق', 'team', 'tab', ' data-tab="team"', '', '#3D4FA8'], ['الإعدادات', 'gear', 'tab', ' data-tab="settings"', '', '#6D7F95']]);
-  if (c.cu || c.st) h += '<section class="sect"><div class="chips2">' + (c.cu ? '<button class="chip2" data-act="opsGo" data-s="cu">' + ic('user') + esc(c.cu + ' عميل مستني صنف') + '</button>' : '') + (c.st ? '<button class="chip2" data-act="opsGo" data-s="st">' + ic('scale') + esc(c.st + ' رصيد غلط') + '</button>' : '') + '</div></section>';
   if (missed.length) h += '<section class="sect"><div class="sect-h"><h2>محتاجة متابعة</h2><p>فات وقتها وما اتسجّلتش</p></div><div class="list">' + missed.slice(0, 3).map(i => missedRow(i)).join('') + '</div>' +
     (missed.length > 3 ? '<details class="more" data-fold="missed"' + (S.folds.missed ? ' open' : '') + '><summary class="linkbtn">' + esc('الباقي (' + (missed.length - 3) + ')') + '</summary><div class="list">' + missed.slice(3).map(i => missedRow(i)).join('') + '</div></details>' : '') + '</section>';
-  h += fmCompact('dash');
+  const myL = all.filter(isMine).concat(onceInst().filter(i => !i.entry || Date.now() - Date.parse(i.entry.at) < 3 * 864e5).filter(isMine));
+  if (myL.length) h += '<section class="sect"><div class="sect-h"><h2>مهامي النهارده</h2></div><div class="list">' + sortInst(myL).map(i => taskCard(i, { showShift: true })).join('') + '</div></section>';
+  h += notesCard();
   const byShift = {};
   all.filter(i => i.t.cat === 'pharmacist').forEach(i => { const k = i.shift === '-' ? '-' : i.shift; (byShift[k] = byShift[k] || []).push(i); });
   let sh = B().shifts.filter(s => s.active && byShift[s.id]).map(s => shiftAcc(today, s.id, byShift[s.id], false)).join('');
@@ -3639,15 +3819,66 @@ function viewTargets() {
   if (!M.rows.length) return h + '<div class="empty">' + (admin ? 'سجّل تارجت ' + monthLbl(TG.month) + ' من زرار «التارجت» — بعدها حدّث المبيعات كل يوم.' : 'المدير لسه ما سجّلش تارجت الشهر ده.') + '</div>';
   if (!M.d) return h + '<div class="empty">التارجت متسجّل. أول تحديث للمبيعات هيظهر هنا الأرقام والمطلوب يومياً.</div>';
   const tot = M.rows.find(r => r.k === 'total'), rest = M.rows.filter(r => r.k !== 'total'), exp = M.d / M.D;
-  if (tot) h += '<section class="card tgbig ' + tgCls(tot) + '"><div class="tgbh"><span>Total sales</span><b class="num">' + pctS(tot.pct) + '</b></div><div class="tgbn num">' + money(tot.A) + '<span> / ' + money(tot.T) + '</span></div>' +
-    tgBar(tot, exp) + '<div class="tgfacts"><div><b class="num">' + money(tot.need) + '</b><span>المطلوب يومياً</span></div><div><b class="num">' + money(tot.avg) + '</b><span>متوسط اليوم</span></div><div><b class="num">' + pctS(tot.fcPct) + '</b><span>المتوقع آخر الشهر</span></div></div></section>';
-  h += '<section class="sect"><div class="list">' + rest.map(r => '<article class="card tgrow ' + tgCls(r) + '"><div class="tgrh"><b>' + r.l + '</b><span class="num tgp">' + pctS(r.pct) + '</span></div>' +
-    '<div class="tgrn num">' + money(r.A) + ' <span class="muted">/ ' + money(r.T) + '</span>' + (r.k === 'own' && r.ownPct != null ? ' <span class="chip">' + esc('السيستم ' + r.ownPct + '%') + '</span>' : '') + '</div>' + tgBar(r, exp) +
-    '<div class="tgmeta"><span>' + esc('المطلوب يومياً ') + '<b class="num">' + money(r.need) + '</b></span><span>' + esc('المتوقع ') + '<b class="num">' + pctS(r.fcPct) + '</b></span></div></article>').join('') + '</div></section>';
+  if (tot) h += tgHero(M, tot) + tgDaily(M, tot);
+  if (rest.length) h += '<section class="sect"><div class="sect-h"><h2>باقي التحقيقات</h2></div><div class="tgminis">' + rest.map(r => tgMini(r, exp)).join('') + '</div></section>';
+  setTimeout(() => { TG.seen['r' + TG.month] = 1; TG.seen['b' + TG.month] = 1; }, 1600);
   const hist = M.rec.days.slice().sort((a, b) => b.d - a.d);
-  h += foldHtml('سجل التحديثات', 'clock', '<div class="card feed">' + hist.map(x => '<div><time class="num">' + esc('يوم ' + x.d) + '</time><span>Total ' + money(x.vals.total) + ' · ' + esc(bare(x.by) + ' · ' + x.at.slice(5).replace('-', '/')) + '</span>' + (admin ? '<button class="linkbtn" data-act="tgDayDel" data-d="' + x.d + '">Delete</button>' : '') + '</div>').join('') + '</div>', hist.length);
+  h += foldHtml('سجل التحديثات', 'clock', '<div class="card feed">' + hist.map(x => '<div><time class="num">' + esc('يوم ' + x.d) + '</time><span>Total ' + money(x.vals.total) + ' · ' + esc(bare(x.by) + ' · ' + atL(x.at)) + '</span>' + (admin ? '<button class="linkbtn" data-act="tgDayDel" data-d="' + x.d + '">Delete</button>' : '') + '</div>').join('') + '</div>', hist.length);
   return h;
 }
+/* ---------- 1.4: داشبورد التحقيقات (حلقة التارجت + مبيعات كل يوم + حلقات صغيرة) ---------- */
+TG.seen = {};
+const TG_ST = { ok: ['check', 'على الطريق'], warn: ['clock', 'قريبين'], bad: ['alert', 'أقل من المطلوب'] };
+function tgRing(pct, exp, size, opt) {
+  opt = opt || {}; const r = size / 2 - (opt.w || 12) / 2 - 4, c = size / 2, C = 2 * Math.PI * r, p = Math.max(0, Math.min(1, pct)), w = opt.w || 12;
+  const ang = (Math.min(1, Math.max(0, exp)) * 360 - 90) * Math.PI / 180, mx = c + r * Math.cos(ang), my = c + r * Math.sin(ang);
+  return '<svg class="tgring' + (opt.anim ? ' anim' : '') + '" viewBox="0 0 ' + size + ' ' + size + '" width="' + size + '" height="' + size + '" role="img" aria-label="' + esc(pctS(pct)) + '">' +
+    (opt.grad ? '<defs><linearGradient id="' + opt.grad + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD66B"/><stop offset="1" stop-color="#F08A2E"/></linearGradient></defs>' : '') +
+    '<circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="none" stroke="' + (opt.track || 'var(--sunk)') + '" stroke-width="' + w + '"/>' +
+    (p > 0 ? '<circle class="arc" cx="' + c + '" cy="' + c + '" r="' + r + '" fill="none" stroke="' + (opt.grad ? 'url(#' + opt.grad + ')' : opt.color || 'var(--accent)') + '" stroke-width="' + w + '" stroke-linecap="round" stroke-dasharray="' + (p * C).toFixed(1) + ' ' + C.toFixed(1) + '" style="--len:' + (p * C).toFixed(1) + '" transform="rotate(-90 ' + c + ' ' + c + ')"/>' : '') +
+    (exp > 0 && exp < 1 ? '<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="' + (w / 2 + 1.5) + '" fill="' + (opt.pace || 'var(--surface)') + '" stroke="' + (opt.paceStroke || 'var(--ink)') + '" stroke-width="2"><title>المفروض نكون هنا النهارده</title></circle>' : '') + '</svg>';
+}
+function tgDaily(M, tot) {   // مبيعات كل يوم من التحديثات (التحديث اللي بيغطي كذا يوم بيتقسم عليهم بالتساوي)
+  const days = M.rec.days.slice().sort((a, b) => a.d - b.d), per = {}; let prevD = 0, prevV = 0;
+  days.forEach(x => { const v = Number(x.vals.total) || 0, span = x.d - prevD; if (span > 0) for (let d = prevD + 1; d <= x.d; d++) per[d] = { v: Math.max(0, v - prevV) / span, avg: span > 1, span }; prevD = x.d; prevV = v; });
+  const W = 340, H = 150, top = 18, base = 120, D = M.D, gap = 2, bw = (W - gap * (D - 1)) / D, vals = Object.values(per).map(x => x.v);
+  const max = Math.max(tot.need, ...vals, 1) * 1.12, y = v => base - (v / max) * (base - top);
+  let g = '<line x1="0" x2="' + W + '" y1="' + base + '" y2="' + base + '" stroke="var(--line)" stroke-width="1"/>';
+  for (let d = 1; d <= D; d++) { const x = (D - d) * (bw + gap), o = per[d];   // من اليمين للشمال
+    if (o) { const yy = y(o.v), h = Math.max(2, base - yy);
+      g += '<g class="tgb" data-tgbar="' + d + '" data-v="' + Math.round(o.v) + '" data-avg="' + (o.avg ? o.span : '') + '" style="--i:' + d + '"><rect x="' + x.toFixed(1) + '" y="' + (base - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="' + Math.min(3, bw / 2).toFixed(1) + '" fill="var(--accent)"' + (o.avg ? ' fill-opacity=".55"' : '') + '/><rect x="' + (x - 1).toFixed(1) + '" y="' + top + '" width="' + (bw + 2).toFixed(1) + '" height="' + (base - top + 14) + '" fill="transparent"/></g>'; }
+    else g += '<rect x="' + x.toFixed(1) + '" y="' + (base - 3) + '" width="' + bw.toFixed(1) + '" height="3" rx="1.5" fill="var(--sunk)"/>';
+    if (d === 1 || (d % 5 === 0 && D - d > 2) || d === D) g += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (base + 14) + '" text-anchor="middle" class="tgax">' + d + '</text>'; }
+  const ny = y(tot.need);
+  g += '<line x1="0" x2="' + W + '" y1="' + ny.toFixed(1) + '" y2="' + ny.toFixed(1) + '" stroke="var(--gold-deep)" stroke-width="2" stroke-dasharray="5 4"/>' +
+    '<text x="4" y="' + (ny - 5).toFixed(1) + '" class="tgax gold" text-anchor="start" direction="ltr" style="unicode-bidi:plaintext">' + esc('المطلوب ' + money(tot.need)) + '</text>';
+  const last = per[M.d] || { v: 0 };
+  return '<section class="card tgday"><div class="tgdh"><b>' + ic('chart') + ' مبيعات كل يوم</b><span class="muted small" id="tgRead">' + esc('يوم ' + M.d + ': ' + money(last.v)) + '</span></div>' +
+    '<svg viewBox="0 0 ' + W + ' ' + (H - 14) + '" class="tgbars' + (TG.seen['b' + TG.month] ? '' : ' anim') + '" role="img" aria-label="مبيعات كل يوم">' + g + '</svg>' +
+    '<div class="tglg"><span><i style="background:var(--accent)"></i>مبيعات اليوم</span><span><i style="background:var(--accent);opacity:.55"></i>متوسط أكتر من يوم</span><span><i class="dash"></i>المطلوب يومياً</span></div></section>';
+}
+document.addEventListener('click', e => {
+  const g = e.target.closest && e.target.closest('[data-tgbar]'); if (!g) return;
+  const r = document.getElementById('tgRead'); document.querySelectorAll('.tgb.on').forEach(x => x.classList.remove('on')); g.classList.add('on');
+  if (r) r.textContent = 'يوم ' + g.dataset.tgbar + ': ' + money(+g.dataset.v) + (g.dataset.avg ? ' (متوسط ' + g.dataset.avg + ' أيام)' : '');
+});
+function tgHero(M, tot) {
+  const exp = M.d / M.D, cls = tgCls(tot), [sic, stx] = TG_ST[cls], anim = !TG.seen['r' + TG.month];
+  return '<section class="tghero ' + cls + '"><div class="tgh-top"><div class="tgh-ring">' + tgRing(tot.pct, exp, 176, { w: 16, grad: 'tgG', track: 'rgba(255,255,255,.13)', pace: '#fff', paceStroke: '#1B2A4A', anim: anim }) +
+    '<div class="tgh-c"><b class="num">' + pctS(tot.pct) + '</b><span>من التارجت</span></div></div>' +
+    '<div class="tgh-t"><span class="eyebrow">' + esc('يوم ' + M.d + ' من ' + M.D) + '</span><h2>Total sales</h2>' +
+    '<div class="tgh-n num">' + money(tot.A) + '</div><div class="tgh-of num">' + esc('من ' + money(tot.T)) + '</div>' +
+    '<span class="tgst ' + cls + '">' + ic(sic) + esc(stx) + '</span></div></div>' +
+    '<div class="tgh-f"><div><b class="num">' + money(tot.need) + '</b><span>المطلوب يومياً</span></div><div><b class="num">' + money(tot.avg) + '</b><span>متوسطنا</span></div><div><b class="num">' + pctS(tot.fcPct) + '</b><span>المتوقع آخر الشهر</span></div></div>' +
+    '<p class="tgh-k"><i></i>' + esc('النقطة البيضا = المفروض نكون فين النهارده (' + pctS(exp) + ')') + '</p></section>';
+}
+function tgMini(r, exp) {
+  const cls = tgCls(r), col = cls === 'ok' ? 'var(--ok)' : cls === 'warn' ? 'var(--gold-deep)' : 'var(--bad)';
+  return '<article class="card tgmini ' + cls + '"><div class="tgm-ring">' + tgRing(r.pct, exp, 74, { w: 8, color: col, anim: !TG.seen['r' + TG.month] }) + '<b class="num">' + pctS(r.pct) + '</b></div>' +
+    '<div class="tgm-t"><b>' + r.l + '</b><span class="num">' + money(r.A) + ' <span class="muted">/ ' + money(r.T) + '</span></span>' + (r.k === 'own' && r.ownPct != null ? '<span class="chip">' + esc('السيستم ' + r.ownPct + '%') + '</span>' : '') +
+    '<span class="tgm-s ' + cls + '">' + ic(TG_ST[cls][0]) + esc('المتوقع ' + pctS(r.fcPct)) + '</span><span class="muted small">' + esc('المطلوب يومياً ' + money(r.need)) + '</span></div></article>';
+}
+
 function tgBar(r, exp) { return '<div class="tgbar"><i style="width:' + Math.min(100, r.pct * 100) + '%"></i><em style="inset-inline-start:' + Math.min(100, exp * 100) + '%" title="المفروض نكون هنا"></em></div>'; }
 function viewCps(admin) {
   const all = tgB().cps, live = all.filter(c => c.st === 'شغال'), done = all.filter(c => c.st !== 'شغال');
@@ -3657,7 +3888,7 @@ function viewCps(admin) {
       (c.from ? '<span class="chip">' + esc(dateLbl(c.from, false) + (c.to ? ' ← ' + dateLbl(c.to, false) : '')) + '</span>' : '') + (c.to && !x.ended && c.st === 'شغال' ? '<span class="chip ' + (x.left <= 3 ? 'bad' : '') + '">' + esc('باقي ' + x.left + ' يوم') + '</span>' : '') + (c.items.length ? '<span class="chip">' + esc(c.items.length + ' صنف') + '</span>' : '') + '</span></div>' +
       (c.target ? '<span class="frac num">' + pctS(x.pct) + '</span>' : '<span></span>') + '</div>' +
       (c.target ? '<div class="tgrn num">' + money(x.ach) + ' <span class="muted">/ ' + money(c.target) + ' ' + esc(c.unit) + '</span></div>' + bar(Math.min(x.ach, c.target), c.target, x.pct >= 1 ? 'ok' : '') : (x.last ? '<div class="tgrn num">' + money(x.ach) + ' <span class="muted">' + esc(c.unit) + '</span></div>' : '')) +
-      (c.target && c.st === 'شغال' && x.left ? '<div class="tgmeta"><span>' + esc('المطلوب يومياً ') + '<b class="num">' + money(Math.ceil(x.need)) + '</b> ' + esc(c.unit) + '</span>' + (x.last ? '<span class="muted small">' + esc('آخر تحديث ' + x.last.at.slice(5).replace('-', '/')) + '</span>' : '') + '</div>' : '') +
+      (c.target && c.st === 'شغال' && x.left ? '<div class="tgmeta"><span>' + esc('المطلوب يومياً ') + '<b class="num">' + money(Math.ceil(x.need)) + '</b> ' + esc(c.unit) + '</span>' + (x.last ? '<span class="muted small">' + esc('آخر تحديث ' + atL(x.last.at)) + '</span>' : '') + '</div>' : '') +
       (c.note ? '<p class="muted small">' + esc(c.note) + '</p>' : '') +
       (admin ? '<div class="actions">' + (c.st === 'شغال' ? '<button class="btn sm" data-act="cpUpSheet" data-id="' + esc(c.id) + '">' + ic('edit') + 'تحديث</button>' : '') + '<button class="btn ghost sm" data-act="cpEdit" data-id="' + esc(c.id) + '">Edit</button><button class="btn ghost sm" data-act="cpDone" data-id="' + esc(c.id) + '">' + (c.st === 'شغال' ? 'Finish' : 'Reopen') + '</button><button class="btn danger sm" data-act="cpDel" data-id="' + esc(c.id) + '">' + ic('trash') + '</button></div>' : '') + '</article>'; };
   h += live.length ? '<section class="sect"><div class="list">' + live.map(card).join('') + '</div></section>' : '<div class="empty">' + (admin ? 'ضيف مسابقة بأصنافها ومدتها، أو مشروع شغالين عليه، وحدّث المبيعات أول بأول.' : 'مفيش مسابقات أو مشاريع شغالة دلوقتي.') + '</div>';
@@ -3830,8 +4061,11 @@ const TGMock = (() => {
   const m = calToday().slice(0, 7), day = Math.max(1, +calToday().slice(8) - 1), D = dimOf(m), f = day / D;
   const T = { total: 1250000, cas: 180000, nupco: 95000, diamond: 60000, gold: 45000, silver: 30000, own: 75000 };
   const mk = r => Object.fromEntries(Object.keys(T).filter(k => k !== 'own').map(k => [k, Math.round(T[k] * f * r[k])]));
-  const months = [{ month: m, targets: T, days: [{ d: Math.max(1, day - 1), vals: Object.assign(mk({ total: .93, cas: 1.05, nupco: .8, diamond: .97, gold: 1.12, silver: .7 }), { ownPct: 88 }), at: calToday() + ' 08:00', by: 'د. قاسم' },
-    { d: day, vals: Object.assign(mk({ total: .96, cas: 1.08, nupco: .84, diamond: 1.01, gold: 1.15, silver: .74 }), { ownPct: 91.5 }), at: calToday() + ' 09:10', by: 'د. قاسم' }] }];
+  const wave = [0, .78, .95, 1.12, 0, 1.18, .9, 1.04, .97, 1.1, .88, 1.2, 1, .93, 1.06];   // صفر = يوم ما اتحدّثش
+  const days = []; let cum = 0;
+  for (let d = 1; d <= day; d++) { cum += T.total / D * (wave[d % wave.length] || 1) * .96; if (!wave[d % wave.length] && d !== day) continue;
+    const g = cum / (T.total * f); days.push({ d: d, vals: Object.assign(mk({ total: g, cas: 1.08 * d / day, nupco: .84 * d / day, diamond: 1.01 * d / day, gold: 1.15 * d / day, silver: .74 * d / day }), { ownPct: 86 + d * .7 }), at: calToday() + ' 09:10', by: 'د. قاسم' }); }
+  const months = [{ month: m, targets: T, days: days }];
   const cps = [{ id: 'P1', kind: 'مسابقة', title: 'مسابقة سيرافي ديسمبر', from: m + '-01', to: m + '-' + D, unit: 'قطعة', target: 120, items: [['224977', 'CERAVE MOISTURISING CREAM 340G'], ['224978', 'CERAVE HYDRATING CLEANSER 236ML']], note: 'جايزة لأعلى صيدلي مبيعاً', st: 'شغال', at: '', by: 'د. قاسم', ups: [{ at: calToday() + ' 08:30', by: 'د. قاسم', total: 41, per: { '224977': 26, '224978': 15 }, note: '' }] },
     { id: 'P2', kind: 'مشروع', title: 'مشروع تفعيل وصفتي', from: '', to: '', unit: 'ريال', target: 0, items: [], note: 'متابعة صرف وصفات وصفتي في نفس اليوم', st: 'شغال', at: '', by: 'د. قاسم', ups: [] }];
   const st = () => JSON.parse(JSON.stringify({ months, cps: cps.filter(c => c.st !== 'محذوف') }));
@@ -3898,7 +4132,7 @@ function navBack() {   // true = اتعامل معاه جوه التطبيق
   if (S.sheet) { S.sheet = null; rerender(); return true; }
   if (S.tab === 'refill' && RF.q) { RF.q = ''; RF.found = null; rerender(); return true; }
   if (NAV.stack.length > 1) { NAV.stack.pop(); navRestore(NAV.stack[NAV.stack.length - 1]); return true; }
-  const home = tabsFor(B().me.role)[0][0];
+  const home = homeTab(B().me.role);
   if (S.tab !== home) { NAV.stack = []; navRestore({ t: home }); NAV.stack = [navSnap()]; NAV.restoring = false; return true; }
   return false;
 }

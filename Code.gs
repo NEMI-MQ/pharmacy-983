@@ -1,5 +1,5 @@
 /**
- * صيدلية 983 — API منصة الإدارة (الإصدار 1.3.1)
+ * صيدلية 983 — API منصة الإدارة (الإصدار 1.4)
  * مدير المنصة: د. قاسم
  *
  * المرحلة 1 (1 ديسمبر 2026): حسابات الصيادلة والعمال (رقم وظيفي + PIN من 6 أرقام)،
@@ -15,6 +15,8 @@
  *      طباعة الاستيكرات، تركيب كروت العروض) بتاريخ بداية ونهاية، والفريق بيكمّل على شغل بعض، وسجل الإكسبايرات.
  *      لغة لكل مستخدم (عربي/إنجليزي/بنجالي/هندي). الاستدعاء بقى فوري (الإشعار بيطلع من موبايل الصيدلي على طول).
  *      نوتة شخصية لكل صيدلي، والنواقص، والأصناف الباقية للعملاء، والأرصدة الغلط (قاعدة الأصناف = items.json جنب التطبيق).
+ * 1.4 (9 ديسمبر 2026): ملخص آخر اليوم على ntfy للمدير، نسخة احتياطية كل أسبوع في Drive، القفل التلقائي بالـ PIN،
+ *      وحفظ الطلبات على الموبايل لما النت يقطع. ⚠️ بعد اللصق شغّل setupAuto مرة واحدة من المحرر (Run) ووافق.
  * 1.3.1 (8 ديسمبر 2026): بحث في الريفل (اسم / هوية / جوال) في كل الشهور + ترحيل الوصفة لتاريخ تاني.
  *      التبويبات الجديدة بتتعمل لوحدها أول ما تتستخدم — مش محتاج تشغّل setupApp تاني.
  *
@@ -481,6 +483,8 @@ function rfMoves_() {   // آخر ترحيل شغال لكل وصفة
     last[mv.rx] = mv; });
   return Object.values(last);
 }
+// وقت التسجيل كنص ثابت (الشيت ساعات بيحوّله لتاريخ)
+function atS_(v) { return v instanceof Date ? fmt_(v, 'yyyy-MM-dd HH:mm') : String(v || ''); }
 function rfMoveMonths_() { try { const o = {}; rfMoves_().forEach(m => { o[m.date.slice(0, 7)] = 1; }); return Object.keys(o); } catch (e) { return []; } }
 function rfMonthData_(m) {
   const rx = rfRx_(m), ids = {}; rx.forEach(r => { ids[r.id] = 1; });
@@ -873,17 +877,17 @@ function opsBoot_(u) {
   try {
     const today = bizDate_(), since3 = addDays_(today, -3), since7 = addDays_(today, -7);
     const notes = rowsOf_(noteSh_(), NOTE_COLS.length).filter(x => String(x.v[1]) === u.uid && String(x.v[7]) !== 'محذوفة')
-      .map(x => ({ id: String(x.v[0]), text: String(x.v[3]), tag: String(x.v[4] || ''), keep: String(x.v[5]) === 'نعم', date: ds_(x.v[6]), done: String(x.v[7]) === 'تمت', doneAt: String(x.v[8] || ''), at: String(x.v[9] || '') }))
+      .map(x => ({ id: String(x.v[0]), text: String(x.v[3]), tag: String(x.v[4] || ''), keep: String(x.v[5]) === 'نعم', date: ds_(x.v[6]), done: String(x.v[7]) === 'تمت', doneAt: atS_(x.v[8]), at: atS_(x.v[9]) }))
       .filter(n => n.keep || n.date === today || !n.done);   // المهمة بتفضل طول ما هي ما اتعملتش
     const lines = rowsOf_(shSh_(), SH_COLS.length).map(x => ({ id: String(x.v[0]), kind: String(x.v[1]), code: String(x.v[2]), name: String(x.v[3]), qty: Number(x.v[4]) || 0, cust: String(x.v[5] || ''),
-      uid: String(x.v[6]), by: String(x.v[7]), at: String(x.v[8]), st: String(x.v[9] || 'مفتوح'), stAt: String(x.v[10] || ''), stBy: String(x.v[11] || ''), note: String(x.v[12] || '') }))
+      uid: String(x.v[6]), by: String(x.v[7]), at: atS_(x.v[8]), st: String(x.v[9] || 'مفتوح'), stAt: atS_(x.v[10]), stBy: String(x.v[11] || ''), note: String(x.v[12] || '') }))
       .filter(l => l.st !== 'ملغي' && (l.st === 'مفتوح' || l.stAt.slice(0, 10) >= since3 || l.kind === 'عميل'));
-    const custs = rowsOf_(cuSh_(), CU_COLS.length).map(x => ({ id: String(x.v[0]), phone: String(x.v[1]), type: String(x.v[2] || ''), note: String(x.v[3] || ''), uid: String(x.v[4]), by: String(x.v[5]), at: String(x.v[6]),
-      st: String(x.v[7] || 'مستني'), stAt: String(x.v[8] || ''), stBy: String(x.v[9] || '') }))
+    const custs = rowsOf_(cuSh_(), CU_COLS.length).map(x => ({ id: String(x.v[0]), phone: String(x.v[1]), type: String(x.v[2] || ''), note: String(x.v[3] || ''), uid: String(x.v[4]), by: String(x.v[5]), at: atS_(x.v[6]),
+      st: String(x.v[7] || 'مستني'), stAt: atS_(x.v[8]), stBy: String(x.v[9] || '') }))
       .filter(c => c.st === 'مستني' || (c.st === 'اتسلّم' && c.stAt.slice(0, 10) >= since7));
     const keepC = {}; custs.forEach(c => { keepC[c.id] = 1; });
     const stock = rowsOf_(stSh_(), ST_COLS.length).map(x => ({ id: String(x.v[0]), code: String(x.v[1]), name: String(x.v[2]), dir: String(x.v[3]), qty: Number(x.v[4]) || 0, note: String(x.v[5] || ''),
-      uid: String(x.v[6]), by: String(x.v[7]), at: String(x.v[8]), st: String(x.v[9] || 'مفتوح'), stAt: String(x.v[10] || ''), stBy: String(x.v[11] || '') }))
+      uid: String(x.v[6]), by: String(x.v[7]), at: atS_(x.v[8]), st: String(x.v[9] || 'مفتوح'), stAt: atS_(x.v[10]), stBy: String(x.v[11] || '') }))
       .filter(t => t.st === 'مفتوح' || (t.st === 'اتعدّل' && t.stAt.slice(0, 10) >= since7));
     const temp = rowsOf_(tmpSh_(), TMP_COLS.length).map(x => [String(x.v[0]), String(x.v[1])]);
     return { notes, lines: lines.filter(l => l.kind !== 'عميل' || keepC[l.cust]), custs, stock, temp, types: INV_TYPES };
@@ -1111,7 +1115,7 @@ const ROUTES = {
     if (u.role !== 'admin') log.forEach(l => { l.photo = l.photo ? '1' : ''; });
     return { me: publicUser_(u), today: today, now: new Date().toISOString(), dayStartHour: CFG.dayStartHour, appName: CFG.name,
       reasons: REASONS, shifts: shiftsAll_(), tasks: tasks, users: users, roster: roster_(addDays_(today, -35), addDays_(today, 21)), log: log,
-      refill: u.role === 'worker' ? null : refillBoot_(), field: fieldBoot_(u), layout: layoutGet_(), ops: opsBoot_(u), tg: tgBoot_(u), myTopic: u.role === 'worker' ? (u.topic || ensureTopic_(u)) : '', exec: execUrl_() };
+      refill: u.role === 'worker' ? null : refillBoot_(), field: fieldBoot_(u), layout: layoutGet_(), ops: opsBoot_(u), tg: tgBoot_(u), myTopic: u.role === 'worker' ? (u.topic || ensureTopic_(u)) : '', exec: execUrl_(), lockMin: autoCfg_().lockMin };
   },
 
   'task.done': (b, u) => {
@@ -1349,6 +1353,92 @@ const ROUTES = {
 Object.assign(ROUTES, REFILL_ROUTES);
 Object.assign(ROUTES, FIELD_ROUTES, OPS_ROUTES, TG_ROUTES);
 const READ_ONLY = { 'ping': 1, 'boot': 1, 'calls': 1, 'auth.start': 1, 'rf.month': 1, 'rf.file': 1, 'rf.find': 1, 'fm.state': 1, 'ops.state': 1, 'tg.state': 1 };
+/* ======================= 1.4: التشغيل التلقائي (ملخص آخر اليوم + نسخة احتياطية أسبوعية) ======================= */
+// لازم تشغّل setupAuto مرة واحدة من المحرر (Run) علشان جوجل يطلب الموافقة على المؤقّت. بعد كده كله لوحده.
+const AUTO_DEF = { lockMin: 10, eodOn: true, eodHour: 22, bkOn: true, bkDay: 5, bkHour: 3, bkKeep: 8 };   // bkDay: 5 = الجمعة
+function autoCfg_() { const o = jsonOr_(props_().getProperty('AUTO_CFG'), {}); return Object.assign({}, AUTO_DEF, o || {}); }
+function autoState_() {
+  const p = props_(), c = autoCfg_();
+  return Object.assign(c, { installed: p.getProperty('AUTO_ON') === '1', lastTick: p.getProperty('AUTO_TICK') || '', lastEod: p.getProperty('EOD_SENT') || '',
+    lastBk: p.getProperty('BK_LAST') || '', bkUrl: p.getProperty('BK_FOLDER') ? 'https://drive.google.com/drive/folders/' + p.getProperty('BK_FOLDER') : '' });
+}
+function setupAuto() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'autoTick').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('autoTick').timeBased().everyHours(1).create();
+  props_().setProperty('AUTO_ON', '1');
+  DriveApp.getRootFolder();   // علشان الموافقة تشمل Drive (النسخ الاحتياطية)
+  Logger.log('التشغيل التلقائي اشتغل ✓ — الملخص الساعة ' + autoCfg_().eodHour + ' والنسخة الاحتياطية كل جمعة.');
+}
+function autoTick() {
+  const p = props_(), c = autoCfg_(), now = new Date(), hr = Number(fmt_(now, 'H')), dow = Number(fmt_(now, 'u')) % 7, day = bizDate_();
+  p.setProperty('AUTO_TICK', fmt_(now, 'yyyy-MM-dd HH:mm'));
+  if (c.eodOn && hr === Number(c.eodHour) && p.getProperty('EOD_SENT') !== day) { try { eodSend_(); p.setProperty('EOD_SENT', day); } catch (e) { console.error(e); } }
+  const wk = fmt_(now, 'yyyy') + '-' + fmt_(now, 'w');
+  if (c.bkOn && dow === Number(c.bkDay) && hr === Number(c.bkHour) && p.getProperty('BK_WEEK') !== wk) { try { backupNow_(); p.setProperty('BK_WEEK', wk); } catch (e) { console.error(e); } }
+}
+function eodText_() {
+  const day = bizDate_(), m = day.slice(0, 7), lines = [];
+  const ops = opsBoot_({ role: 'admin', uid: '' }), shOpen = ops.lines.filter(l => l.st === 'مفتوح' && l.kind !== 'عميل'), cuOpen = ops.custs.filter(c => c.st === 'مستني'), stOpen = ops.stock.filter(s => s.st === 'مفتوح' || !s.st);
+  lines.push('🛒 نواقص مش متطلبة: ' + shOpen.length + (cuOpen.length ? ' · باقي عملاء مستنيين: ' + cuOpen.length : '') + (stOpen.length ? ' · أرصدة غلط: ' + stOpen.length : ''));
+  try {   // الريفل
+    const d = rfMonthData_(m), resp = {}; rfResp_().forEach(r => { resp[r.id] = r; });
+    const last = {}; d.acts.filter(a => a.state === 'ok').forEach(a => { if (!last[a.rx] || last[a.rx].at < a.at) last[a.rx] = a; });
+    const out = {}; d.moves.forEach(x => { if (x.date.slice(0, 7) !== m) out[x.rx] = 1; });
+    const all = d.rx.concat(d.rxIn).filter(r => !out[r.id]), closed = all.filter(r => last[r.id] && resp[last[r.id].resp] && resp[last[r.id].resp].closes);
+    const dueToday = all.filter(r => r.due === day && !closed.some(c => c.id === r.id)).length, late = all.filter(r => r.due < day && !closed.some(c => c.id === r.id)).length;
+    if (all.length) lines.push('💊 الريفل: اتقفل ' + closed.length + ' من ' + all.length + ' (' + Math.round(closed.length / all.length * 100) + '%)' + (dueToday ? ' · النهارده لسه ' + dueToday : '') + (late ? ' · متأخر ' + late : ''));
+  } catch (e) { /* مفيش ملف للشهر */ }
+  try {   // التحقيقات
+    const tg = tgBoot_({ role: 'admin', uid: '' }), r = (tg.months || []).filter(x => x.month === m)[0];
+    if (r && r.targets && Number(r.targets.total) && r.days.length) {
+      const lastD = r.days.slice().sort((a, b) => b.d - a.d)[0], A = Number(lastD.vals.total) || 0, T = Number(r.targets.total), D = Number(fmt_(new Date(Number(m.slice(0, 4)), Number(m.slice(5)), 0), 'd')) || 30;
+      const fc = A / lastD.d * D / T;
+      lines.push('🎯 Total sales: ' + Math.round(A).toLocaleString('en-US') + ' من ' + T.toLocaleString('en-US') + ' (' + Math.round(A / T * 100) + '%) · المفروض ' + Math.round(lastD.d / D * 100) + '% · المتوقع آخر الشهر ' + Math.round(fc * 100) + '%');
+    } else lines.push('🎯 التحقيقات: لسه مفيش تحديث للشهر ده');
+  } catch (e) { console.error(e); }
+  const done = rows_(T_LOG, 8).filter(v => { const t = asDate_(v[7]); return t && fmt_(new Date(t.getTime() - CFG.dayStartHour * 36e5), 'yyyy-MM-dd') === day; }).length;
+  lines.push('✅ مهام اتسجلت النهارده: ' + done);
+  return { title: 'ملخص ' + CFG.name + ' — ' + fmt_(new Date(day + 'T12:00:00'), 'd/M'), body: lines.join('\n') };
+}
+function eodSend_() {
+  const t = eodText_(), admins = usersAll_().filter(x => x.role === 'admin' && x.state === 'نشط');
+  const reqs = admins.map(a => ({ url: CFG.ntfyServer + '/', method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    payload: JSON.stringify({ topic: a.topic || ensureTopic_(resolveUser_(a.uid)), title: t.title, message: t.body, tags: ['bar_chart'], priority: 3, click: CFG.appUrl || undefined }) }));
+  if (reqs.length) UrlFetchApp.fetchAll(reqs);
+  return t;
+}
+function backupNow_() {
+  const p = props_(), c = autoCfg_();
+  let folder = null; const fid = p.getProperty('BK_FOLDER');
+  if (fid) try { folder = DriveApp.getFolderById(fid); if (folder.isTrashed()) folder = null; } catch (e) { folder = null; }
+  if (!folder) { folder = DriveApp.createFolder('نسخ احتياطية — ' + CFG.name); p.setProperty('BK_FOLDER', folder.getId()); }
+  const name = CFG.name + ' — نسخة ' + fmt_(new Date(), 'yyyy-MM-dd HH:mm');
+  DriveApp.getFileById(ss_().getId()).makeCopy(name, folder);
+  const files = []; const it = folder.getFiles(); while (it.hasNext()) files.push(it.next());
+  files.sort((a, b) => b.getDateCreated() - a.getDateCreated()).slice(Math.max(1, Number(c.bkKeep) || 8)).forEach(f => f.setTrashed(true));
+  p.setProperty('BK_LAST', fmt_(new Date(), 'yyyy-MM-dd HH:mm'));
+  return { name: name, count: Math.min(files.length, Number(c.bkKeep) || 8) };
+}
+const AUTO_ROUTES = {
+  'auto.state': (b, u) => { admin_(u); const x = resolveUser_(u.uid); return { auto: autoState_(), myTopic: x.topic || ensureTopic_(x), ntfy: CFG.ntfyServer }; },
+  'auto.cfg': (b, u) => {
+    admin_(u); const c = autoCfg_(), n = (v, lo, hi, d) => { v = Number(v); return isFinite(v) && v >= lo && v <= hi ? Math.round(v) : d; };
+    if (b.lockMin != null) c.lockMin = [0, 5, 10, 15, 30].indexOf(Number(b.lockMin)) > -1 ? Number(b.lockMin) : c.lockMin;
+    if (b.eodOn != null) c.eodOn = !!b.eodOn; if (b.eodHour != null) c.eodHour = n(b.eodHour, 0, 23, c.eodHour);
+    if (b.bkOn != null) c.bkOn = !!b.bkOn; if (b.bkKeep != null) c.bkKeep = n(b.bkKeep, 2, 30, c.bkKeep);
+    props_().setProperty('AUTO_CFG', JSON.stringify(c)); return { auto: autoState_() };
+  },
+  'auto.eodTest': (b, u) => { admin_(u); const t = eodSend_(); return { sent: t }; },
+  'auto.backup': (b, u) => { admin_(u); const r = backupNow_(); return { backup: r, auto: autoState_() }; },
+  // القفل التلقائي: التأكد من الـ PIN من غير ما تخرج
+  'auth.recheck': (b, u) => {
+    const x = resolveUser_(u.uid); checkLock_(x);
+    if (sha_(x.salt + ':' + digits_(b.pin)) !== x.pin) badTry_(x, 'الـ PIN غلط.');
+    sheet_(T_USERS).getRange(x.row, U.tries, 1, 2).setValues([[0, '']]); return { okPin: true };
+  },
+};
+Object.assign(ROUTES, AUTO_ROUTES);
+
 const PUBLIC = { 'ping': 1, 'auth.start': 1, 'auth.pin': 1, 'auth.sendCode': 1, 'auth.verifyCode': 1, 'auth.setPin': 1, 'call.ack': 1 };
 
 function doGet() { return out_({ ok: true, name: CFG.name }); }
@@ -1362,7 +1452,12 @@ function doPost(e) {
   try {
     if (!readOnly) lock.waitLock(20000);
     const user = PUBLIC[body.action] ? null : auth_(body.token);
-    return out_(Object.assign({ ok: true }, fn(body, user)));
+    // 1.4: الطلبات اللي اتحفظت على الموبايل وقت ما النت قطع بتيجي بكود ثابت — لو وصل قبل كده ما نكررهوش
+    const cid = body.cid && /^[A-Za-z0-9_-]{6,40}$/.test(String(body.cid)) ? 'cid_' + body.cid : '', cache = cid ? CacheService.getScriptCache() : null;
+    if (cid && cache.get(cid)) return out_({ ok: true, dup: true });
+    const res = out_(Object.assign({ ok: true }, fn(body, user)));
+    if (cid) cache.put(cid, '1', 21600);
+    return res;
   } catch (err) {
     if (err instanceof ApiError) return out_({ ok: false, error: err.message });
     console.error(err);
