@@ -535,7 +535,11 @@ details.more>summary{list-style:none;cursor:pointer;margin-top:6px}details.more>
 .rfmv{display:flex;gap:8px;align-items:center}.rfmv svg{width:18px;height:18px;flex:none}.rfmv span{flex:1}
 .rfmvbox>summary .ttl b{display:inline-flex;gap:8px;align-items:center}.rfmvbox>summary svg{width:18px;height:18px;color:var(--icon-fg)}
 /* ===== Chronic Refill ===== */
-.rfsel{width:auto;padding:7px 12px;font:600 .88rem var(--f-body)}
+.rfsel{width:auto;max-width:100%;min-width:0;text-overflow:ellipsis;padding:7px 12px;font:600 .88rem var(--f-body)}
+html,body{overflow-x:clip}
+.sheet>*,.sect>*,.card>*{min-width:0}
+.sheet,.rxc,.feed,.med .ds{overflow-wrap:anywhere}
+label.btn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-flex}
 .rfkpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media (max-width:560px){.rfkpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);display:grid;gap:2px}
@@ -556,13 +560,13 @@ details.more>summary{list-style:none;cursor:pointer;margin-top:6px}details.more>
 .rxc .b{display:grid;gap:3px;min-width:0}.rxc .b>b{font:600 .95rem var(--f-display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rxc .sub{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:.78rem;color:var(--muted);align-items:center}
 .rxc .amt{font:700 1rem var(--f-display);white-space:nowrap}
-.rxfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.rxfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px}
 .rxfacts>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:4px;align-content:start}
 .rxfacts span{font-size:.76rem;color:var(--muted)} .rxfacts b{font:600 1rem var(--f-display)} .rxfacts .btn{justify-self:start}
 .med{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}.med:last-child{border:0}
 .med .ds{direction:ltr;text-align:left;font-weight:600;font-size:.88rem}.med .cd{color:var(--muted);font-size:.8rem}.med .qt{font:700 1rem var(--f-display)}
 @media (max-width:560px){.med{grid-template-columns:minmax(0,1fr) auto}.med .ds{grid-column:1/-1}}
-.ropts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.ropts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:8px}
 .ropt{display:flex;gap:10px;align-items:center;border:2px solid transparent;border-radius:12px;padding:10px 12px;min-height:48px;cursor:pointer;color:#14203A;font:600 .88rem var(--f-body);text-align:start}
 .ropt i{width:18px;height:18px;border-radius:50%;border:2px solid #14203A;flex:none;display:grid;place-items:center}
 .ropt[aria-pressed="true"]{border-color:#14203A}.ropt[aria-pressed="true"] i::after{content:"";width:8px;height:8px;border-radius:50%;background:#14203A}
@@ -584,7 +588,7 @@ a.home{display:block;flex:none;border-radius:12px}
    حط رابط الـ Web app بتاع Apps Script هنا ↓ (من غيره التطبيق بيشتغل ببيانات تجريبية)
    ============================================================ */
 const API_URL = 'https://script.google.com/macros/s/AKfycbz9x4w2hm69_BxISE_oDXsy4R2Q4jKcUcDy9-U-B4e1TOu1T8nTRfqjGN_qvF-paaWI/exec';
-const APP_VERSION = '1.6';
+const APP_VERSION = '1.6.1';
 const NEMI_HOME = '/?pick';
 const LOGO = 'brand/icon-192.png';
 const logoImg = cls => '<img class="' + (cls || 'mark') + '" src="' + LOGO + '" alt="NEMI" onerror="this.outerHTML=\'<div class=&quot;mark&quot;>983</div>\'">';
@@ -1933,7 +1937,7 @@ function rfAdmin() {
   if (!RF.red) RF.red = rfB().responses.map(r => Object.assign({}, r));
   const p = RF.parsed, o = p && p.res.stats;
   let h = '<div class="card" style="display:grid;gap:12px"><h3>ملف الريفل</h3><div class="grid2"><div class="field"><label>الشهر</label><input type="month" value="' + RF.upMonth + '" data-act="rfUpMonth"></div>' +
-    '<div class="field"><label>Excel</label><label class="btn ghost">' + ic('upload') + (p ? esc(p.name) : 'Choose file') + '<input type="file" accept=".xlsx" data-act="rfFile" hidden></label></div></div>';
+    '<div class="field"><label>Excel</label><label class="btn ghost">' + ic('upload') + (p ? esc(shortName(p.name)) : 'Choose file') + '<input type="file" accept=".xlsx" data-act="rfFile" hidden></label></div></div>';
   if (o) h += '<div class="banner info" style="display:grid;gap:2px"><b>' + p.res.rx.length + ' وصفة · ' + o.patientsIn + ' مريض · ' + rfMoney(o.value) + ' ريال</b><span class="small">متأخرين على أول أسبوع: ' + o.late +
     ' · الشهر الجاي: ' + o.next + ' · أدوية حادة: ' + o.acute + ' · ' + rfDmy(o.from) + ' – ' + rfDmy(o.to) + '</span></div>';
   h += '<div class="actions"><button class="btn" data-act="rfUpload"' + (p && p.res.rx.length && RF.up !== 'busy' ? '' : ' disabled') + '>' + ic('upload') + (RF.up === 'busy' ? 'Uploading…' : RF.up === 'sure' ? 'Replace ' + monthLbl(RF.upMonth) : 'Upload') + '</button>' +
@@ -2157,7 +2161,7 @@ function viewWs() {
   const urg = all.filter(o => o.urgent && open(o)), due = all.filter(o => !o.urgent && o.due <= today && open(o)).sort((a, b) => a.due < b.due ? -1 : 1);
   const next = all.filter(o => !o.urgent && o.due > today && open(o)).sort((a, b) => a.due < b.due ? -1 : 1), done = all.filter(o => !open(o));
   const segs = [['urgent', 'عاجلة', urg.length], ['due', 'المستحقة', due.length], ['next', 'الجاية', next.length], ['done', 'اتسجّل', done.length]].concat(admin ? [['admin', 'الإدارة', 0]] : []);
-  let h = '<section class="sect"><div class="sect-h"><h2>تكرار وصفتي</h2><select class="rfsel" data-act="wsFile" aria-label="الملف">' + files.map(f => '<option value="' + esc(f.id) + '"' + (f.id === WS.file ? ' selected' : '') + '>' + esc(f.name + ' · ' + f.at.slice(0, 10)) + '</option>').join('') + '</select></div>' +
+  let h = '<section class="sect"><div class="sect-h"><h2>تكرار وصفتي</h2><select class="rfsel" data-act="wsFile" aria-label="الملف">' + files.map(f => '<option value="' + esc(f.id) + '"' + (f.id === WS.file ? ' selected' : '') + ' title="' + esc(f.name) + '">' + esc(shortName(f.name) + ' · ' + f.at.slice(0, 10)) + '</option>').join('') + '</select></div>' +
     '<div class="rfkpis">' + rfKpi(pct(done.length, all.length) + '%', done.length + ' / ' + all.length) + rfKpi(urg.length, 'عاجلة') + rfKpi(due.length, 'مستحقة') + rfKpi(next.filter(o => o.due <= addDays(today, 7)).length, 'خلال أسبوع') + '</div>' +
     '<input class="opsfind" data-act="wsQ" inputmode="search" placeholder="دوّر برقم الوصفة أو الهوية أو الجوال" value="' + esc(WS.q) + '"></section>';
   const q = WS.q.trim();
@@ -2171,6 +2175,7 @@ function viewWs() {
   const by = {}; next.forEach(o => { (by[o.due] = by[o.due] || []).push(o); });
   return h + (next.length ? Object.keys(by).sort().map(d => '<section class="sect"><div class="sect-h"><h2>' + dateLbl(d) + '</h2><span class="chip navy num">' + by[d].length + '</span></div><div class="list">' + by[d].map(o => wsCard(o)).join('') + '</div></section>').join('') : '<div class="empty">مفيش وصفات جاية</div>');
 }
+function shortName(n) { n = String(n || ''); return n.length > 28 ? n.slice(0, 18) + '…' + n.slice(-8) : n; }
 function wsCard(o, showDate) {
   const st = wsSt(o), late = !o.urgent && o.due < calToday();
   return '<button class="rxc" data-act="wsOpen" data-k="' + esc(o.key) + '"><span class="strip" style="background:' + (st.a ? esc(st.color) : o.urgent ? 'var(--bad)' : 'var(--line)') + '"></span>' +
@@ -2203,7 +2208,7 @@ function wsAdmin() {
   if (!WS.red) WS.red = wsB().responses.map(r => Object.assign({}, r));
   if (WS.kw == null) WS.kw = wsB().kw.join(', ');
   const p = WS.parsed;
-  let h = '<div class="card" style="display:grid;gap:12px"><h3>رفع ملف وصفتي</h3><label class="btn ghost">' + ic('upload') + (p ? esc(p.name) : 'Choose file') + '<input type="file" accept=".xlsx,.csv" data-act="wsFileIn" hidden></label>' +
+  let h = '<div class="card" style="display:grid;gap:12px"><h3>رفع ملف وصفتي</h3><label class="btn ghost">' + ic('upload') + (p ? esc(shortName(p.name)) : 'Choose file') + '<input type="file" accept=".xlsx,.csv" data-act="wsFileIn" hidden></label>' +
     '<p class="muted small">أي شكل للملف ينفع، بشرط يكون فيه رقم الوصفة ورقم الهوية (أو الجوال) وكود الصنف (أو اسمه). الاستحقاق: آخر صرفية + ' + wsB().days.med + ' يوم للأدوية، و + ' + wsB().days.long + ' يوم للإنسولين وحساسات السكر.</p>';
   if (p) {
     h += '<span class="lbl">' + esc('الأعمدة (الشيت «' + p.sheet + '» · العناوين في صف ' + p.hdr + ')') + '</span><div class="wsmap">' + WS_FIELDS.map(([k, l, req]) => '<label class="tgf"><span>' + l + (req ? ' *' : '') + '</span><select data-act="wsMap" data-k="' + k + '"><option value="">—</option>' +
