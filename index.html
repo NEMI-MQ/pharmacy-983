@@ -584,12 +584,13 @@ a.home{display:block;flex:none;border-radius:12px}
    حط رابط الـ Web app بتاع Apps Script هنا ↓ (من غيره التطبيق بيشتغل ببيانات تجريبية)
    ============================================================ */
 const API_URL = 'https://script.google.com/macros/s/AKfycbz9x4w2hm69_BxISE_oDXsy4R2Q4jKcUcDy9-U-B4e1TOu1T8nTRfqjGN_qvF-paaWI/exec';
-const APP_VERSION = '1.5';
-const NEMI_HOME = 'https://nemi-mq.github.io/';
+const APP_VERSION = '1.6';
+const NEMI_HOME = '/?pick';
 const LOGO = 'brand/icon-192.png';
 const logoImg = cls => '<img class="' + (cls || 'mark') + '" src="' + LOGO + '" alt="NEMI" onerror="this.outerHTML=\'<div class=&quot;mark&quot;>983</div>\'">';
 const NTFY = 'https://ntfy.sh';   // سيرفر إشعارات الاستدعاء
 const DEMO = !API_URL || /[?&]demo/.test(location.search);
+const HUB = !DEMO && /github\.io$/.test(location.hostname) && !/[?&]local\b/.test(location.search);   // 1.6: الدخول والخروج من الصفحة الرئيسية NEMI
 
 /* ---------------- أدوات ---------------- */
 const $ = s => document.querySelector(s);
@@ -1456,6 +1457,7 @@ function render() {
   if (DRAG) return;
   const app = $('#app');
   syncPlan();
+  if (!S.B && HUB && !S.token) { location.replace('/?go=p'); return; }
   if (!S.B) { app.innerHTML = S.token && !S.loginShown ? '<div class="loading"><div class="spin"></div></div>' : viewLogin(); $('#layer').innerHTML = demoBar() + toastHtml(); applyI18n(); return; }
   if (LOCK.on) { $('#app').innerHTML = viewLock(); $('#layer').innerHTML = demoBar() + toastHtml(); applyI18n(); const f = $('#lkPin'); if (f && document.activeElement !== f) f.focus(); return; }
   indexLog();
@@ -1490,6 +1492,7 @@ function logout(silent) {
   try { localStorage.removeItem('p983_tok'); sessionStorage.removeItem('p983_tok'); localStorage.removeItem('p983_pinh'); localStorage.removeItem('p983_act'); } catch (e) { }
   LOCK.on = false; S.auto = null;
   if (DEMO) Mock.logout();
+  if (HUB) { location.replace(silent ? '/?expired=p' : '/?logout'); return; }
   render();
 }
 
