@@ -1,5 +1,5 @@
 /**
- * صيدلية 983 — API منصة الإدارة (الإصدار 1.4)
+ * صيدلية 983 — API منصة الإدارة (الإصدار 1.5)
  * مدير المنصة: د. قاسم
  *
  * المرحلة 1 (1 ديسمبر 2026): حسابات الصيادلة والعمال (رقم وظيفي + PIN من 6 أرقام)،
@@ -15,6 +15,8 @@
  *      طباعة الاستيكرات، تركيب كروت العروض) بتاريخ بداية ونهاية، والفريق بيكمّل على شغل بعض، وسجل الإكسبايرات.
  *      لغة لكل مستخدم (عربي/إنجليزي/بنجالي/هندي). الاستدعاء بقى فوري (الإشعار بيطلع من موبايل الصيدلي على طول).
  *      نوتة شخصية لكل صيدلي، والنواقص، والأصناف الباقية للعملاء، والأرصدة الغلط (قاعدة الأصناف = items.json جنب التطبيق).
+ * 1.5 (19 ديسمبر 2026): Total sales و Casurance و Nupco بالنسبة زي Own brand، «خارج الفريق مؤقتاً»، تكرار وصفتي جوه الريفل،
+ *     أخطاء الطلبيات جوه النواقص (مهلة 7 أيام للرفع على DRS + تنبيه ntfy الساعة 10 الصبح).
  * 1.4 (9 ديسمبر 2026): ملخص آخر اليوم على ntfy للمدير، نسخة احتياطية كل أسبوع في Drive، القفل التلقائي بالـ PIN،
  *      وحفظ الطلبات على الموبايل لما النت يقطع. ⚠️ بعد اللصق شغّل setupAuto مرة واحدة من المحرر (Run) ووافق.
  * 1.3.1 (8 ديسمبر 2026): بحث في الريفل (اسم / هوية / جوال) في كل الشهور + ترحيل الوصفة لتاريخ تاني.
@@ -214,6 +216,15 @@ function appendUser_(u) {
   sh.getRange(row, 1, 1, USER_COLS.length).setValues([[u.uid, u.role, u.name, u.phone || '', u.email || '', 'نشط', u.shift || '', '', '', 0, '', 1, '', '', '', now_(), u.notes || '', u.role === 'worker' ? newTopic_() : '', u.lang || '']]);
   return row;
 }
+/* 1.5: «خارج الفريق مؤقتاً» — الحالة في عمود الحالة، والسبب وتاريخ الرجوع في Script Properties (AWAY) من غير ما نغيّر أعمدة الشيت */
+const ST_AWAY = 'خارج الفريق';
+function awayMap_() { return jsonOr_(props_().getProperty('AWAY'), {}); }
+function awaySet_(m) { props_().setProperty('AWAY', JSON.stringify(m)); }
+function awayBack_() {   // اللي تاريخ رجوعه جه يرجع للفريق لوحده
+  const m = awayMap_(), day = bizDate_(); let ch = false;
+  Object.keys(m).forEach(uid => { if (m[uid].until && m[uid].until <= day) { const row = findUser_(uid); if (row && String(sheet_(T_USERS).getRange(row, U.state).getValue()) === ST_AWAY) sheet_(T_USERS).getRange(row, U.state).setValue('نشط'); delete m[uid]; ch = true; } });
+  if (ch) awaySet_(m);
+}
 function usersAll_() {
   return rows_(T_USERS, USER_COLS.length).filter(v => String(v[0]).trim()).map(v => {
     const ll = asDate_(v[U.last - 1]), lk = asDate_(v[U.lock - 1]), te = asDate_(v[U.tempExp - 1]);
@@ -221,7 +232,7 @@ function usersAll_() {
       email: String(v[U.email - 1] || ''), state: String(v[U.state - 1] || 'نشط'), shift: String(v[U.shift - 1] || ''), hasPin: !!String(v[U.pin - 1] || ''),
       locked: !!(lk && lk > now_()), tempActive: !!(String(v[U.temp - 1] || '') && te && te > now_()),
       last: ll ? fmt_(ll, 'yyyy-MM-dd HH:mm') : '', topic: String(v[U.topic - 1] || ''), lang: String(v[U.lang - 1] || '') };
-  });
+  }).map(x => { const a = x.state === ST_AWAY ? awayMap_()[x.uid] : null; if (a) { x.awayReason = a.reason || ''; x.awayUntil = a.until || ''; x.awayFrom = a.from || ''; } return x; });
 }
 function publicUser_(u) { return { uid: u.uid, role: u.role, roleName: ROLES[u.role] || u.role, name: u.name, shift: u.shift || '', lang: u.lang || '' }; }
 function resolveUser_(raw) {
@@ -233,7 +244,9 @@ function resolveUser_(raw) {
     if (last > 1) sh.getRange(2, 1, last - 1, U.phone).getValues().forEach((v, i) => { if (!row && phoneKey_(v[U.phone - 1]) === k) row = i + 2; });
   }
   if (!row) fail_('الرقم ده مش متسجّل في المنصة. كلّم مدير الصيدلية.');
-  const u = readUser_(row);
+  let u = readUser_(row);
+  if (u.state === ST_AWAY) { awayBack_(); u = readUser_(row); }
+  if (u.state === ST_AWAY) { const a = awayMap_()[u.uid] || {}; fail_('إنت خارج الفريق مؤقتاً' + (a.until ? ' لحد ' + a.until : '') + '. كلّم مدير الصيدلية.'); }
   if (u.state !== 'نشط') fail_('الحساب ده موقوف. كلّم مدير الصيدلية.');
   return u;
 }
@@ -623,6 +636,102 @@ const REFILL_ROUTES = {
 };
 
 
+/* ======================= 1.5: تكرار وصفتي ======================= */
+// المدير بيرفع ملف وصفتي (شكله بيختلف من مرة للتانية) — التطبيق بيتعرّف على الأعمدة ويحسب الاستحقاق:
+// الأدوية = آخر صرفية + 25 يوم · الإنسولين وحساسات السكر = + 72 يوم · من غير تاريخ = «وصفات عاجلة».
+// الملف الأصلي بيتحفظ في Drive، والتنزيل بيطلع نفس الملف ومعاه عمود الإجراء جنب كل وصفة.
+const T_WS_F = 'وصفتي — الملفات', T_WS_I = 'وصفتي — الأصناف', T_WS_A = 'وصفتي — الإجراءات';
+const WS_F_COLS = ['الكود', 'اسم الملف', 'Drive ID', 'رفعه', 'وقت الرفع', 'عدد الوصفات', 'عدد الأصناف', 'الشيت', 'صف العناوين', 'الأعمدة (JSON)'];
+const WS_I_COLS = ['كود الملف', 'رقم الصف', 'رقم الوصفة', 'رقم الهوية', 'الجوال', 'كود الصنف', 'الصنف', 'النوع', 'آخر صرف', 'الاستحقاق', 'الحي', 'الكمية'];
+const WS_A_COLS = ['الكود', 'كود الملف', 'رقم الوصفة', 'رقم الهوية', 'كود الرد', 'الرد', 'ملاحظة', 'الرقم الوظيفي', 'الاسم', 'الوقت', 'الحالة'];
+const WS_DAYS = { med: 25, long: 72 };
+const WS_RESP_SEED = [
+  { id: 'W1', label: 'تم الصرف سابقاً', color: '#D9D9D9', active: true }, { id: 'W2', label: 'العميل وافق على الصرف وسيتم التوصيل', color: '#C6EFCE', active: true },
+  { id: 'W3', label: 'العميل وافق على الصرف وسيتم الاستلام من الصيدلية', color: '#DDEBF7', active: true }, { id: 'W4', label: 'العميل لا يرغب بالتكرار', color: '#FCE4D6', active: true },
+  { id: 'W5', label: 'العميل خارج نطاق الصيدلية', color: '#FFF2CC', active: true }, { id: 'W6', label: 'الوصفة منتهية', color: '#FFC7CE', active: true }];
+const WS_KW_SEED = ['dexcom', 'freestyle', 'libre', 'insulin', 'انسولين', 'إنسولين', 'lantus', 'toujeo', 'tresiba', 'levemir', 'basaglar', 'abasaglar', 'semglee', 'novorapid', 'novomix', 'humalog', 'apidra',
+  'fiasp', 'lyumjev', 'mixtard', 'humulin', 'insulatard', 'actrapid', 'ryzodeg', 'xultophy', 'soliqua', 'admelog', 'glargine', 'aspart', 'lispro', 'degludec', 'detemir', 'glulisine'];
+const wsFSh_ = () => fSheet_(T_WS_F, WS_F_COLS, [90, 260, 230, 120, 140, 90, 90, 120, 90, 300]);
+const wsISh_ = () => fSheet_(T_WS_I, WS_I_COLS, [90, 70, 140, 120, 110, 100, 260, 60, 100, 100, 120, 60]);
+const wsASh_ = () => fSheet_(T_WS_A, WS_A_COLS, [100, 90, 140, 120, 60, 260, 220, 90, 140, 140, 70]);
+function wsResp_() { const r = jsonOr_(props_().getProperty('WS_RESP'), null); return Array.isArray(r) && r.length ? r : WS_RESP_SEED; }
+function wsKw_() { const r = jsonOr_(props_().getProperty('WS_KW'), null); return Array.isArray(r) && r.length ? r : WS_KW_SEED; }
+function wsFolder_() {
+  const p = props_(); let f = null; const id = p.getProperty('WS_FOLDER');
+  if (id) { try { f = DriveApp.getFolderById(id); if (f.isTrashed()) f = null; } catch (e) { f = null; } }
+  if (!f) { const name = 'صيدلية 983 — ملفات تكرار وصفتي', it = DriveApp.getRootFolder().getFoldersByName(name); f = it.hasNext() ? it.next() : DriveApp.getRootFolder().createFolder(name); p.setProperty('WS_FOLDER', f.getId()); }
+  return f;
+}
+function wsFiles_() {
+  return rowsOf_(wsFSh_(), WS_F_COLS.length).map(x => ({ id: String(x.v[0]), name: String(x.v[1]), drive: String(x.v[2]), by: String(x.v[3]), at: atS_(x.v[4]), rx: Number(x.v[5]) || 0, n: Number(x.v[6]) || 0,
+    sheet: String(x.v[7] || ''), hdr: Number(x.v[8]) || 1, map: jsonOr_(x.v[9], {}) })).sort((a, b) => a.at < b.at ? 1 : -1);
+}
+function wsState_() { return { files: wsFiles_().slice(0, 12).map(f => ({ id: f.id, name: f.name, by: f.by, at: f.at, rx: f.rx, n: f.n })), responses: wsResp_(), kw: wsKw_(), days: WS_DAYS }; }
+function wsActs_(fid) {
+  return rowsOf_(wsASh_(), WS_A_COLS.length).filter(x => String(x.v[1]) === fid).map(x => ({ id: String(x.v[0]), rx: String(x.v[2]), nid: String(x.v[3]), resp: String(x.v[4]), label: String(x.v[5]),
+    note: String(x.v[6] || ''), uid: String(x.v[7]), name: String(x.v[8]), at: atS_(x.v[9]), state: String(x.v[10]) === 'ملغي' ? 'void' : 'ok' }));
+}
+function wsFile_(fid) { const f = wsFiles_().filter(x => x.id === String(fid || ''))[0]; if (!f) fail_('الملف ده مش موجود. حدّث الصفحة.'); return f; }
+const WS_ROUTES = {
+  'ws.state': (b, u) => { staff_(u); return { ws: wsState_() }; },
+  'ws.data': (b, u) => {
+    staff_(u); const f = wsFile_(b.file);
+    const items = rowsOf_(wsISh_(), WS_I_COLS.length).filter(x => String(x.v[0]) === f.id).map(x => ({ row: Number(x.v[1]) || 0, rx: String(x.v[2]), nid: String(x.v[3]), phone: String(x.v[4]),
+      code: String(x.v[5]), name: String(x.v[6]), type: String(x.v[7]) === 'long' ? 'long' : 'med', last: ds_(x.v[8]), due: ds_(x.v[9]), area: String(x.v[10] || ''), qty: String(x.v[11] || '') }));
+    return { file: f.id, items: items, acts: wsActs_(f.id) };
+  },
+  'ws.upload': (b, u) => {
+    admin_(u);
+    const rows = Array.isArray(b.rows) ? b.rows : [];
+    if (!rows.length) fail_('مفيش وصفات في الملف.');
+    if (rows.length > 20000) fail_('الملف كبير جداً (أكتر من 20,000 سطر).');
+    if (!b.file) fail_('الملف مش موجود.');
+    const bytes = Utilities.base64Decode(String(b.file).replace(/^data:[^,]+,/, ''));
+    if (bytes.length > 25e6) fail_('الملف كبير جداً.');
+    const name = String(b.fileName || ('وصفتي ' + bizDate_() + '.xlsx')).slice(0, 150);
+    const drive = wsFolder_().createFile(Utilities.newBlob(bytes, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', name));
+    const id = 'WF' + Date.now().toString(36).toUpperCase(), rx = {};
+    const recs = rows.map(r => { const k = String(r.rx || '').trim().slice(0, 60); rx[k] = 1;
+      const last = /^\d{4}-\d{2}-\d{2}$/.test(String(r.last || '')) ? String(r.last) : '', type = r.type === 'long' ? 'long' : 'med';
+      return [id, Number(r.row) || 0, k, String(r.nid || '').slice(0, 30), String(r.phone || '').slice(0, 20), String(r.code || '').slice(0, 40), String(r.name || '').slice(0, 200), type,
+        last, last ? addDays_(last, WS_DAYS[type]) : '', String(r.area || '').slice(0, 80), String(r.qty || '').slice(0, 20)]; });
+    const sh = wsISh_(); sh.getRange(sh.getLastRow() + 1, 1, recs.length, WS_I_COLS.length).setNumberFormat('@').setValues(recs);
+    wsFSh_().appendRow([id, name, drive.getId(), u.name, stamp_(), Object.keys(rx).length, recs.length, String(b.sheet || '').slice(0, 100), Number(b.hdr) || 1, JSON.stringify(b.map || {}).slice(0, 2000)]);
+    return { file: id, ws: wsState_() };
+  },
+  'ws.act': (b, u) => {
+    staff_(u); const f = wsFile_(b.file), rxId = String(b.rx || '').trim();
+    if (!rxId) fail_('الوصفة مش موجودة.');
+    const r = wsResp_().filter(x => x.id === String(b.resp) && x.active !== false)[0]; if (!r) fail_('اختار الإجراء.');
+    const id = newId_('WA'), at = stamp_(), note = String(b.note || '').trim().slice(0, 300);
+    wsASh_().appendRow([id, f.id, rxId, String(b.nid || '').slice(0, 30), r.id, r.label, note, u.uid, u.name, at, 'تم']);
+    return { act: { id: id, rx: rxId, nid: String(b.nid || ''), resp: r.id, label: r.label, note: note, uid: u.uid, name: u.name, at: at, state: 'ok' } };
+  },
+  'ws.undo': (b, u) => {
+    staff_(u); const sh = wsASh_(), x = findRow_(sh, WS_A_COLS.length, b.id);
+    const at = Date.parse(String(x.v[9]).replace(' ', 'T') + ':00+03:00');
+    if (u.role !== 'admin' && (String(x.v[7]) !== u.uid || (at && Date.now() - at > 12 * 36e5))) fail_('مش مسموح تلغي التسجيل ده.');
+    sh.getRange(x.row, 11).setValue('ملغي'); return { undone: String(b.id) };
+  },
+  'ws.resp': (b, u) => {
+    admin_(u); const list = Array.isArray(b.responses) ? b.responses : [], used = {};
+    if (!list.filter(r => r.active !== false && String(r.label || '').trim()).length) fail_('لازم إجراء واحد نشط على الأقل.');
+    const out = list.map(r => { const label = String(r.label || '').trim().slice(0, 90); if (!label) fail_('اكتب نص كل إجراء.');
+      let id = String(r.id || '').trim(); if (!id || used[id]) { let n = 1; while (used['W' + n] || list.some(y => y.id === 'W' + n && y !== r)) n++; id = 'W' + n; } used[id] = 1;
+      return { id: id, label: label, color: /^#[0-9a-f]{6}$/i.test(String(r.color || '')) ? String(r.color).toUpperCase() : '#FFFFFF', active: r.active !== false }; });
+    props_().setProperty('WS_RESP', JSON.stringify(out)); return { ws: wsState_() };
+  },
+  'ws.kw': (b, u) => {
+    admin_(u); const kw = (Array.isArray(b.kw) ? b.kw : String(b.kw || '').split(/[,\n،]+/)).map(s => String(s).trim().toLowerCase()).filter(s => s.length >= 3).slice(0, 200);
+    if (!kw.length) fail_('اكتب كلمة واحدة على الأقل.'); props_().setProperty('WS_KW', JSON.stringify(kw)); return { ws: wsState_() };
+  },
+  'ws.file': (b, u) => {
+    admin_(u); const f = wsFile_(b.file);
+    const rows = rowsOf_(wsISh_(), WS_I_COLS.length).filter(x => String(x.v[0]) === f.id).map(x => [Number(x.v[1]) || 0, String(x.v[2])]);
+    return { name: f.name, sheet: f.sheet, hdr: f.hdr, rows: rows, acts: wsActs_(f.id), responses: wsResp_(), file: Utilities.base64Encode(DriveApp.getFileById(f.drive).getBlob().getBytes()) };
+  },
+};
+
 /* ======================= 1.3: الماكيت والمهام الميدانية والإكسبايرات ======================= */
 // الماكيت نفسه (المناطق والأستاندات والأوجه) متعرّف في التطبيق. هنا بنحفظ المهام والتقدم وسجل الإكسبايرات بس.
 const T_FM = 'المهام الميدانية', T_FP = 'تقدم المهام الميدانية', T_EX = 'سجل الإكسبايرات';
@@ -856,6 +965,20 @@ const SH_COLS = ['الكود', 'النوع', 'كود الصنف', 'الصنف', 
 const CU_COLS = ['كود العميل', 'جوال العميل', 'نوع الفاتورة', 'ملاحظة', 'سجّله (رقم)', 'سجّله', 'الوقت', 'الحالة', 'وقت الحالة', 'بواسطة'];
 const ST_COLS = ['الكود', 'كود الصنف', 'الصنف', 'الفرق', 'الكمية', 'ملاحظة', 'سجّله (رقم)', 'سجّله', 'الوقت', 'الحالة', 'وقت الحالة', 'بواسطة'];
 const TMP_COLS = ['كود الصنف', 'الصنف', 'ضافه', 'الوقت'];
+// 1.5: أخطاء الطلبيات — لازم تترفع على DRS خلال 7 أيام من وصول الطلبية
+const T_OE = 'أخطاء الطلبيات';
+const OE_COLS = ['الكود', 'رقم الطلبية', 'الرقم الوظيفي للسواق', 'تاريخ الوصول', 'آخر ميعاد للرفع', 'الأصناف (JSON)', 'ملاحظة', 'سجّله (رقم)', 'سجّله', 'الوقت',
+  'الحالة', 'رقم بلاغ DRS', 'رفعه', 'وقت الرفع', 'قفله', 'وقت القفل', 'الصورة'];
+const OE_TYPES = ['ناقص', 'زيادة', 'صنف غلط', 'تالف / مكسور', 'إكسباير قريب', 'سعر غلط'];
+const OE_DAYS = 7;
+const oeSh_ = () => fSheet_(T_OE, OE_COLS, [100, 110, 110, 100, 110, 380, 200, 90, 120, 140, 70, 120, 120, 140, 120, 140, 200]);
+function oeList_() {
+  const since = addDays_(bizDate_(), -45);
+  return rowsOf_(oeSh_(), OE_COLS.length).map(x => ({ id: String(x.v[0]), order: String(x.v[1]), driver: String(x.v[2]), date: ds_(x.v[3]), due: ds_(x.v[4]), items: jsonOr_(x.v[5], []), note: String(x.v[6] || ''),
+    uid: String(x.v[7]), by: String(x.v[8]), at: atS_(x.v[9]), st: String(x.v[10] || 'مفتوح'), ref: String(x.v[11] || ''), drsBy: String(x.v[12] || ''), drsAt: atS_(x.v[13]),
+    closeBy: String(x.v[14] || ''), closeAt: atS_(x.v[15]), photo: String(x.v[16] || '') }))
+    .filter(o => o.st !== 'ملغي' && (o.st !== 'اتقفل' || o.closeAt.slice(0, 10) >= since || o.date >= since));
+}
 const INV_TYPES = { cash: 'كاش', ins: 'تأمين', del: 'طلب توصيل', hs: 'هنقرستيشن', wsf: 'وصفتي' };
 const noteSh_ = () => fSheet_(T_NOTE, NOTE_COLS, [90, 90, 120, 320, 90, 110, 100, 80, 140, 140]);
 const shSh_ = () => fSheet_(T_SH, SH_COLS, [100, 70, 110, 260, 60, 100, 90, 120, 140, 80, 140, 120, 200]);
@@ -890,8 +1013,9 @@ function opsBoot_(u) {
       uid: String(x.v[6]), by: String(x.v[7]), at: atS_(x.v[8]), st: String(x.v[9] || 'مفتوح'), stAt: atS_(x.v[10]), stBy: String(x.v[11] || '') }))
       .filter(t => t.st === 'مفتوح' || (t.st === 'اتعدّل' && t.stAt.slice(0, 10) >= since7));
     const temp = rowsOf_(tmpSh_(), TMP_COLS.length).map(x => [String(x.v[0]), String(x.v[1])]);
-    return { notes, lines: lines.filter(l => l.kind !== 'عميل' || keepC[l.cust]), custs, stock, temp, types: INV_TYPES };
-  } catch (e) { console.error(e); return { notes: [], lines: [], custs: [], stock: [], temp: [], types: INV_TYPES }; }
+    let oes = []; try { oes = oeList_(); } catch (e) { console.error(e); }
+    return { notes, lines: lines.filter(l => l.kind !== 'عميل' || keepC[l.cust]), custs, stock, temp, types: INV_TYPES, oes: oes, oeTypes: OE_TYPES, oeDays: OE_DAYS };
+  } catch (e) { console.error(e); return { notes: [], lines: [], custs: [], stock: [], temp: [], types: INV_TYPES, oes: [], oeTypes: OE_TYPES, oeDays: OE_DAYS }; }
 }
 function findRow_(sh, n, id) { const x = rowsOf_(sh, n).filter(r => String(r.v[0]) === String(id))[0]; if (!x) fail_('السطر ده مش موجود.'); return x; }
 function ownOrAdmin_(u, uid) { if (u.role !== 'admin' && String(uid) !== u.uid) fail_('مش مسموح — اللي سجّله أو المدير بس.'); }
@@ -970,6 +1094,34 @@ const OPS_ROUTES = {
     return { ops: opsBoot_(u) };
   },
   'st.del': (b, u) => { staff_(u); const sh = stSh_(), x = findRow_(sh, ST_COLS.length, b.id); ownOrAdmin_(u, x.v[6]); sh.getRange(x.row, 10, 1, 3).setValues([['ملغي', stamp_(), u.name]]); return { ops: opsBoot_(u) }; },
+  // 1.5: أخطاء الطلبيات
+  'oe.add': (b, u) => {
+    staff_(u);
+    const order = String(b.order || '').trim().slice(0, 40), driver = digits_(b.driver).slice(0, 12), date = String(b.date || '');
+    if (!order) fail_('اكتب رقم الطلبية.');
+    if (!driver) fail_('اكتب الرقم الوظيفي للسواق.');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date > bizDate_()) fail_('اختار تاريخ وصول الطلبية (مش بعد النهارده).');
+    const items = (Array.isArray(b.items) ? b.items : []).slice(0, 40).map(it => Object.assign(itemOk_(it), { qty: qtyOk_(it.qty), type: OE_TYPES.indexOf(String(it.type)) > -1 ? String(it.type) : OE_TYPES[0] }));
+    if (!items.length) fail_('ضيف صنف واحد على الأقل.');
+    const id = newId_('E');
+    let photo = '';
+    if (b.photo) { const bytes = Utilities.base64Decode(String(b.photo).replace(/^data:[^,]+,/, '')); if (bytes.length > 6e6) fail_('الصورة كبيرة.'); photo = photosFolder_(fmt_(now_(), 'yyyy-MM')).createFile(Utilities.newBlob(bytes, 'image/jpeg', 'order-error_' + order + '_' + id + '.jpg')).getUrl(); }
+    oeSh_().appendRow([id, order, driver, date, addDays_(date, OE_DAYS), JSON.stringify(items), String(b.note || '').slice(0, 300), u.uid, u.name, stamp_(), 'مفتوح', '', '', '', '', '', photo]);
+    return { ops: opsBoot_(u), id: id };
+  },
+  'oe.drs': (b, u) => {   // اترفع على DRS (برقم البلاغ) — أو رجوع
+    staff_(u); const sh = oeSh_(), x = findRow_(sh, OE_COLS.length, b.id);
+    if (b.undo) sh.getRange(x.row, 11, 1, 4).setValues([['مفتوح', '', '', '']]);
+    else sh.getRange(x.row, 11, 1, 4).setValues([['اترفع', String(b.ref || '').trim().slice(0, 60), u.name, stamp_()]]);
+    return { ops: opsBoot_(u) };
+  },
+  'oe.close': (b, u) => {   // اتقفل (اتعوّض أو اتسوّى)
+    staff_(u); const sh = oeSh_(), x = findRow_(sh, OE_COLS.length, b.id);
+    if (b.undo) sh.getRange(x.row, 11).setValue(String(x.v[11] || '') ? 'اترفع' : 'مفتوح'), sh.getRange(x.row, 15, 1, 2).setValues([['', '']]);
+    else { sh.getRange(x.row, 11).setValue('اتقفل'); sh.getRange(x.row, 15, 1, 2).setValues([[u.name, stamp_()]]); }
+    return { ops: opsBoot_(u) };
+  },
+  'oe.del': (b, u) => { staff_(u); const sh = oeSh_(), x = findRow_(sh, OE_COLS.length, b.id); ownOrAdmin_(u, x.v[7]); sh.getRange(x.row, 11).setValue('ملغي'); return { ops: opsBoot_(u) }; },
 };
 
 
@@ -980,7 +1132,8 @@ const tgSh_ = () => fSheet_(T_TG, ['الشهر', 'التارجت (JSON)', 'آخ�
 const tgdSh_ = () => fSheet_(T_TGD, ['الشهر', 'عدد الأيام', 'المبيعات (JSON)', 'الوقت', 'بواسطة'], [90, 80, 420, 140, 120]);
 const cpSh_ = () => fSheet_(T_CP, ['الكود', 'النوع', 'العنوان', 'من', 'إلى', 'الوحدة', 'التارجت', 'الأصناف (JSON)', 'ملاحظة', 'الحالة', 'الوقت', 'بواسطة'], [80, 70, 220, 100, 100, 70, 90, 300, 220, 70, 140, 120]);
 const cpuSh_ = () => fSheet_(T_CPU, ['الكود', 'الوقت', 'بواسطة', 'الإجمالي', 'لكل صنف (JSON)', 'ملاحظة'], [80, 140, 120, 90, 300, 200]);
-function numMap_(o, allowPct) { const r = {}; TG_KEYS.forEach(k => { const v = Number(o && o[k]); if (isFinite(v) && v >= 0) r[k] = Math.round(v * 100) / 100; }); if (allowPct) { const p = Number(o && o.ownPct); if (isFinite(p) && p >= 0) r.ownPct = Math.round(p * 100) / 100; } return r; }
+function numMap_(o, allowPct) { const r = {}; TG_KEYS.forEach(k => { const v = Number(o && o[k]); if (isFinite(v) && v >= 0) r[k] = Math.round(v * 100) / 100; }); if (allowPct) ['total', 'cas', 'nupco', 'own'].forEach(k => { const raw = o && o[k + 'Pct'], p = Number(raw); if (raw !== '' && raw != null && isFinite(p) && p >= 0) r[k + 'Pct'] = Math.round(p * 100) / 100; }); return r; }
+function tgAmt_(k, v, T, d, D) { const p = v ? v[k + 'Pct'] : null; return p != null && p !== '' && isFinite(+p) ? (+p / 100) * T * d / D : Number(v && v[k]) || 0; }   // 1.5: بالنسبة زي Own brand
 function tgBoot_(u) {
   if (u.role === 'worker') return null;
   try {
@@ -1270,6 +1423,25 @@ const ROUTES = {
     const row = findUser_(digits_(b.uid));
     if (!row || digits_(b.uid) === u.uid) fail_('مش مسموح.');
     sheet_(T_USERS).getRange(row, U.state).setValue(b.state === 'موقوف' ? 'موقوف' : 'نشط');
+    const m = awayMap_(); if (m[digits_(b.uid)]) { delete m[digits_(b.uid)]; awaySet_(m); }
+    return { users: usersAll_() };
+  },
+  // 1.5: خارج الفريق مؤقتاً (away=true) أو رجوع للفريق (away=false)
+  'users.away': (b, u) => {
+    admin_(u);
+    const uid = digits_(b.uid), row = findUser_(uid);
+    if (!row || uid === u.uid) fail_('مش مسموح.');
+    const m = awayMap_();
+    if (b.away) {
+      const until = String(b.until || '').trim();
+      if (until && (!/^\d{4}-\d{2}-\d{2}$/.test(until) || until <= bizDate_())) fail_('تاريخ الرجوع لازم يكون بعد النهارده.');
+      m[uid] = { reason: String(b.reason || '').trim().slice(0, 120), until: until, from: bizDate_(), by: u.name };
+      sheet_(T_USERS).getRange(row, U.state).setValue(ST_AWAY);
+    } else {
+      delete m[uid];
+      sheet_(T_USERS).getRange(row, U.state).setValue('نشط');
+    }
+    awaySet_(m);
     return { users: usersAll_() };
   },
 
@@ -1350,9 +1522,9 @@ const ROUTES = {
     return { token: token_(u, CFG.tokenDays) };
   },
 };
-Object.assign(ROUTES, REFILL_ROUTES);
+Object.assign(ROUTES, REFILL_ROUTES, WS_ROUTES);
 Object.assign(ROUTES, FIELD_ROUTES, OPS_ROUTES, TG_ROUTES);
-const READ_ONLY = { 'ping': 1, 'boot': 1, 'calls': 1, 'auth.start': 1, 'rf.month': 1, 'rf.file': 1, 'rf.find': 1, 'fm.state': 1, 'ops.state': 1, 'tg.state': 1 };
+const READ_ONLY = { 'ping': 1, 'boot': 1, 'calls': 1, 'auth.start': 1, 'rf.month': 1, 'rf.file': 1, 'rf.find': 1, 'fm.state': 1, 'ops.state': 1, 'tg.state': 1, 'ws.state': 1, 'ws.data': 1, 'ws.file': 1 };
 /* ======================= 1.4: التشغيل التلقائي (ملخص آخر اليوم + نسخة احتياطية أسبوعية) ======================= */
 // لازم تشغّل setupAuto مرة واحدة من المحرر (Run) علشان جوجل يطلب الموافقة على المؤقّت. بعد كده كله لوحده.
 const AUTO_DEF = { lockMin: 10, eodOn: true, eodHour: 22, bkOn: true, bkDay: 5, bkHour: 3, bkKeep: 8 };   // bkDay: 5 = الجمعة
@@ -1372,6 +1544,8 @@ function setupAuto() {
 function autoTick() {
   const p = props_(), c = autoCfg_(), now = new Date(), hr = Number(fmt_(now, 'H')), dow = Number(fmt_(now, 'u')) % 7, day = bizDate_();
   p.setProperty('AUTO_TICK', fmt_(now, 'yyyy-MM-dd HH:mm'));
+  try { awayBack_(); } catch (e) { console.error(e); }
+  if (hr === 10 && p.getProperty('OE_REM') !== day) { try { oeRemind_(); p.setProperty('OE_REM', day); } catch (e) { console.error(e); } }
   if (c.eodOn && hr === Number(c.eodHour) && p.getProperty('EOD_SENT') !== day) { try { eodSend_(); p.setProperty('EOD_SENT', day); } catch (e) { console.error(e); } }
   const wk = fmt_(now, 'yyyy') + '-' + fmt_(now, 'w');
   if (c.bkOn && dow === Number(c.bkDay) && hr === Number(c.bkHour) && p.getProperty('BK_WEEK') !== wk) { try { backupNow_(); p.setProperty('BK_WEEK', wk); } catch (e) { console.error(e); } }
@@ -1380,6 +1554,8 @@ function eodText_() {
   const day = bizDate_(), m = day.slice(0, 7), lines = [];
   const ops = opsBoot_({ role: 'admin', uid: '' }), shOpen = ops.lines.filter(l => l.st === 'مفتوح' && l.kind !== 'عميل'), cuOpen = ops.custs.filter(c => c.st === 'مستني'), stOpen = ops.stock.filter(s => s.st === 'مفتوح' || !s.st);
   lines.push('🛒 نواقص مش متطلبة: ' + shOpen.length + (cuOpen.length ? ' · باقي عملاء مستنيين: ' + cuOpen.length : '') + (stOpen.length ? ' · أرصدة غلط: ' + stOpen.length : ''));
+  try { const oe = (ops.oes || []).filter(o => o.st === 'مفتوح'); if (oe.length) { const late = oe.filter(o => o.due < day).length, soon = oe.filter(o => o.due >= day && o.due <= addDays_(day, 2)).length;
+    lines.push('🚚 أخطاء طلبيات لسه ما اترفعتش على DRS: ' + oe.length + (late ? ' · فات ميعادها: ' + late : '') + (soon ? ' · ميعادها خلال يومين: ' + soon : '')); } } catch (e) { console.error(e); }
   try {   // الريفل
     const d = rfMonthData_(m), resp = {}; rfResp_().forEach(r => { resp[r.id] = r; });
     const last = {}; d.acts.filter(a => a.state === 'ok').forEach(a => { if (!last[a.rx] || last[a.rx].at < a.at) last[a.rx] = a; });
@@ -1391,7 +1567,7 @@ function eodText_() {
   try {   // التحقيقات
     const tg = tgBoot_({ role: 'admin', uid: '' }), r = (tg.months || []).filter(x => x.month === m)[0];
     if (r && r.targets && Number(r.targets.total) && r.days.length) {
-      const lastD = r.days.slice().sort((a, b) => b.d - a.d)[0], A = Number(lastD.vals.total) || 0, T = Number(r.targets.total), D = Number(fmt_(new Date(Number(m.slice(0, 4)), Number(m.slice(5)), 0), 'd')) || 30;
+      const lastD = r.days.slice().sort((a, b) => b.d - a.d)[0], T = Number(r.targets.total), D = Number(fmt_(new Date(Number(m.slice(0, 4)), Number(m.slice(5)), 0), 'd')) || 30, A = tgAmt_('total', lastD.vals, T, lastD.d, D);
       const fc = A / lastD.d * D / T;
       lines.push('🎯 Total sales: ' + Math.round(A).toLocaleString('en-US') + ' من ' + T.toLocaleString('en-US') + ' (' + Math.round(A / T * 100) + '%) · المفروض ' + Math.round(lastD.d / D * 100) + '% · المتوقع آخر الشهر ' + Math.round(fc * 100) + '%');
     } else lines.push('🎯 التحقيقات: لسه مفيش تحديث للشهر ده');
@@ -1406,6 +1582,15 @@ function eodSend_() {
     payload: JSON.stringify({ topic: a.topic || ensureTopic_(resolveUser_(a.uid)), title: t.title, message: t.body, tags: ['bar_chart'], priority: 3, click: CFG.appUrl || undefined }) }));
   if (reqs.length) UrlFetchApp.fetchAll(reqs);
   return t;
+}
+function oeRemind_() {   // 1.5: تنبيه للمدير قبل آخر ميعاد لرفع خطأ الطلبية على DRS بيومين (أو لو الميعاد عدّى)
+  const day = bizDate_(), list = oeList_().filter(o => o.st === 'مفتوح' && o.due <= addDays_(day, 2));
+  if (!list.length) return;
+  const body = list.map(o => (o.due < day ? '⛔ ' : '⏳ ') + 'طلبية ' + o.order + ' · آخر ميعاد ' + o.due + ' · ' + o.items.length + ' صنف').join('\n');
+  const admins = usersAll_().filter(x => x.role === 'admin' && x.state === 'نشط');
+  const reqs = admins.map(a => ({ url: CFG.ntfyServer + '/', method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    payload: JSON.stringify({ topic: a.topic || ensureTopic_(resolveUser_(a.uid)), title: 'أخطاء طلبيات لازم تترفع على DRS', message: body, tags: ['truck'], priority: 4, click: CFG.appUrl || undefined }) }));
+  if (reqs.length) UrlFetchApp.fetchAll(reqs);
 }
 function backupNow_() {
   const p = props_(), c = autoCfg_();

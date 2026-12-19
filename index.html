@@ -7,8 +7,8 @@
 <meta name="description" content="NEMI — صيدلية 983">
 <meta name="theme-color" content="#0A1828">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="/jeddah-training-platform/favicon-32.png">
-<link rel="apple-touch-icon" href="/jeddah-training-platform/apple-touch-icon.png">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="brand/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="NEMI 983">
@@ -224,7 +224,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
 .toast{position:fixed;z-index:50;inset-inline:16px;bottom:calc(var(--nav-h) + 18px + env(safe-area-inset-bottom,0px));margin:auto;max-width:460px;background:var(--ink);color:var(--bg);border-radius:14px;padding:11px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:.9rem;box-shadow:0 8px 24px rgb(0 0 0/.25)}
 .toast button{border:0;background:none;color:var(--gold);font:700 .88rem var(--f-body);cursor:pointer}
 @media (min-width:760px){.toast{bottom:24px}}
-.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--gold-deep);animation:sp 0.8s linear infinite}
+.spin{width:40px;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Cstyle%3E%40keyframes a%7B0%25%7Bstroke-dashoffset:100;opacity:1%7D32%25%7Bstroke-dashoffset:0%7D88%25%7Bopacity:1%7D100%25%7Bstroke-dashoffset:0;opacity:0%7D%7D%40keyframes b%7B0%25,34%25%7Bopacity:0;transform:translateX(-6px)%7D46%25,88%25%7Bopacity:1;transform:none%7D100%25%7Bopacity:0%7D%7D%40keyframes c%7B0%25,46%25%7Bopacity:0;transform:translateX(-8px)%7D58%25,88%25%7Bopacity:1;transform:none%7D100%25%7Bopacity:0%7D%7D%40keyframes d%7B0%25,58%25%7Bopacity:0;transform:translateY(-40px) scale(.6)%7D72%25,88%25%7Bopacity:1;transform:none%7D100%25%7Bopacity:0%7D%7D%40keyframes p%7B0%25,100%25%7Bopacity:1%7D50%25%7Bopacity:.55%7D%7D.n%7Banimation:a 2.4s cubic-bezier(.6,0,.3,1) infinite%7D.s%7Banimation:b 2.4s ease-out infinite%7D.t%7Banimation:c 2.4s ease-out infinite%7D.d%7Btransform-box:fill-box;transform-origin:center;animation:d 2.4s cubic-bezier(.3,1.6,.5,1) infinite%7D%40media (prefers-reduced-motion:reduce)%7B.n,.s,.t,.d%7Banimation:p 2s ease-in-out infinite%7D%7D%3C/style%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%23173A5E%22/%3E%3Cg transform=%22translate(256 256) scale(3) translate(-48 -109)%22%3E%3Cpath class=%22n%22 pathLength=%22100%22 stroke-dasharray=%22100%22 d=%22M20 141V107A28 28 0 0 1 76 107V141%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2220%22 stroke-linecap=%22round%22/%3E%3Cpath class=%22s%22 d=%22M13.5 176H30%22 stroke=%22%2346C7DA%22 stroke-width=%227%22 stroke-linecap=%22round%22/%3E%3Cpath class=%22t%22 d=%22M45 163H81.75%22 stroke=%22%2346C7DA%22 stroke-width=%228.5%22 stroke-linecap=%22round%22/%3E%3Ccircle class=%22d%22 cx=%2276%22 cy=%2250%22 r=%2211.5%22 fill=%22%23F5C25C%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;border-radius:10px} .loading .spin{width:88px;height:88px;border-radius:20px;box-shadow:0 10px 30px rgb(4 12 24/.25)}
 @keyframes sp{to{transform:rotate(360deg)}}
 .loading{min-height:60dvh;display:grid;place-items:center}
 .demo-bar{position:fixed;z-index:35;inset-inline-start:12px;bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom,0px));background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px;display:flex;gap:4px;box-shadow:0 6px 18px rgb(30 29 69/.15);font-size:.74rem;align-items:center}
@@ -497,7 +497,7 @@ details.more>summary{list-style:none;cursor:pointer;margin-top:6px}details.more>
 .tgform{display:grid;gap:8px}.tgf{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .tgf span{display:grid;font:600 .92rem var(--f-display)}.tgf em{font:500 .72rem var(--f-body);font-style:normal;color:var(--muted)}
 .tgf input{width:100%;font:700 1.05rem var(--f-display);padding:10px;border-radius:10px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);text-align:center}
-.tgcalc{padding:10px 12px;border-radius:12px;background:var(--gold-soft);font-weight:600}
+.tgcalc:empty{display:none}.tgcalc{padding:10px 12px;border-radius:12px;background:var(--gold-soft);font-weight:600}
 .cprow{display:grid;gap:10px}
 .cpitems{display:grid;gap:4px;max-height:260px;overflow:auto}.cpitems>div{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:.85rem;padding:6px 0;border-bottom:1px solid var(--line)}
 .cpitems.up>div{grid-template-columns:auto 1fr 90px}.cpitems.up input{width:100%;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 1rem var(--f-display);text-align:center}
@@ -576,7 +576,7 @@ a.home{display:block;flex:none;border-radius:12px}
 <script>try{var t=localStorage.getItem("j3-theme");if(t&&t!=="auto")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><div class="loading"><div class="spin"></div></div></div>
 <div id="layer"></div>
 <script>
 /* ============================================================
@@ -584,9 +584,9 @@ a.home{display:block;flex:none;border-radius:12px}
    حط رابط الـ Web app بتاع Apps Script هنا ↓ (من غيره التطبيق بيشتغل ببيانات تجريبية)
    ============================================================ */
 const API_URL = 'https://script.google.com/macros/s/AKfycbz9x4w2hm69_BxISE_oDXsy4R2Q4jKcUcDy9-U-B4e1TOu1T8nTRfqjGN_qvF-paaWI/exec';
-const APP_VERSION = '1.4';
+const APP_VERSION = '1.5';
 const NEMI_HOME = 'https://nemi-mq.github.io/';
-const LOGO = '/jeddah-training-platform/icon-192.png';
+const LOGO = 'brand/icon-192.png';
 const logoImg = cls => '<img class="' + (cls || 'mark') + '" src="' + LOGO + '" alt="NEMI" onerror="this.outerHTML=\'<div class=&quot;mark&quot;>983</div>\'">';
 const NTFY = 'https://ntfy.sh';   // سيرفر إشعارات الاستدعاء
 const DEMO = !API_URL || /[?&]demo/.test(location.search);
@@ -664,7 +664,7 @@ async function call(action, body) {
 /* ---------- 1.4: لما النت يقطع — الطلب بيتحفظ على الموبايل ويتبعت لوحده أول ما النت يرجع ---------- */
 const Q_OK = { 'note.add': 'نوتة', 'note.done': 'نوتة', 'note.del': 'نوتة', 'sh.add': 'ناقص', 'sh.order': 'ناقص', 'sh.unorder': 'ناقص', 'sh.del': 'ناقص',
   'cu.add': 'باقي عميل', 'cu.done': 'باقي عميل', 'cu.del': 'باقي عميل', 'st.add': 'رصيد غلط', 'st.done': 'رصيد غلط', 'st.del': 'رصيد غلط', 'item.add': 'صنف',
-  'task.done': 'مهمة', 'fm.face': 'جرد', 'exp.edit': 'إكسباير', 'tg.day': 'تحديث المبيعات', 'rf.act': 'ريفل', 'rf.move': 'ترحيل وصفة' };
+  'task.done': 'مهمة', 'fm.face': 'جرد', 'exp.edit': 'إكسباير', 'tg.day': 'تحديث المبيعات', 'rf.act': 'ريفل', 'rf.move': 'ترحيل وصفة', 'ws.act': 'تكرار وصفتي', 'oe.drs': 'خطأ طلبية', 'oe.close': 'خطأ طلبية' };
 const QMSG = 'اتحفظ على الموبايل — هيتبعت لوحده أول ما النت يرجع';
 function qLoad() { try { return JSON.parse(localStorage.getItem('p983_q') || '[]'); } catch (e) { return []; } }
 function qSave(q) { try { localStorage.setItem('p983_q', JSON.stringify(q)); return true; } catch (e) { return false; } }
@@ -988,23 +988,26 @@ function viewTeam() {
   let h = '<div class="seg" role="group"><button data-act="teamSeg" data-seg="people" aria-pressed="' + (S.teamSeg === 'people') + '">' + 'الحسابات</button><button data-act="teamSeg" data-seg="roster" aria-pressed="' + (S.teamSeg === 'roster') + '">جدول الشيفتات</button></div>';
   if (S.teamSeg === 'roster') return h + viewRoster();
   if (!S.users) { loadUsers(); return h + '<div class="loading" style="min-height:30dvh"><div class="spin"></div></div>'; }
-  const groups = [['admin', 'المدير'], ['pharmacist', 'الصيادلة'], ['worker', 'العمال']];
+  const groups = [['admin', 'المدير'], ['pharmacist', 'الصيادلة'], ['worker', 'العمال']], away = S.users.filter(u => u.state === 'خارج الفريق');
   h += '<div class="sect-h"><p>كل واحد بيدخل برقمه الوظيفي (أو جواله) ويختار PIN من ' + PIN_LEN + ' أرقام بنفسه.</p><button class="btn gold" data-act="userForm">' + ic('plus') + 'موظف جديد</button></div>';
   groups.forEach(([r, l]) => {
-    const list = S.users.filter(u => u.role === r);
+    const list = S.users.filter(u => u.role === r && u.state !== 'خارج الفريق');
     if (!list.length && r === 'admin') return;
     h += '<section class="sect"><h2>' + l + ' <span class="muted small">(' + list.length + ')</span></h2><div class="list">' + (list.length ? list.map(personRow).join('') : '<div class="empty">لسه مفيش ' + l + '. اضغط «موظف جديد».</div>') + '</div></section>';
   });
+  if (away.length) h += foldHtml('خارج الفريق مؤقتاً', 'clock', '<div class="list">' + away.map(personRow).join('') + '</div>', away.length);
   return h;
 }
 function personRow(u) {
   const chips = [];
-  if (u.state !== 'نشط') chips.push('<span class="chip bad">موقوف</span>');
+  if (u.state === 'خارج الفريق') chips.push('<span class="chip wait">' + esc(u.awayUntil ? 'خارج الفريق لحد ' + dateLbl(u.awayUntil, false) : 'خارج الفريق') + '</span>');
+  else if (u.state !== 'نشط') chips.push('<span class="chip bad">موقوف</span>');
   else if (u.locked) chips.push('<span class="chip bad">مقفول مؤقتاً</span>');
   else if (u.hasPin) chips.push('<span class="chip ok">مفعّل</span>');
   else chips.push('<span class="chip wait">لسه ما دخلش</span>');
   if (u.tempActive) chips.push('<span class="chip gold">كود مؤقت ساري</span>');
-  if (u.shift) chips.push('<span class="chip navy">' + esc(shiftName(u.shift)) + '</span>');
+  if (u.shift && u.state === 'نشط') chips.push('<span class="chip navy">' + esc(shiftName(u.shift)) + '</span>');
+  if (u.awayReason) chips.push('<span class="chip">' + esc(u.awayReason) + '</span>');
   return '<div class="person"><div class="av">' + esc(initials(u.name)) + '</div><div style="min-width:0;display:grid;gap:3px"><div class="nm">' + esc(u.name) + '</div>' +
     '<div class="sub"><span class="ltr num">#' + esc(u.uid) + '</span>' + (u.phone ? '<span class="ltr num">' + esc(u.phone) + '</span>' : '') + (u.last ? '<span>آخر دخول ' + dateLbl(u.last.slice(0, 10), false) + ' · <span class="ltr num">' + esc(u.last.slice(11)) + '</span></span>' : '') + '</div>' +
     '<div class="meta" style="display:flex;gap:5px;flex-wrap:wrap">' + chips.join('') + '</div></div>' +
@@ -1289,6 +1292,7 @@ function sheetHtml() {
     '<button class="btn ghost" data-act="copyMsg">' + ic('copy') + 'Copy</button></div>';
   else if (sh.type === 'task') body = sheetTask(sh);
   else if (sh.type === 'rx') body = sheetRx(sh);
+  else if (sh.type === 'ws') body = sheetWs(sh);
   else if (sh.type === 'fmFace') body = sheetFace(sh);
   else if (sh.type === 'ops') body = sheetOps(sh);
   else if (sh.type === 'tg') body = sheetTg(sh);
@@ -1328,13 +1332,20 @@ function sheetUser(sh) {
 }
 function sheetUserMenu(sh) {
   const u = S.users.find(x => x.uid === sh.uid); if (!u) return '';
+  if (sh.away) return '<div class="hd"><div><h2>خارج الفريق مؤقتاً</h2><p class="muted small">' + esc(u.name) + '</p></div><button class="x" data-act="close">' + ic('x') + '</button></div>' +
+    '<p class="muted small">مش هيقدر يدخل، ومش هيظهر في المهام والجدول والاستدعاء والتنبيهات. شغله القديم كله محفوظ.</p>' +
+    '<div class="field"><label>السبب (اختياري)</label><input id="awReason" maxlength="120" placeholder="إجازة سنوية"></div>' +
+    '<div class="field"><label>راجع يوم (اختياري — بيرجع للفريق لوحده)</label><input id="awUntil" type="date" min="' + addDays(calToday(), 1) + '"></div>' +
+    '<button class="btn gold block" data-act="userAwaySave" data-uid="' + esc(u.uid) + '">' + ic('check') + 'Save</button>';
   const me = B().me.uid === u.uid;
   return '<div class="hd"><div><h2>' + esc(u.name) + '</h2><p class="muted small">' + ROLE[u.role] + ' · <span class="ltr">#' + esc(u.uid) + '</span></p></div><button class="x" data-act="close">' + ic('x') + '</button></div><div class="list">' +
     '<button class="btn ghost block" data-act="userForm" data-uid="' + esc(u.uid) + '">' + ic('edit') + 'تعديل البيانات</button>' +
     '<button class="btn ghost block" data-act="tempCode" data-uid="' + esc(u.uid) + '">' + ic('wa') + 'كود مؤقت للدخول (واتساب)</button>' +
     (u.role === 'worker' ? '<button class="btn ghost block" data-act="notif" data-uid="' + esc(u.uid) + '">' + ic('bell') + 'إشعارات الاستدعاء (ntfy)</button>' : '') +
     (u.hasPin ? '<button class="btn ghost block" data-act="ask" data-what="resetPin" data-uid="' + esc(u.uid) + '">' + ic('key') + 'تصفير الـ PIN</button>' : '') +
-    (me ? '' : '<button class="btn ghost block" data-act="userState" data-uid="' + esc(u.uid) + '">' + (u.state === 'نشط' ? 'إيقاف الحساب' : 'تفعيل الحساب') + '</button>' +
+    (me ? '' : (u.state === 'خارج الفريق' ? '<button class="btn ok block" data-act="userBack" data-uid="' + esc(u.uid) + '">' + ic('check') + 'رجوع للفريق</button>'
+      : u.state === 'نشط' ? '<button class="btn ghost block" data-act="userAwayForm" data-uid="' + esc(u.uid) + '">' + ic('clock') + 'خارج الفريق مؤقتاً</button>' : '') +
+      '<button class="btn ghost block" data-act="userState" data-uid="' + esc(u.uid) + '">' + (u.state === 'نشط' ? 'إيقاف الحساب' : 'تفعيل الحساب') + '</button>' +
       '<button class="btn danger block" data-act="ask" data-what="delUser" data-uid="' + esc(u.uid) + '">' + ic('trash') + 'حذف</button>') + '</div>';
 }
 function sheetTask(sh) {
@@ -1528,6 +1539,7 @@ document.addEventListener('click', async e => {
   if (a === 'shfA' || a === 'dChk') return;
   const D = el.dataset;
   if (a.indexOf('rf') === 0) { await rfAct(a, D, el); return; }
+  if (/^ws[A-Z]/.test(a)) { await wsAct(a, D, el); return; }
   if (a.indexOf('fm') === 0) { await fmAct(a, D, el); return; }
   if (/^(tg|cp)[A-Z]/.test(a)) { await tgAct(a, D, el); return; }
   if (/^(ops[A-Z]|sh(Order|OrderAll|Unorder|Del|Copy)$|cu(Done|Undo|Del)$|st(Done|Undo|Del)$|note(Add|Tag|Keep|Done|Del)$)/.test(a)) { await opsAct(a, D, el); return; }
@@ -1558,6 +1570,9 @@ document.addEventListener('click', async e => {
     case 'userMenu': S.sheet = { type: 'userMenu', uid: D.uid }; rerender(); break;
     case 'tempCode': try { const u = S.users.find(x => x.uid === D.uid), r = await call('users.tempCode', { uid: D.uid }); S.sheet = { type: 'temp', name: u.name, code: r.code, hours: r.hours, msg: r.msg, wa: r.wa }; loadUsers(); rerender(); } catch (er) { toast(er.message); } break;
     case 'copyMsg': try { await navigator.clipboard.writeText(S.sheet.msg); toast('الرسالة اتنسخت'); } catch (er) { toast('ما قدرتش أنسخ — حدّد الرسالة وانسخها'); } break;
+    case 'userAwayForm': S.sheet = Object.assign({}, S.sheet, { away: true }); rerender(); break;
+    case 'userAwaySave': try { const r = await call('users.away', { uid: D.uid, away: true, reason: ($('#awReason') || {}).value || '', until: ($('#awUntil') || {}).value || '' }); S.users = r.users; S.sheet = null; await softBoot(); toast('تمام'); } catch (er) { toast(er.message); } break;
+    case 'userBack': try { const r = await call('users.away', { uid: D.uid, away: false }); S.users = r.users; S.sheet = null; await softBoot(); toast('رجع للفريق'); } catch (er) { toast(er.message); } break;
     case 'userState': try { const u = S.users.find(x => x.uid === D.uid), r = await call('users.state', { uid: D.uid, state: u.state === 'نشط' ? 'موقوف' : 'نشط' }); S.users = r.users; S.sheet = null; await softBoot(); toast('تمام'); } catch (er) { toast(er.message); } break;
     case 'ask': {
       const u = D.uid ? (S.users || []).find(x => x.uid === D.uid) : null, t = D.id ? B().tasks.find(x => x.id === D.id) : null;
@@ -1764,6 +1779,7 @@ const Mock = (() => {
     'users.list': () => ({ users: clone(db.users) }),
     'users.save': b => { const x = b.user; if (!x.uid || !x.name) fail('اكتب الاسم والرقم الوظيفي.'); if (x.isNew) { if (db.users.some(u => u.uid === x.uid)) fail('الرقم الوظيفي ده متسجّل بالفعل.'); U(x.uid, x.role, x.name, x.phone, x.email, ''); if (x.role === 'worker') db.users[db.users.length - 1].topic = 'p983-demo' + Math.random().toString(16).slice(2, 14); } else Object.assign(db.users.find(u => u.uid === (x.oldUid || x.uid)), { uid: x.uid, role: x.role, name: x.name, phone: x.phone, email: x.email }); return { users: clone(db.users) }; },
     'users.state': b => { db.users.find(u => u.uid === b.uid).state = b.state; return { users: clone(db.users) }; },
+    'users.away': b => { const x = db.users.find(u => u.uid === b.uid); x.state = b.away ? 'خارج الفريق' : 'نشط'; x.awayReason = b.away ? b.reason || '' : ''; x.awayUntil = b.away ? b.until || '' : ''; return { users: clone(db.users) }; },
     'users.resetPin': b => { delete PINS[b.uid]; db.users.find(u => u.uid === b.uid).hasPin = false; return { users: clone(db.users) }; },
     'users.tempCode': b => { const u = db.users.find(x => x.uid === b.uid); u.tempActive = true; const msg = 'أهلاً ' + u.name + '،\nحسابك في منصة صيدلية 983 جاهز.\nرقم الدخول: ' + u.uid + '\nالكود المؤقت: 000000\n(صالح 24 ساعة) — ادخل بالرقم، واكتب الكود، وبعدين اختار PIN من 6 أرقام.\n— د. قاسم'; return { code: '000000', hours: 24, msg, wa: u.phone ? 'https://wa.me/' + waNum(u.phone) + '?text=' + encodeURIComponent(msg) : '' }; },
     'users.delete': b => { db.users = db.users.filter(u => u.uid !== b.uid); return { users: clone(db.users) }; },
@@ -1828,6 +1844,11 @@ async function rfLoad(m) {
 function loadExcel() { return window.ExcelJS ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = EXCELJS; s.onload = ok; s.onerror = () => no(new Error('مفيش اتصال. جرّب تاني.')); document.head.appendChild(s); }); }
 
 function viewRefill() {
+  const modSeg = '<section class="sect"><div class="seg rfmod"><button data-act="rfMod" data-v="chronic" aria-pressed="' + (RF.mod !== 'ws') + '">Chronic Refill</button><button data-act="rfMod" data-v="ws" aria-pressed="' + (RF.mod === 'ws') + '">تكرار وصفتي</button></div></section>';
+  if (RF.mod === 'ws') return modSeg + viewWs();
+  return modSeg + viewRefillChronic();
+}
+function viewRefillChronic() {
   if (RF.loaded !== RF.month || !RF.month) {
     if (!RF.month) { const ms = rfMonths(); RF.month = rfB().files.some(f => f.month === calToday().slice(0, 7)) ? calToday().slice(0, 7) : ms[0]; }
     if (RF.loaded !== RF.month) { rfLoad(RF.month); return '<div class="loading"><div class="spin"></div></div>'; }
@@ -1990,6 +2011,7 @@ function rfMoveBox(r) {
 
 async function rfAct(a, D, el) {
   switch (a) {
+    case 'rfMod': RF.mod = D.v; render(); window.scrollTo(0, 0); break;
     case 'rfView': RF.view = D.v; if (D.v !== 'day') RF.day = ''; render(); window.scrollTo(0, 0); break;
     case 'rfDay': RF.day = D.d; RF.view = 'day'; RF.filter = 'all'; render(); window.scrollTo(0, 0); break;
     case 'rfFilter': RF.filter = D.f; rerender(); break;
@@ -2082,6 +2104,309 @@ document.addEventListener('change', e => {
   if (a === 'rfR') { const r = RF.red[+el.dataset.i]; r[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value; }
 });
 document.addEventListener('input', e => { const el = e.target; if (el.dataset && el.dataset.act === 'rfR' && el.type !== 'checkbox') RF.red[+el.dataset.i][el.dataset.k] = el.value; });
+
+/* ============================================================
+   1.5: تكرار وصفتي — جزء جديد جوه الريفل
+   الملف بيتقري هنا (شكله بيختلف من مرة للتانية): بندوّر على صف العناوين ونتعرّف على الأعمدة بالكلمات،
+   ولو عمود أساسي ما اتعرفش المدير بيختاره بنفسه والاختيار بيتحفظ للمرة الجاية.
+   ============================================================ */
+const WS = { st: null, loading: false, file: '', loaded: '', items: [], acts: [], view: 'urgent', parsed: null, up: '', exp: '', red: null, kw: null, q: '' };
+const WS_FIELDS = [
+  // [المفتاح، الاسم، إجباري؟، كلمات العنوان، كلمات تستبعد]
+  ['rx', 'رقم الوصفة', true, /وصف|prescri|\brx\b|erx|e-rx|order\s*(no|number|#)|رقم الطلب/i, /تاريخ|date|حالة|status/i],
+  ['nid', 'رقم الهوية', true, /هوي|إقام|اقام|national|iqama|civil|patient\s*id|beneficiary\s*id|member|^id$|id\s*(no|number|#)|سجل مدني/i, /وصف|prescri|item|صنف|code|كود/i],
+  ['phone', 'الجوال', false, /جوال|موبايل|هاتف|تلفون|mobile|phone|contact|tel\b/i, null],
+  ['code', 'كود الصنف', false, /كود|code|sku|item\s*(no|number|#|id)|material|رقم الصنف/i, /zip|postal|بريد/i],
+  ['last', 'تاريخ آخر صرفية', false, /صرف|dispens|last\s*(fill|date)|refill\s*date|تاريخ/i, /انتهاء|expir|ميلاد|birth/i],
+  ['area', 'الحي', false, /حي\b|الحي|منطق|district|area|neighbo|city|مدينة/i, null],
+  ['qty', 'الكمية', false, /كمي|qty|quantity|عدد/i, null],
+  ['name', 'اسم الصنف', false, /صنف|دواء|drug|item|medic|desc|product|trade|generic|اسم/i, /مريض|patient|customer|عميل|doctor|طبيب|pharmac/i],
+];
+const wsB = () => WS.st || { files: [], responses: [], kw: [], days: { med: 25, long: 72 } };
+const wsResp = id => wsB().responses.find(r => r.id === id);
+function wsLoadState() { if (WS.loading) return; WS.loading = true; call('ws.state').then(r => { WS.st = r.ws; WS.loading = false; if (!WS.file && WS.st.files[0]) WS.file = WS.st.files[0].id; rerender(); }).catch(e => { WS.loading = false; WS.err = e.message; rerender(); }); }
+async function wsLoad(fid) {
+  WS.file = fid;
+  try { const r = await call('ws.data', { file: fid }); WS.items = r.items; WS.acts = r.acts; WS.loaded = fid; } catch (e) { toast(e.message); WS.loaded = fid; WS.items = []; WS.acts = []; }
+  rerender();
+}
+/* الوصفة = نفس رقم الوصفة لنفس العميل. الاستحقاق = أقرب صنف. من غير ولا تاريخ = عاجلة */
+function wsRxList() {
+  const m = {};
+  WS.items.forEach(it => {
+    const k = it.rx + '|' + it.nid, o = m[k] || (m[k] = { key: k, rx: it.rx, nid: it.nid, phone: '', area: '', items: [], due: '', last: '' });
+    if (!o.phone && it.phone) o.phone = it.phone; if (!o.area && it.area) o.area = it.area;
+    o.items.push(it); if (it.due && (!o.due || it.due < o.due)) o.due = it.due; if (it.last && (!o.last || it.last > o.last)) o.last = it.last;
+  });
+  return Object.values(m).map(o => Object.assign(o, { urgent: !o.due }));
+}
+function wsLatest(rx) { let a = null; WS.acts.forEach(x => { if (x.rx === rx && x.state === 'ok' && (!a || x.at > a.at)) a = x; }); return a; }
+function wsSt(o) { const a = wsLatest(o.rx), r = a ? wsResp(a.resp) : null; return { a: a, color: r ? r.color : (a ? '#E0E0E0' : '') }; }
+function wsPhone(p) { const d = String(p || '').replace(/\D/g, ''); if (d.length === 12 && d.indexOf('966') === 0) return '0' + d.slice(3); if (d.length === 9 && d[0] === '5') return '0' + d; return d; }
+
+function viewWs() {
+  if (!WS.st) { wsLoadState(); return WS.err ? '<div class="err">' + esc(WS.err) + '</div>' : '<div class="loading" style="min-height:30dvh"><div class="spin"></div></div>'; }
+  const admin = B().me.role === 'admin';
+  if (WS.file && WS.loaded !== WS.file) { wsLoad(WS.file); return '<div class="loading" style="min-height:30dvh"><div class="spin"></div></div>'; }
+  const files = wsB().files;
+  if (!files.length) return (admin ? wsAdmin() : '<div class="empty">لسه مفيش ملف وصفتي مرفوع.</div>');
+  const all = wsRxList(), today = calToday(), open = o => !wsSt(o).a;
+  const urg = all.filter(o => o.urgent && open(o)), due = all.filter(o => !o.urgent && o.due <= today && open(o)).sort((a, b) => a.due < b.due ? -1 : 1);
+  const next = all.filter(o => !o.urgent && o.due > today && open(o)).sort((a, b) => a.due < b.due ? -1 : 1), done = all.filter(o => !open(o));
+  const segs = [['urgent', 'عاجلة', urg.length], ['due', 'المستحقة', due.length], ['next', 'الجاية', next.length], ['done', 'اتسجّل', done.length]].concat(admin ? [['admin', 'الإدارة', 0]] : []);
+  let h = '<section class="sect"><div class="sect-h"><h2>تكرار وصفتي</h2><select class="rfsel" data-act="wsFile" aria-label="الملف">' + files.map(f => '<option value="' + esc(f.id) + '"' + (f.id === WS.file ? ' selected' : '') + '>' + esc(f.name + ' · ' + f.at.slice(0, 10)) + '</option>').join('') + '</select></div>' +
+    '<div class="rfkpis">' + rfKpi(pct(done.length, all.length) + '%', done.length + ' / ' + all.length) + rfKpi(urg.length, 'عاجلة') + rfKpi(due.length, 'مستحقة') + rfKpi(next.filter(o => o.due <= addDays(today, 7)).length, 'خلال أسبوع') + '</div>' +
+    '<input class="opsfind" data-act="wsQ" inputmode="search" placeholder="دوّر برقم الوصفة أو الهوية أو الجوال" value="' + esc(WS.q) + '"></section>';
+  const q = WS.q.trim();
+  if (q.length >= 3) { const qd = q.replace(/\D/g, ''), res = all.filter(o => o.rx.indexOf(q) > -1 || (qd.length >= 3 && (o.nid.indexOf(qd) > -1 || String(o.phone).replace(/\D/g, '').indexOf(qd.replace(/^0/, '')) > -1)));
+    return h + '<section class="sect"><div class="list">' + (res.length ? res.map(o => wsCard(o, true)).join('') : '<div class="empty">مفيش نتايج</div>') + '</div></section>'; }
+  h += '<section class="sect"><div class="seg">' + segs.map(([k, l, n]) => '<button data-act="wsView" data-v="' + k + '" aria-pressed="' + (WS.view === k) + '">' + l + (n ? ' <b class="num">' + n + '</b>' : '') + '</button>').join('') + '</div></section>';
+  if (WS.view === 'admin' && admin) return h + wsAdmin();
+  if (WS.view === 'urgent') return h + '<section class="sect">' + (urg.length ? '<p class="muted small">وصفات مفيهاش تاريخ آخر صرفية في الملف — محتاجة تتراجع وتتصرف بدري.</p><div class="list">' + urg.map(o => wsCard(o)).join('') + '</div>' : '<div class="empty">مفيش وصفات عاجلة</div>') + '</section>';
+  if (WS.view === 'due') return h + '<section class="sect"><div class="list">' + (due.length ? due.map(o => wsCard(o, true)).join('') : '<div class="empty">مفيش وصفات مستحقة دلوقتي</div>') + '</div></section>';
+  if (WS.view === 'done') return h + '<section class="sect"><div class="list">' + (done.length ? done.map(o => wsCard(o, true)).join('') : '<div class="empty">لسه مفيش إجراءات</div>') + '</div></section>';
+  const by = {}; next.forEach(o => { (by[o.due] = by[o.due] || []).push(o); });
+  return h + (next.length ? Object.keys(by).sort().map(d => '<section class="sect"><div class="sect-h"><h2>' + dateLbl(d) + '</h2><span class="chip navy num">' + by[d].length + '</span></div><div class="list">' + by[d].map(o => wsCard(o)).join('') + '</div></section>').join('') : '<div class="empty">مفيش وصفات جاية</div>');
+}
+function wsCard(o, showDate) {
+  const st = wsSt(o), late = !o.urgent && o.due < calToday();
+  return '<button class="rxc" data-act="wsOpen" data-k="' + esc(o.key) + '"><span class="strip" style="background:' + (st.a ? esc(st.color) : o.urgent ? 'var(--bad)' : 'var(--line)') + '"></span>' +
+    '<span class="b"><b class="ltr num">' + esc(o.rx) + '</b><span class="sub"><span class="ltr num">' + esc(o.nid || '—') + '</span>' + (o.area ? '<span>' + esc(o.area) + '</span>' : '') +
+    (showDate && o.due ? '<span' + (late ? ' class="chip bad"' : '') + '>' + dateLbl(o.due) + '</span>' : '') + (o.items.some(i => i.type === 'long') ? '<span class="chip">' + esc('إنسولين / حساسات') + '</span>' : '') +
+    (st.a ? '<span class="chip" style="background:' + esc(st.color) + ';color:#14203A">' + esc(st.a.label) + '</span>' : '') + '</span></span>' +
+    '<span class="amt num">' + esc(o.items.length + ' صنف') + '</span></button>';
+}
+function sheetWs(sh) {
+  const o = wsRxList().find(x => x.key === sh.k); if (!o) return '';
+  const st = wsSt(o), ph = wsPhone(o.phone), hist = WS.acts.filter(a => a.rx === o.rx).sort((a, b) => a.at < b.at ? 1 : -1);
+  const wa = 'السلام عليكم، معك صيدلية الدواء 983. حان موعد تكرار وصفتك على وصفتي (رقم ' + o.rx + '). تحب نجهزها لك توصيل ولا تستلمها من الصيدلية؟';
+  let h = '<div class="hd"><div style="display:grid;gap:4px"><h2>وصفة <span class="ltr num">' + esc(o.rx) + '</span></h2><div class="actions">' + (o.urgent ? '<span class="chip bad">عاجلة</span>' : '<span class="chip navy">' + esc('الاستحقاق ' + dateLbl(o.due, false)) + '</span>') +
+    (st.a ? '<span class="chip" style="background:' + esc(st.color) + ';color:#14203A">' + esc(st.a.label) + '</span>' : '') + '</div></div><button class="x" data-act="close" aria-label="close">' + ic('x') + '</button></div>';
+  h += '<div class="rxfacts">' +
+    '<div><span>رقم الهوية</span><b class="ltr num">' + esc(o.nid || '—') + '</b>' + (o.nid ? '<button class="btn ghost sm" data-act="wsCopy" data-t="' + esc(o.nid) + '">' + ic('copy') + 'Copy</button>' : '') + '</div>' +
+    '<div><span>رقم الوصفة</span><b class="ltr num">' + esc(o.rx) + '</b><button class="btn ghost sm" data-act="wsCopy" data-t="' + esc(o.rx) + '">' + ic('copy') + 'Copy</button></div>' +
+    '<div><span>الجوال</span><b class="ltr num">' + esc(ph || '—') + '</b>' + (ph ? '<span class="actions"><a class="btn ghost sm" href="tel:' + esc(ph) + '">' + ic('phone') + 'Call</a><a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/' + esc(waNum(ph)) + '?text=' + encodeURIComponent(wa) + '">' + ic('wa') + 'WhatsApp</a></span>' : '') + '</div>' +
+    (o.area ? '<div><span>الحي</span><b>' + esc(o.area) + '</b></div>' : '') + '</div>';
+  h += '<div class="card" style="display:grid;gap:4px;padding:12px 14px"><div class="sect-h"><h3>' + esc('الأصناف المطلوب صرفها (' + o.items.length + ')') + '</h3>' + (o.items.some(i => i.code) ? '<button class="btn ghost sm" data-act="wsCopy" data-t="' + esc(o.items.map(i => i.code).filter(Boolean).join('\n')) + '">' + ic('copy') + 'Copy codes</button>' : '') + '</div>' +
+    o.items.map(i => '<div class="med"><span class="ds">' + esc(i.name || '—') + (i.type === 'long' ? ' <span class="chip">72</span>' : '') + '<br><span class="muted small">' + esc(i.last ? 'آخر صرف ' + rfDmy(i.last) + ' · مستحق ' + rfDmy(i.due) : 'مفيش تاريخ آخر صرف') + '</span></span><span class="cd num">' + esc(i.code) + '</span>' + (i.qty ? '<span class="qt num">× ' + esc(i.qty) + '</span>' : '') + '</div>').join('') + '</div>';
+  h += '<div style="display:grid;gap:8px"><span class="lbl">الإجراء</span><div class="ropts">' + wsB().responses.filter(x => x.active !== false).map(x => '<button class="ropt" data-act="wsPick" data-r="' + esc(x.id) + '" aria-pressed="' + (sh.pick === x.id) + '" style="background:' + esc(x.color) + '"><i></i>' + esc(x.label) + '</button>').join('') + '</div>' +
+    '<textarea id="wsNote" placeholder="ملاحظة (اختياري)">' + esc(sh.note || '') + '</textarea><button class="btn ok block" data-act="wsSave"' + (sh.pick && !S.busy ? '' : ' disabled') + '>' + ic('check') + (S.busy ? 'Saving…' : 'Save') + '</button></div>';
+  if (hist.length) h += '<div class="feed">' + hist.map(a => { const can = a.state === 'ok' && (B().me.role === 'admin' || (a.uid === B().me.uid && Date.now() - Date.parse(a.at.replace(' ', 'T') + ':00+03:00') < 12 * 36e5));
+    return '<div' + (a.state === 'void' ? ' style="opacity:.5;text-decoration:line-through"' : '') + '><time class="num">' + esc(atL(a.at)) + '</time><span style="flex:1"><b>' + esc(a.label) + '</b>' + (a.note ? ' — ' + esc(a.note) : '') + ' · ' + esc(bare(a.name)) + '</span>' +
+      (can ? '<button class="linkbtn" data-act="wsUndo" data-id="' + esc(a.id) + '">Undo</button>' : '') + '</div>'; }).join('') + '</div>';
+  return h;
+}
+function wsAdmin() {
+  if (!WS.red) WS.red = wsB().responses.map(r => Object.assign({}, r));
+  if (WS.kw == null) WS.kw = wsB().kw.join(', ');
+  const p = WS.parsed;
+  let h = '<div class="card" style="display:grid;gap:12px"><h3>رفع ملف وصفتي</h3><label class="btn ghost">' + ic('upload') + (p ? esc(p.name) : 'Choose file') + '<input type="file" accept=".xlsx,.csv" data-act="wsFileIn" hidden></label>' +
+    '<p class="muted small">أي شكل للملف ينفع، بشرط يكون فيه رقم الوصفة ورقم الهوية (أو الجوال) وكود الصنف (أو اسمه). الاستحقاق: آخر صرفية + ' + wsB().days.med + ' يوم للأدوية، و + ' + wsB().days.long + ' يوم للإنسولين وحساسات السكر.</p>';
+  if (p) {
+    h += '<span class="lbl">' + esc('الأعمدة (الشيت «' + p.sheet + '» · العناوين في صف ' + p.hdr + ')') + '</span><div class="wsmap">' + WS_FIELDS.map(([k, l, req]) => '<label class="tgf"><span>' + l + (req ? ' *' : '') + '</span><select data-act="wsMap" data-k="' + k + '"><option value="">—</option>' +
+      p.heads.map((t, i) => t ? '<option value="' + i + '"' + (p.map[k] === i ? ' selected' : '') + '>' + esc(t) + '</option>' : '').join('') + '</select></label>').join('') + '</div>';
+    const r = p.res;
+    if (r) h += '<div class="banner ' + (r.ok ? 'info' : 'warn') + '" style="display:grid;gap:2px"><b>' + esc(r.ok ? r.nRx + ' وصفة · ' + r.rows.length + ' صنف' : r.msg) + '</b>' + (r.ok ? '<span class="small">' + esc('عاجلة (من غير تاريخ): ' + r.nUrg + ' · إنسولين وحساسات: ' + r.nLong + (r.badDates ? ' · تواريخ ما اتفهمتش: ' + r.badDates : '')) + '</span>' : '') + '</div>';
+    h += '<div class="actions"><button class="btn" data-act="wsUpload"' + (r && r.ok && WS.up !== 'busy' ? '' : ' disabled') + '>' + ic('upload') + (WS.up === 'busy' ? 'Uploading…' : 'Upload') + '</button>' + (WS.up && WS.up !== 'busy' ? '<span class="small muted">' + esc(WS.up) + '</span>' : '') + '</div>';
+  } else if (WS.up) h += '<span class="small muted">' + esc(WS.up) + '</span>';
+  h += '</div>';
+  if (WS.file) h += '<div class="card" style="display:grid;gap:10px"><h3>الرد على الإدارة</h3><p class="muted small">بينزل نفس الملف الأصلي، ومعاه عمود «الإجراء» جنب كل وصفة (ملوّن بلون الإجراء) وعمود بمين سجّله وإمتى.</p><div class="actions"><button class="btn gold" data-act="wsExport"' + (WS.exp === 'busy' ? ' disabled' : '') + '>' + ic('download') + (WS.exp === 'busy' ? 'Preparing…' : 'Download') + '</button>' + (WS.exp && WS.exp !== 'busy' ? '<span class="small muted">' + esc(WS.exp) + '</span>' : '') + '</div></div>';
+  h += '<div class="card" style="display:grid;gap:10px"><h3>الإجراءات</h3>' + WS.red.map((r, i) => '<div class="rrow"><input type="color" value="' + esc(r.color) + '" data-act="wsR" data-i="' + i + '" data-k="color" aria-label="اللون">' +
+    '<input value="' + esc(r.label) + '" data-act="wsR" data-i="' + i + '" data-k="label" aria-label="الإجراء"><label class="ck"><input type="checkbox" data-act="wsR" data-i="' + i + '" data-k="active"' + (r.active !== false ? ' checked' : '') + '>نشط</label>' +
+    '<span class="actions"><button class="btn ghost sm" data-act="wsRUp" data-i="' + i + '" aria-label="up">' + ic('up') + '</button>' + (r.id ? '' : '<button class="btn danger sm" data-act="wsRDel" data-i="' + i + '" aria-label="delete">' + ic('trash') + '</button>') + '</span></div>').join('') +
+    '<div class="actions"><button class="btn ghost sm" data-act="wsRAdd">' + ic('plus') + 'Add</button><button class="btn sm" data-act="wsRSave">Save</button></div></div>';
+  h += '<div class="card" style="display:grid;gap:10px"><h3>أصناف الـ 72 يوم</h3><p class="muted small">أي صنف اسمه فيه كلمة من دول بيتحسب استحقاقه بعد ' + wsB().days.long + ' يوم (الإنسولين وحساسات السكر). افصل بين الكلمات بفاصلة.</p>' +
+    '<textarea id="wsKw" rows="4" class="ltr">' + esc(WS.kw) + '</textarea><div class="actions"><button class="btn sm" data-act="wsKwSave">Save</button></div></div>';
+  return h;
+}
+/* ---------- قراءة الملف ---------- */
+function wsDate(v) {
+  if (v == null || v === '') return { d: '' };
+  if (v && typeof v === 'object' && 'result' in v) v = v.result;
+  if (v instanceof Date && !isNaN(v)) return { d: v.toISOString().slice(0, 10) };
+  if (typeof v === 'number' && v > 20000 && v < 80000) { const d = new Date(Date.UTC(1899, 11, 30) + v * 864e5); return { d: d.toISOString().slice(0, 10) }; }
+  const s = RFX.txt(v).trim().replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)); if (!s) return { d: '' };
+  let m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/), y, mo, da;
+  if (m) { y = +m[1]; mo = +m[2]; da = +m[3]; }
+  else if ((m = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})/))) { da = +m[1]; mo = +m[2]; y = +m[3]; if (y < 100) y += 2000; if (mo > 12 && da <= 12) { const t = mo; mo = da; da = t; } }
+  else { const t = Date.parse(s); return isNaN(t) ? { bad: true, d: '' } : { d: new Date(t).toISOString().slice(0, 10) }; }
+  if (y < 1700 || mo < 1 || mo > 12 || da < 1 || da > 31) return { bad: true, d: '' };   // هجري أو مش مفهوم → عاجلة
+  return { d: y + '-' + String(mo).padStart(2, '0') + '-' + String(da).padStart(2, '0') };
+}
+function wsGuess(heads) {
+  const map = {}, used = {};
+  WS_FIELDS.forEach(([k, , , re, ex]) => { for (let i = 0; i < heads.length; i++) { const t = heads[i]; if (!t || used[i]) continue; if (re.test(t) && !(ex && ex.test(t))) { map[k] = i; used[i] = 1; break; } } });
+  return map;
+}
+async function wsParse(file) {
+  WS.parsed = null; WS.up = 'Loading…'; rerender();
+  try {
+    loadItems(); let sheets = [];
+    if (/\.csv$/i.test(file.name)) { const t = await file.text(); sheets = [{ name: 'CSV', rows: t.split(/\r?\n/).map(l => l.split(/[,;\t]/)) }]; }
+    else { await loadExcel(); const buf = await file.arrayBuffer(), wb = new ExcelJS.Workbook(); await wb.xlsx.load(buf.slice(0)); file._buf = buf;
+      sheets = wb.worksheets.map(ws => { const rows = []; ws.eachRow({ includeEmpty: true }, (r, n) => { rows[n - 1] = r.values.slice(1); }); return { name: ws.name, rows: rows }; }); }
+    let best = null;
+    sheets.forEach(s => { for (let i = 0; i < Math.min(15, s.rows.length); i++) { const heads = (s.rows[i] || []).map(v => RFX.txt(v).trim()), map = wsGuess(heads), sc = Object.keys(map).length;
+      if (!best || sc > best.sc) best = { sc: sc, sheet: s.name, hdr: i + 1, heads: heads, map: map, rows: s.rows }; } });
+    if (!best || best.sc < 2) throw new Error('ما لقيتش صف العناوين في الملف.');
+    const sig = best.heads.filter(Boolean).join('|'), saved = (() => { try { return JSON.parse(localStorage.getItem('p983_wsmap') || '{}')[sig]; } catch (e) { return null; } })();
+    if (saved) best.map = saved;
+    WS.parsed = { name: file.name, buf: file._buf || await file.arrayBuffer(), sheet: best.sheet, hdr: best.hdr, heads: best.heads, map: best.map, rows: best.rows, sig: sig };
+    wsCompute(); WS.up = '';
+  } catch (e) { WS.up = e.message; }
+  rerender();
+}
+function wsCompute() {
+  const p = WS.parsed, m = p.map, kw = wsB().kw.map(s => String(s).toLowerCase()), D = wsB().days;
+  const miss = WS_FIELDS.filter(([k, , req]) => req && m[k] == null && !(k === 'nid' && m.phone != null)).map(f => f[1]);
+  if (m.code == null && m.name == null) miss.push('كود الصنف أو اسمه');
+  if (miss.length) { p.res = { ok: false, msg: 'اختار عمود: ' + miss.join('، ') }; return; }
+  const val = (r, k) => m[k] == null ? '' : RFX.txt(r[m[k]]).trim(), rows = [], rxs = {};
+  let bad = 0, urg = {}, nLong = 0;
+  for (let i = p.hdr; i < p.rows.length; i++) {
+    const r = p.rows[i]; if (!r) continue;
+    const rx = val(r, 'rx').replace(/\.0+$/, ''); if (!rx) continue;
+    let code = val(r, 'code').replace(/\.0+$/, ''), name = val(r, 'name'); if (!code && !name) continue;
+    if (!name && code) name = itemName(code) || '';
+    const dt = m.last == null ? { d: '' } : wsDate(r[m.last]); if (dt.bad) bad++;
+    const type = kw.some(k => (name + ' ' + code).toLowerCase().indexOf(k) > -1) ? 'long' : 'med'; if (type === 'long') nLong++;
+    rows.push({ row: i + 1, rx: rx, nid: val(r, 'nid').replace(/\.0+$/, ''), phone: val(r, 'phone').replace(/\.0+$/, ''), code: code, name: name, type: type, last: dt.d, area: val(r, 'area'), qty: val(r, 'qty') });
+    rxs[rx] = rxs[rx] || { any: false }; if (dt.d) rxs[rx].any = true;
+  }
+  Object.keys(rxs).forEach(k => { if (!rxs[k].any) urg[k] = 1; });
+  p.res = rows.length ? { ok: true, rows: rows, nRx: Object.keys(rxs).length, nUrg: Object.keys(urg).length, nLong: nLong, badDates: bad } : { ok: false, msg: 'مفيش صفوف فيها رقم وصفة وصنف.' };
+}
+async function wsExport() {
+  WS.exp = 'busy'; rerender();
+  try {
+    await loadExcel();
+    const r = await call('ws.file', { file: WS.file });
+    const wb = new ExcelJS.Workbook(); await wb.xlsx.load(r._buf || b64ToBuf(r.file));
+    const ws = wb.worksheets.find(w => w.name === r.sheet) || wb.worksheets[0], hr = ws.getRow(r.hdr || 1); let lastCol = 0;
+    hr.eachCell({ includeEmpty: false }, (c, i) => { lastCol = Math.max(lastCol, i); });
+    let cAct = 0; hr.eachCell({ includeEmpty: false }, (c, i) => { if (RFX.txt(c.value).trim() === 'الإجراء') cAct = i; });
+    if (!cAct) { cAct = lastCol + 1; hr.getCell(cAct).value = 'الإجراء'; hr.getCell(cAct + 1).value = 'سجّله / الوقت'; }
+    const resp = {}; r.responses.forEach(x => { resp[x.id] = x; });
+    const last = {}; r.acts.filter(a => a.state === 'ok').sort((a, b) => a.at < b.at ? -1 : 1).forEach(a => { last[a.rx] = a; });
+    let n = 0;
+    r.rows.forEach(([rn, rx]) => { const a = last[rx]; if (!a || !rn) return;
+      const row = ws.getRow(rn), color = ((resp[a.resp] || {}).color || '#FFFFFF').replace('#', '').toUpperCase();
+      row.getCell(cAct).value = a.label + (a.note ? ' - ' + a.note : ''); row.getCell(cAct + 1).value = bare(a.name) + ' · ' + a.at;
+      for (let c = 1; c <= cAct + 1; c++) row.getCell(c).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF' + color } };
+      n++; });
+    wb.lastModifiedBy = B().me.name; wb.modified = new Date();
+    const out = await wb.xlsx.writeBuffer(), blob = new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = r.name.replace(/\.(xlsx|csv)$/i, '') + ' — الرد.xlsx'; document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+    WS.exp = 'Downloaded · ' + n;
+  } catch (e) { WS.exp = e.message; }
+  rerender();
+}
+async function wsAct(a, D) {
+  switch (a) {
+    case 'wsView': WS.view = D.v; rerender(); window.scrollTo(0, 0); break;
+    case 'wsOpen': S.sheet = { type: 'ws', k: D.k, pick: '', note: '' }; rerender(); break;
+    case 'wsPick': S.sheet.note = ($('#wsNote') || {}).value || ''; S.sheet.pick = D.r; rerender(); break;
+    case 'wsCopy': try { await navigator.clipboard.writeText(D.t); toast('Copied'); } catch (e) { toast('Copy failed'); } break;
+    case 'wsSave': {
+      const sh = S.sheet, o = wsRxList().find(x => x.key === sh.k); sh.note = ($('#wsNote') || {}).value || ''; S.busy = true; rerender();
+      try { const r = await call('ws.act', { file: WS.file, rx: o.rx, nid: o.nid, resp: sh.pick, note: sh.note }); if (r.act) WS.acts.push(r.act); S.busy = false; S.sheet = null; toast(r.queued ? QMSG : 'Saved · ' + (r.act ? r.act.label : '')); rerender(); }
+      catch (e) { S.busy = false; sh.err = e.message; rerender(); }
+      break;
+    }
+    case 'wsUndo': try { await call('ws.undo', { id: D.id }); const x = WS.acts.find(y => y.id === D.id); if (x) x.state = 'void'; toast('Undone'); rerender(); } catch (e) { toast(e.message); } break;
+    case 'wsUpload': {
+      const p = WS.parsed; if (!p || !p.res || !p.res.ok) return; WS.up = 'busy'; rerender();
+      try { const r = await call('ws.upload', { fileName: p.name, file: bufToB64(p.buf), rows: p.res.rows, sheet: p.sheet, hdr: p.hdr, map: p.map, _buf: DEMO ? p.buf : undefined });
+        WS.st = r.ws; WS.file = r.file; WS.loaded = ''; WS.parsed = null; WS.up = 'Uploaded · ' + p.res.nRx; WS.view = 'urgent'; toast('Uploaded'); render(); }
+      catch (e) { WS.up = e.message; rerender(); }
+      break;
+    }
+    case 'wsExport': wsExport(); break;
+    case 'wsRAdd': WS.red.push({ id: '', label: '', color: '#E2EFDA', active: true }); rerender(); break;
+    case 'wsRUp': { const i = +D.i; if (i > 0) { [WS.red[i - 1], WS.red[i]] = [WS.red[i], WS.red[i - 1]]; rerender(); } break; }
+    case 'wsRDel': WS.red.splice(+D.i, 1); rerender(); break;
+    case 'wsRSave': try { const r = await call('ws.resp', { responses: WS.red }); WS.st = r.ws; WS.red = null; toast('Saved'); rerender(); } catch (e) { toast(e.message); } break;
+    case 'wsKwSave': try { WS.kw = ($('#wsKw') || {}).value || ''; const r = await call('ws.kw', { kw: WS.kw }); WS.st = r.ws; WS.kw = null; if (WS.parsed) wsCompute(); toast('Saved'); rerender(); } catch (e) { toast(e.message); } break;
+  }
+}
+document.addEventListener('change', e => {
+  const el = e.target, a = el.dataset && el.dataset.act; if (!a) return;
+  if (a === 'wsFile') { WS.file = el.value; WS.loaded = ''; render(); }
+  if (a === 'wsFileIn' && el.files && el.files[0]) wsParse(el.files[0]);
+  if (a === 'wsMap' && WS.parsed) { const p = WS.parsed; if (el.value === '') delete p.map[el.dataset.k]; else p.map[el.dataset.k] = +el.value;
+    try { const all = JSON.parse(localStorage.getItem('p983_wsmap') || '{}'); all[p.sig] = p.map; localStorage.setItem('p983_wsmap', JSON.stringify(all)); } catch (er) { }
+    wsCompute(); rerender(); }
+  if (a === 'wsR') { const r = WS.red[+el.dataset.i]; r[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value; }
+});
+document.addEventListener('input', e => {
+  const el = e.target; if (!el.dataset) return;
+  if (el.dataset.act === 'wsR' && el.type !== 'checkbox') WS.red[+el.dataset.i][el.dataset.k] = el.value;
+  if (el.dataset.act === 'wsQ') { WS.q = el.value; const pos = el.selectionStart; rerender(); const x = document.querySelector('[data-act="wsQ"]'); if (x) { x.focus(); try { x.setSelectionRange(pos, pos); } catch (er) { } } }
+});
+
+/* ============================================================
+   1.5: أخطاء الطلبيات (جوه النواقص) — لازم تترفع على DRS خلال 7 أيام من وصول الطلبية
+   ============================================================ */
+function oeLeft(o) { return Math.round((Date.parse(o.due + 'T12:00:00Z') - Date.parse(bizToday() + 'T12:00:00Z')) / 864e5); }
+function oeOpen() { return (opsB().oes || []).filter(o => o.st === 'مفتوح').sort((a, b) => a.due < b.due ? -1 : 1); }
+function oeChip(o) {
+  if (o.st !== 'مفتوح') return '';
+  const n = oeLeft(o), cls = n < 0 ? 'bad' : n <= 2 ? 'wait' : 'ok';
+  return '<span class="chip ' + cls + '">' + esc(n < 0 ? 'عدّى الميعاد بـ ' + (-n) + ' يوم' : n === 0 ? 'آخر يوم النهارده' : 'فاضل ' + n + ' يوم') + '</span>';
+}
+function oeCard(o) {
+  const me = B().me;
+  return '<article class="card strow' + (o.st === 'اتقفل' ? ' done' : '') + '"><div class="sth"><span class="code ltr">' + esc(o.order) + '</span><b>' + esc('طلبية وصلت ' + dateLbl(o.date, false)) + '</b>' + oeChip(o) + '</div>' +
+    '<span class="muted small">' + esc('السواق #' + o.driver + ' · سجّله ' + bare(o.by) + ' · ' + atL(o.at)) + '</span>' +
+    '<div class="culist">' + o.items.map(i => '<div><span class="code ltr">' + esc(i.code) + '</span><span>' + esc(i.name) + '</span><b class="num">' + i.qty + '</b><span class="chip">' + esc(i.type) + '</span></div>').join('') + '</div>' +
+    (o.note ? '<p class="muted small">' + esc(o.note) + '</p>' : '') + (o.photo && me.role === 'admin' ? '<a class="linkbtn" target="_blank" rel="noopener" href="' + esc(o.photo) + '">' + ic('camera') + 'الصورة</a>' : '') +
+    (o.st !== 'مفتوح' ? '<span class="muted small">' + esc('اترفع على DRS' + (o.ref ? ' برقم ' + o.ref : '') + ' · ' + bare(o.drsBy) + ' · ' + atL(o.drsAt) + (o.st === 'اتقفل' ? ' — اتقفل ' + atL(o.closeAt) : '')) + '</span>' : '') +
+    '<div class="actions">' + (o.st === 'مفتوح' ? '<button class="btn ok sm" data-act="opsOeDrsForm" data-id="' + esc(o.id) + '">' + ic('check') + 'اترفع على DRS</button>' :
+      o.st === 'اترفع' ? '<button class="btn sm" data-act="opsOeClose" data-id="' + esc(o.id) + '">' + ic('check') + 'اتقفل (اتعوّض)</button><button class="linkbtn" data-act="opsOeDrsUndo" data-id="' + esc(o.id) + '">Undo</button>' :
+      '<button class="linkbtn" data-act="opsOeCloseUndo" data-id="' + esc(o.id) + '">Undo</button>') +
+    (o.st === 'مفتوح' && (me.role === 'admin' || o.uid === me.uid) ? '<button class="btn ghost sm" data-act="opsOeDel" data-id="' + esc(o.id) + '">Delete</button>' : '') + '</div></article>';
+}
+function viewOe() {
+  const all = opsB().oes || [], O = oeOpen(), R = all.filter(o => o.st === 'اترفع'), C = all.filter(o => o.st === 'اتقفل').sort((a, b) => a.closeAt < b.closeAt ? 1 : -1);
+  let h = '<section class="card opshead"><div class="fmh"><span class="fmi">' + ic('box') + '</span><div style="display:grid;gap:2px"><b>أخطاء الطلبيات</b><span class="muted small">' + esc(O.length ? O.length + ' لسه ما اترفعتش على DRS' : 'كل الأخطاء اترفعت') + '</span></div><button class="btn sm" data-act="opsSheet" data-t="oe">' + ic('plus') + 'خطأ طلبية</button></div>' +
+    '<p class="muted small">' + esc('لازم الخطأ يترفع على DRS خلال ' + (opsB().oeDays || 7) + ' أيام من وصول الطلبية.') + '</p></section>';
+  h += O.length ? '<section class="sect"><div class="list">' + O.map(oeCard).join('') + '</div></section>' : '<div class="empty">لو طلبية وصلت فيها ناقص أو زيادة أو صنف غلط، سجّلها من «خطأ طلبية» وأي زميل يرفعها على DRS.</div>';
+  if (R.length) h += '<section class="sect"><div class="sect-h"><h2>اترفعت — مستنية التعويض</h2></div><div class="list">' + R.map(oeCard).join('') + '</div></section>';
+  if (C.length) h += '<section class="sect"><details class="acc"><summary><div class="ttl"><b>اتقفلت</b></div><span class="frac num">' + C.length + '</span></summary><div class="in list">' + C.map(oeCard).join('') + '</div></details></section>';
+  if (B().me.role === 'admin' && all.length) {
+    const m = calToday().slice(0, 7), mo = all.filter(o => o.date.slice(0, 7) === m), byD = {}, byT = {};
+    mo.forEach(o => { byD[o.driver] = (byD[o.driver] || 0) + 1; o.items.forEach(i => { byT[i.type] = (byT[i.type] || 0) + 1; }); });
+    if (mo.length) h += foldHtml('ملخص الشهر', 'chart', '<div class="card" style="display:grid;gap:6px"><b>' + esc(mo.length + ' طلبية فيها أخطاء') + '</b>' +
+      Object.keys(byD).sort((a, b) => byD[b] - byD[a]).map(d => rfBar('السواق #' + d, byD[d], mo.length, 'var(--accent)', byD[d])).join('') +
+      '<span class="lbl">حسب النوع</span>' + Object.keys(byT).sort((a, b) => byT[b] - byT[a]).map(t => rfBar(t, byT[t], Object.values(byT).reduce((s, x) => s + x, 0), 'var(--gold-deep)', byT[t])).join('') + '</div>');
+  }
+  return h;
+}
+function oeTodayBlock() {
+  if (!S.B || !S.B.ops) return '';
+  const O = oeOpen(); if (!O.length) return '';
+  return '<section class="sect"><div class="sect-h"><h2>' + ic('box') + ' ارفع أخطاء الطلبيات على DRS</h2><p>' + esc(O.length + ' خطأ') + '</p></div><div class="list">' +
+    O.slice(0, 4).map(o => '<button class="rxc" data-act="opsGo" data-s="oe"><span class="strip" style="background:' + (oeLeft(o) < 0 ? 'var(--bad)' : oeLeft(o) <= 2 ? 'var(--gold-deep)' : 'var(--line)') + '"></span><span class="b"><b>' + esc('طلبية ' + o.order) + '</b><span class="sub">' + oeChip(o) + '<span>' + esc(o.items.length + ' صنف') + '</span></span></span></button>').join('') +
+    (O.length > 4 ? '<button class="linkbtn" data-act="opsGo" data-s="oe">' + esc('الباقي (' + (O.length - 4) + ')') + '</button>' : '') + '</div></section>';
+}
+function sheetOe(sh) {
+  let h = '<div class="hd"><h2>' + (sh.drs ? 'اترفع على DRS' : 'خطأ طلبية') + '</h2><button class="x" data-act="close" aria-label="قفل">' + ic('x') + '</button></div>';
+  if (sh.drs) return h + '<div class="field"><label>رقم البلاغ على DRS (اختياري)</label><input class="ltr" data-opsv="ref" value="' + esc(sh.ref || '') + '" maxlength="60"></div><button class="btn ok block" data-act="opsOeDrs"' + (S.busy ? ' disabled' : '') + '>' + ic('check') + 'Save</button>';
+  const types = opsB().oeTypes || ['ناقص', 'زيادة', 'صنف غلط', 'تالف / مكسور', 'إكسباير قريب', 'سعر غلط'];
+  h += '<div class="grid2"><div class="field"><label>رقم الطلبية</label><input class="ltr" data-opsv="order" value="' + esc(sh.order || '') + '" maxlength="40"></div><div class="field"><label>الرقم الوظيفي للسواق</label><input class="ltr num" data-opsv="driver" inputmode="numeric" value="' + esc(sh.driver || '') + '" maxlength="12"></div></div>' +
+    '<div class="field"><label>تاريخ وصول الطلبية</label><input type="date" data-opsv="date" max="' + bizToday() + '" value="' + esc(sh.date || bizToday()) + '"></div>' +
+    sh.rows.map((k, i) => '<div class="orow"><span class="lbl">' + esc('الصنف ' + (i + 1)) + '</span>' + pickerHtml(k) + '<div class="pills">' + types.map(t => '<button data-act="opsOeType" data-k="' + k + '" data-v="' + esc(t) + '" aria-pressed="' + (((sh.oeType || {})[k] || types[0]) === t) + '">' + esc(t) + '</button>').join('') + '</div>' +
+      '<div class="oqty"><span class="muted small">الكمية</span>' + qtyHtml(k, sh.qty[k]) + (sh.rows.length > 1 ? '<button class="linkbtn" data-act="opsRowDel" data-k="' + k + '">شيل</button>' : '') + '</div></div>').join('') +
+    '<button class="btn ghost sm" data-act="opsRowAdd">' + ic('plus') + 'صنف تاني</button>' +
+    '<div class="field"><label>ملاحظة (اختياري)</label><input data-opsv="note" value="' + esc(sh.note || '') + '" maxlength="300"></div>' +
+    '<label class="btn ghost sm">' + ic('camera') + (sh.photo ? 'الصورة جاهزة ✓' : 'صورة إثبات (اختياري)') + '<input type="file" accept="image/*" capture="environment" data-oephoto hidden></label>';
+  return h + '<button class="btn ok block" data-act="opsOeSave"' + (S.busy ? ' disabled' : '') + '>' + ic('check') + (S.busy ? 'Saving…' : 'Save') + '</button>';
+}
+document.addEventListener('change', async e => {
+  const el = e.target; if (!el.dataset || el.dataset.oephoto == null || !el.files || !el.files[0] || !S.sheet || S.sheet.t !== 'oe') return;
+  opsGrab(); try { S.sheet.photo = await compress(el.files[0]); } catch (er) { S.sheet.err = er.message; } rerender();
+});
 
 /* حساب المواعيد من ملف الريفل (نفس طريقة ملف ديسمبر 2026) */
 const RFX = (() => {
@@ -3418,7 +3743,7 @@ const ITEMS_SAMPLE = [["101690", "PANADOL EXTRA RED 24 TAB."], ["106522", "NEXIU
    ============================================================ */
 Object.assign(I, { cart: '<path d="M3 4h2l2.4 11h11L21 8H7"/><circle cx="10" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>', scale: '<path d="M12 4v16M5 8h14M7 8l-3 6h6zM17 8l-3 6h6z"/>', note: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h5"/>' });
 const OPS = { seg: 'sh', phone: '', pollT: 0 };
-const opsB = () => (S.B && S.B.ops) || { notes: [], lines: [], custs: [], stock: [], temp: [], types: {} };
+const opsB = () => (S.B && S.B.ops) || { notes: [], lines: [], custs: [], stock: [], temp: [], types: {}, oes: [] };
 const INV = { cash: 'كاش', ins: 'تأمين', del: 'طلب توصيل', hs: 'هنقرستيشن', wsf: 'وصفتي' };
 const NOTE_TAGS = ['موافقة تأمين', 'صنف لعميل', 'طلبية', 'أخرى'];
 function opsMerge(r) { if (r && r.ops) S.B.ops = r.ops; }
@@ -3504,7 +3829,7 @@ function notesCard() {
       '<button class="x" data-act="noteDel" data-id="' + esc(n.id) + '" aria-label="شيل">' + ic('x') + '</button></div>').join('') + '</div>' : '') + '</div></section>';
 }
 function opsQuick() {
-  return '<section class="sect"><div class="opsq"><button data-act="opsSheet" data-t="short">' + ic('cart') + '<span>ناقص</span></button><button data-act="opsSheet" data-t="cust">' + ic('user') + '<span>باقي عميل</span></button><button data-act="opsSheet" data-t="stock">' + ic('scale') + '<span>رصيد غلط</span></button></div></section>';
+  return '<section class="sect"><div class="opsq"><button data-act="opsSheet" data-t="short">' + ic('cart') + '<span>ناقص</span></button><button data-act="opsSheet" data-t="cust">' + ic('user') + '<span>باقي عميل</span></button><button data-act="opsSheet" data-t="stock">' + ic('scale') + '<span>رصيد غلط</span></button><button data-act="opsSheet" data-t="oe">' + ic('box') + '<span>خطأ طلبية</span></button></div></section>';
 }
 
 /* ---------- تبويب النواقص ---------- */
@@ -3516,12 +3841,12 @@ function shAgg() {
   });
   return Object.values(m).sort((a, b) => a.name.localeCompare(b.name));
 }
-function opsCounts() { const B_ = opsB(); return { sh: shAgg().length, cu: B_.custs.filter(c => c.st === 'مستني').length, st: B_.stock.filter(t => t.st === 'مفتوح').length }; }
+function opsCounts() { const B_ = opsB(); return { sh: shAgg().length, cu: B_.custs.filter(c => c.st === 'مستني').length, st: B_.stock.filter(t => t.st === 'مفتوح').length, oe: (B_.oes || []).filter(o => o.st === 'مفتوح').length }; }
 function viewOps() {
   loadItems();
   const c = opsCounts();
-  let h = '<section class="sect"><div class="seg opsseg">' + [['sh', 'النواقص', c.sh], ['cu', 'باقي العملاء', c.cu], ['st', 'أرصدة غلط', c.st]].map(([k, l, n]) => '<button data-act="opsSeg" data-s="' + k + '" aria-pressed="' + (OPS.seg === k) + '">' + l + (n ? ' <b class="num">' + n + '</b>' : '') + '</button>').join('') + '</div></section>';
-  h += OPS.seg === 'cu' ? viewCust() : OPS.seg === 'st' ? viewStock() : viewShort();
+  let h = '<section class="sect"><div class="seg opsseg">' + [['sh', 'النواقص', c.sh], ['cu', 'باقي العملاء', c.cu], ['st', 'أرصدة غلط', c.st], ['oe', 'أخطاء الطلبيات', c.oe]].map(([k, l, n]) => '<button data-act="opsSeg" data-s="' + k + '" aria-pressed="' + (OPS.seg === k) + '">' + l + (n ? ' <b class="num">' + n + '</b>' : '') + '</button>').join('') + '</div></section>';
+  h += OPS.seg === 'cu' ? viewCust() : OPS.seg === 'st' ? viewStock() : OPS.seg === 'oe' ? viewOe() : viewShort();
   return h;
 }
 function shText(list) { return 'نواقص صيدلية 983 — ' + dateLbl(bizToday()) + '\n\n' + list.map(a => a.code + ' — ' + a.name + ' — ' + a.qty).join('\n'); }
@@ -3575,6 +3900,7 @@ const digits = s => String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨
 function opsNewSheet(t) { loadItems(); return { type: 'ops', t: t, items: {}, q: {}, res: {}, newItem: {}, qty: { 0: '1' }, rows: t === 'cust' ? [0] : [0], note: '', phone: '', inv: '', dir: '' }; }
 function qtyHtml(k, v) { return '<div class="qty"><button data-act="opsQty" data-k="' + k + '" data-d="-1" aria-label="أقل">−</button><input class="num" data-opsv="qty' + k + '" inputmode="numeric" value="' + esc(v || '1') + '"><button data-act="opsQty" data-k="' + k + '" data-d="1" aria-label="أكتر">+</button></div>'; }
 function sheetOps(sh) {
+  if (sh.t === 'oe') return sheetOe(sh);
   const T = { short: 'ناقص جديد', cust: 'أصناف باقية لعميل', stock: 'رصيد غلط' }[sh.t];
   let h = '<div class="hd"><h2>' + T + '</h2><button class="x" data-act="close" aria-label="قفل">' + ic('x') + '</button></div>';
   if (sh.t === 'cust') {
@@ -3634,6 +3960,22 @@ async function opsAct(a, D) {
     case 'cuUndo': opsCall('cu.done', { id: D.id, undo: true }, 'رجع مستني'); break;
     case 'cuDel': opsCall('cu.del', { id: D.id }, 'اتشال'); break;
     case 'stDone': opsCall('st.done', { id: D.id }, 'اتعلّم إنه اتعدّل ✓'); break;
+    case 'opsOeType': sh.oeType = sh.oeType || {}; sh.oeType[D.k] = D.v; rerender(); break;
+    case 'opsOeSave': {
+      const items = sh.rows.filter(k => sh.items[k]).map(k => ({ code: sh.items[k].code, name: sh.items[k].name, qty: parseInt(sh.qty[k], 10) || 0, type: (sh.oeType || {})[k] || (opsB().oeTypes || ['ناقص'])[0] }));
+      if (!String(sh.order || '').trim()) { sh.err = 'اكتب رقم الطلبية.'; rerender(); break; }
+      if (!digits(sh.driver)) { sh.err = 'اكتب الرقم الوظيفي للسواق.'; rerender(); break; }
+      if (!items.length) { sh.err = 'اختار صنف واحد على الأقل.'; rerender(); break; }
+      const r = await opsCall('oe.add', { order: sh.order, driver: sh.driver, date: sh.date || bizToday(), items: items, note: sh.note, photo: sh.photo || '' }, 'اتسجّل ✓ وظهر للفريق في المهام');
+      if (r) { S.sheet = null; OPS.seg = 'oe'; rerender(); }
+      break;
+    }
+    case 'opsOeDrsForm': S.sheet = { type: 'ops', t: 'oe', drs: true, id: D.id, ref: '', items: {} }; rerender(); break;
+    case 'opsOeDrs': { const r = await opsCall('oe.drs', { id: sh.id, ref: sh.ref || '' }, 'اتعلّم إنه اترفع على DRS ✓'); if (r) { S.sheet = null; rerender(); } break; }
+    case 'opsOeDrsUndo': opsCall('oe.drs', { id: D.id, undo: true }, 'رجع مفتوح'); break;
+    case 'opsOeClose': opsCall('oe.close', { id: D.id }, 'اتقفل ✓'); break;
+    case 'opsOeCloseUndo': opsCall('oe.close', { id: D.id, undo: true }, 'رجع'); break;
+    case 'opsOeDel': opsCall('oe.del', { id: D.id }, 'اتشال'); break;
     case 'stUndo': opsCall('st.done', { id: D.id, undo: true }, 'رجع مفتوح'); break;
     case 'stDel': opsCall('st.del', { id: D.id }, 'اتشال'); break;
     case 'noteAdd': { const t = (OPS.noteText || '').trim(); if (!t) { const x = document.querySelector('[data-opsv="noteText"]'); if (x) x.focus(); break; }
@@ -3654,7 +3996,7 @@ setInterval(async () => {
 const OPSMock = (() => {
   const t = bizToday(), y = addDays(t, -1), st = (d, hm) => d + ' ' + hm;
   const pick = i => (typeof ITEMS_SAMPLE !== 'undefined' && ITEMS_SAMPLE[i]) || ['100000', 'SAMPLE ITEM'];
-  const D = { notes: {}, lines: [], custs: [], stock: [], temp: [] };
+  const D = { notes: {}, lines: [], custs: [], stock: [], temp: [], oes: [] };
   let seq = 1; const id = p => p + (seq++);
   const line = (kind, it, qty, uid, by, at, cust, s) => D.lines.push({ id: id('S'), kind, code: it[0], name: it[1], qty, cust: cust || '', uid, by, at, st: s || 'مفتوح', stAt: s ? st(t, '08:10') : '', stBy: s ? 'د. بهاء' : '', note: '' });
   line('ناقص', pick(0), 2, '2046', 'د. هشام', st(y, '21:40')); line('ناقص', pick(3), 1, '3101', 'د. وليد', st(y, '23:15')); line('ناقص', pick(0), 1, '2047', 'د. عبدالرحمن', st(t, '02:05'));
@@ -3666,9 +4008,11 @@ const OPSMock = (() => {
   D.stock.push({ id: 'R1', code: pick(2)[0], name: pick(2)[1], dir: 'نقص', qty: 3, note: 'السيستم 5 والفعلي 2', uid: '2047', by: 'د. عبدالرحمن', at: st(y, '22:30'), st: 'مفتوح', stAt: '', stBy: '' });
   D.stock.push({ id: 'R2', code: pick(4)[0], name: pick(4)[1], dir: 'زيادة', qty: 1, note: '', uid: '3102', by: 'د. سلطان', at: st(t, '03:10'), st: 'مفتوح', stAt: '', stBy: '' });
   D.notes['3101'] = [{ id: 'N0', text: 'أرفع طلب موافقة تأمين لروشتة د. أحمد', tag: 'موافقة تأمين', keep: false, date: y, done: false, doneAt: '', at: st(y, '22:10') }, { id: 'N1', text: 'أتابع موافقة بوبا للعميل أبو فهد', tag: 'موافقة تأمين', keep: true, date: y, done: false, doneAt: '', at: st(y, '19:00') }, { id: 'N2', text: 'أكلّم المندوب على النواقص', tag: 'طلبية', keep: false, date: t, done: true, doneAt: st(t, '09:00'), at: st(t, '07:30') }];
+  D.oes.push({ id: 'E1', order: 'PO-558812', driver: '40871', date: addDays(t, -5), due: addDays(t, 2), items: [{ code: pick(1)[0], name: pick(1)[1], qty: 2, type: 'ناقص' }, { code: pick(6)[0], name: pick(6)[1], qty: 1, type: 'تالف / مكسور' }], note: 'الكرتونة وصلت مفتوحة', uid: '2046', by: 'د. هشام', at: st(addDays(t, -5), '10:20'), st: 'مفتوح', ref: '', drsBy: '', drsAt: '', closeBy: '', closeAt: '', photo: '' });
+  D.oes.push({ id: 'E2', order: 'PO-559004', driver: '40871', date: addDays(t, -8), due: addDays(t, -1), items: [{ code: pick(8)[0], name: pick(8)[1], qty: 3, type: 'زيادة' }], note: '', uid: '3101', by: 'د. وليد', at: st(addDays(t, -8), '09:00'), st: 'مفتوح', ref: '', drsBy: '', drsAt: '', closeBy: '', closeAt: '', photo: '' });
   D.notes['1'] = [{ id: 'N3', text: 'مراجعة جدول الأسبوع الجاي', tag: '', keep: true, date: t, done: false, doneAt: '', at: st(t, '07:00') }];
   const now = () => { const p = rParts(Date.now() - 0); return p.date + ' ' + String(Math.floor(p.min / 60)).padStart(2, '0') + ':' + String(p.min % 60).padStart(2, '0'); };
-  const state = u => JSON.parse(JSON.stringify({ notes: (D.notes[u.uid] || []).filter(n => n.keep || n.date === t || !n.done), lines: D.lines.filter(l => l.st !== 'ملغي'), custs: D.custs.filter(c => c.st !== 'ملغي'), stock: D.stock.filter(s => s.st !== 'ملغي'), temp: D.temp, types: INV }));
+  const state = u => JSON.parse(JSON.stringify({ notes: (D.notes[u.uid] || []).filter(n => n.keep || n.date === t || !n.done), lines: D.lines.filter(l => l.st !== 'ملغي'), custs: D.custs.filter(c => c.st !== 'ملغي'), stock: D.stock.filter(s => s.st !== 'ملغي'), temp: D.temp, types: INV, oes: D.oes.filter(o => o.st !== 'ملغي'), oeTypes: ['ناقص', 'زيادة', 'صنف غلط', 'تالف / مكسور', 'إكسباير قريب', 'سعر غلط'], oeDays: 7 }));
   const fail = m => { throw new Error(m); };
   const it = x => { if (!x || !x.code || !x.name) fail('اختار الصنف.'); return x; };
   const own = (u, uid) => { if (u.role !== 'admin' && uid !== u.uid) fail('مش مسموح — اللي سجّله أو المدير بس.'); };
@@ -3693,18 +4037,42 @@ const OPSMock = (() => {
       else if (a === 'st.add') { const x = it(b.item); D.stock.push({ id: id('R'), code: x.code, name: x.name, dir: b.dir === 'plus' ? 'زيادة' : 'نقص', qty: b.qty, note: b.note || '', uid: u.uid, by: u.name, at, st: 'مفتوح', stAt: '', stBy: '' }); }
       else if (a === 'st.done') { const s = D.stock.find(x => x.id === b.id); s.st = b.undo ? 'مفتوح' : 'اتعدّل'; s.stAt = b.undo ? '' : at; s.stBy = b.undo ? '' : u.name; }
       else if (a === 'st.del') { const s = D.stock.find(x => x.id === b.id); own(u, s.uid); s.st = 'ملغي'; }
+      else if (a === 'oe.add') { if (!b.order) fail('اكتب رقم الطلبية.'); D.oes.push({ id: id('E'), order: b.order, driver: digits(b.driver), date: b.date, due: addDays(b.date, 7), items: b.items, note: b.note || '', uid: u.uid, by: u.name, at, st: 'مفتوح', ref: '', drsBy: '', drsAt: '', closeBy: '', closeAt: '', photo: b.photo ? 'https://drive.google.com/' : '' }); }
+      else if (a === 'oe.drs') { const o = D.oes.find(x => x.id === b.id); if (b.undo) Object.assign(o, { st: 'مفتوح', ref: '', drsBy: '', drsAt: '' }); else Object.assign(o, { st: 'اترفع', ref: b.ref || '', drsBy: u.name, drsAt: at }); }
+      else if (a === 'oe.close') { const o = D.oes.find(x => x.id === b.id); if (b.undo) Object.assign(o, { st: o.ref || o.drsAt ? 'اترفع' : 'مفتوح', closeBy: '', closeAt: '' }); else Object.assign(o, { st: 'اتقفل', closeBy: u.name, closeAt: at }); }
+      else if (a === 'oe.del') { const o = D.oes.find(x => x.id === b.id); own(u, o.uid); o.st = 'ملغي'; }
       else fail('?');
       return { ops: state(u) };
     }
   };
 })();
 {
-  const mc3 = Mock.call, OPS_A = /^(ops\.|note\.|item\.|sh\.|cu\.|st\.)/;
+  const mc3 = Mock.call, OPS_A = /^(ops\.|note\.|item\.|sh\.|cu\.|st\.|oe\.)/;
   Mock.call = function (a, b) {
     if (OPS_A.test(a)) { const u = S.B && S.B.me; if (!u) throw new Error('AUTH'); return Object.assign({ ok: true }, OPSMock.call(a, b, u)); }
     const r = mc3.call(Mock, a, b);
     if (a === 'boot' && r.me) r.ops = OPSMock.boot(r.me);
     return r;
+  };
+}
+{   /* معاينة: تكرار وصفتي */
+  const mc4 = Mock.call, W = { files: [], items: {}, acts: {}, resp: null, kw: null, buf: {}, b64: {} };
+  Mock.call = function (a, b) {
+    if (!/^ws\./.test(a)) return mc4.call(Mock, a, b);
+    const u = S.B && S.B.me; if (!u || u.role === 'worker') throw new Error('مش مسموح.');
+    const seedR = [{ id: 'W1', label: 'تم الصرف سابقاً', color: '#D9D9D9', active: true }, { id: 'W2', label: 'العميل وافق على الصرف وسيتم التوصيل', color: '#C6EFCE', active: true }, { id: 'W3', label: 'العميل وافق على الصرف وسيتم الاستلام من الصيدلية', color: '#DDEBF7', active: true }, { id: 'W4', label: 'العميل لا يرغب بالتكرار', color: '#FCE4D6', active: true }, { id: 'W5', label: 'العميل خارج نطاق الصيدلية', color: '#FFF2CC', active: true }, { id: 'W6', label: 'الوصفة منتهية', color: '#FFC7CE', active: true }];
+    const st = () => ({ ws: { files: W.files.slice().reverse(), responses: W.resp || seedR, kw: W.kw || ['dexcom', 'freestyle', 'libre', 'insulin', 'lantus', 'toujeo', 'tresiba', 'novorapid', 'humalog', 'ryzodeg', 'mixtard'], days: { med: 25, long: 72 } } });
+    const now = () => { const p = rParts(Date.now()); return p.date + ' ' + String(Math.floor(p.min / 60)).padStart(2, '0') + ':' + String(p.min % 60).padStart(2, '0'); };
+    if (a === 'ws.state') return Object.assign({ ok: true }, st());
+    if (a === 'ws.data') return { ok: true, file: b.file, items: W.items[b.file] || [], acts: W.acts[b.file] || [] };
+    if (a === 'ws.upload') { const id = 'WF' + (W.files.length + 1); W.files.push({ id: id, name: b.fileName, by: u.name, at: now(), rx: new Set(b.rows.map(r => r.rx)).size, n: b.rows.length, sheet: b.sheet, hdr: b.hdr });
+      W.items[id] = b.rows.map(r => Object.assign({}, r, { due: r.last ? addDays(r.last, r.type === 'long' ? 72 : 25) : '' })); W.acts[id] = []; W.buf[id] = b._buf; W.b64[id] = b.file; return Object.assign({ ok: true, file: id }, st()); }
+    if (a === 'ws.act') { const r = (W.resp || seedR).find(x => x.id === b.resp); const x = { id: 'WA' + Date.now(), rx: b.rx, nid: b.nid, resp: r.id, label: r.label, note: b.note || '', uid: u.uid, name: u.name, at: now(), state: 'ok' }; W.acts[b.file].push(x); return { ok: true, act: x }; }
+    if (a === 'ws.undo') { Object.values(W.acts).forEach(l => l.forEach(x => { if (x.id === b.id) x.state = 'void'; })); return { ok: true, undone: b.id }; }
+    if (a === 'ws.resp') { W.resp = b.responses.map((r, i) => Object.assign({}, r, { id: r.id || 'W' + (i + 10) })); return Object.assign({ ok: true }, st()); }
+    if (a === 'ws.kw') { W.kw = String(b.kw).split(/[,\n،]+/).map(s => s.trim().toLowerCase()).filter(Boolean); return Object.assign({ ok: true }, st()); }
+    if (a === 'ws.file') { const f = W.files.find(x => x.id === b.file); return { ok: true, name: f.name, sheet: f.sheet, hdr: f.hdr, rows: W.items[b.file].map(r => [r.row, r.rx]), acts: W.acts[b.file], responses: W.resp || seedR, file: W.b64[b.file] }; }
+    throw new Error('?');
   };
 }
 
@@ -3745,7 +4113,7 @@ function viewToday() {
   if (!sh) h += '<div class="card" style="display:grid;gap:10px"><h3>إنت في أنهي شيفت النهارده؟</h3><div class="pills">' + phShifts().map(s => '<button data-act="setShift" data-shift="' + s.id + '">' + esc(s.name) + ' <span class="muted small">' + esc(s.start) + '</span></button>').join('') + '</div></div>';
   h += '<section class="sect"><div class="sect-h"><h2>مهامي النهارده</h2><p>' + (sh ? esc(shiftName(sh)) : '') + '</p></div><div class="list">' +
     (mine.length ? sortInst(mine).map(i => taskCard(i, { showShift: true })).join('') : '<div class="empty">مفيش مهام ليك دلوقتي</div>') + '</div></section>';
-  h += notesCard();
+  h += oeTodayBlock() + notesCard();
   const byShift = {};
   all.filter(i => i.t.cat === 'pharmacist' && i.shift !== '-').forEach(i => { (byShift[i.shift] = byShift[i.shift] || []).push(i); });
   const order = B().shifts.filter(s => s.active && byShift[s.id] && s.id !== sh);
@@ -3764,7 +4132,7 @@ function viewDash() {
     (missed.length > 3 ? '<details class="more" data-fold="missed"' + (S.folds.missed ? ' open' : '') + '><summary class="linkbtn">' + esc('الباقي (' + (missed.length - 3) + ')') + '</summary><div class="list">' + missed.slice(3).map(i => missedRow(i)).join('') + '</div></details>' : '') + '</section>';
   const myL = all.filter(isMine).concat(onceInst().filter(i => !i.entry || Date.now() - Date.parse(i.entry.at) < 3 * 864e5).filter(isMine));
   if (myL.length) h += '<section class="sect"><div class="sect-h"><h2>مهامي النهارده</h2></div><div class="list">' + sortInst(myL).map(i => taskCard(i, { showShift: true })).join('') + '</div></section>';
-  h += notesCard();
+  h += oeTodayBlock() + notesCard();
   const byShift = {};
   all.filter(i => i.t.cat === 'pharmacist').forEach(i => { const k = i.shift === '-' ? '-' : i.shift; (byShift[k] = byShift[k] || []).push(i); });
   let sh = B().shifts.filter(s => s.active && byShift[s.id]).map(s => shiftAcc(today, s.id, byShift[s.id], false)).join('');
@@ -3783,6 +4151,9 @@ function viewDash() {
    ============================================================ */
 const TGK = [['total', 'Total sales'], ['cas', 'Casurance'], ['nupco', 'Nupco'], ['diamond', 'Diamond'], ['gold', 'Gold'], ['silver', 'Silver'], ['own', 'Own brand']];
 const TG = { month: '', seg: 'kpi' };
+// 1.5: التحقيقات اللي بتتسجّل بالنسبة اللي السيستم بيديها (المتوقع آخر الشهر) — المبيعات = النسبة × التارجت × الأيام ÷ أيام الشهر
+const TG_PCT = ['total', 'cas', 'nupco', 'own'];
+function tgAmt(k, v, T, d, D) { const p = v ? v[k + 'Pct'] : null; return p != null && p !== '' && isFinite(+p) ? (+p / 100) * T * d / D : Number(v && v[k]) || 0; }
 const tgB = () => (S.B && S.B.tg) || { months: [], cps: [] };
 function tgMerge(r) { if (r && r.tg) S.B.tg = r.tg; }
 const money = n => (Math.round(Number(n) || 0)).toLocaleString('en-US');
@@ -3793,10 +4164,9 @@ function tgMonth(m) {
   const last = rec.days.slice().sort((a, b) => b.d - a.d)[0] || null, D = dimOf(m), d = last ? last.d : 0, R = Math.max(0, D - d);
   const rows = TGK.map(([k, l]) => {
     const T = Number(rec.targets[k]) || 0, v = last ? last.vals : {};
-    // Own brand: السيستم بيدي نسبة متوقعة = (المبيعات ÷ الأيام) ÷ (التارجت ÷ أيام الشهر) → المبيعات = النسبة × التارجت × الأيام ÷ أيام الشهر
-    const A = k === 'own' && v.ownPct != null ? (v.ownPct / 100) * T * d / D : Number(v[k]) || 0;
+    const A = tgAmt(k, v, T, d, D);
     const fc = d ? A / d * D : 0;
-    return { k, l, T, A, pct: T ? A / T : 0, fc, fcPct: T ? fc / T : 0, need: R ? Math.max(0, T - A) / R : Math.max(0, T - A), avg: d ? A / d : 0, ownPct: k === 'own' ? v.ownPct : null };
+    return { k, l, T, A, pct: T ? A / T : 0, fc, fcPct: T ? fc / T : 0, need: R ? Math.max(0, T - A) / R : Math.max(0, T - A), avg: d ? A / d : 0, sysPct: v[k + 'Pct'] != null && v[k + 'Pct'] !== '' ? v[k + 'Pct'] : null };
   }).filter(r => r.T > 0);
   return { rec, last, D, d, R, rows };
 }
@@ -3823,7 +4193,7 @@ function viewTargets() {
   if (rest.length) h += '<section class="sect"><div class="sect-h"><h2>باقي التحقيقات</h2></div><div class="tgminis">' + rest.map(r => tgMini(r, exp)).join('') + '</div></section>';
   setTimeout(() => { TG.seen['r' + TG.month] = 1; TG.seen['b' + TG.month] = 1; }, 1600);
   const hist = M.rec.days.slice().sort((a, b) => b.d - a.d);
-  h += foldHtml('سجل التحديثات', 'clock', '<div class="card feed">' + hist.map(x => '<div><time class="num">' + esc('يوم ' + x.d) + '</time><span>Total ' + money(x.vals.total) + ' · ' + esc(bare(x.by) + ' · ' + atL(x.at)) + '</span>' + (admin ? '<button class="linkbtn" data-act="tgDayDel" data-d="' + x.d + '">Delete</button>' : '') + '</div>').join('') + '</div>', hist.length);
+  h += foldHtml('سجل التحديثات', 'clock', '<div class="card feed">' + hist.map(x => '<div><time class="num">' + esc('يوم ' + x.d) + '</time><span>Total ' + money(tgAmt('total', x.vals, Number(M.rec.targets.total) || 0, x.d, M.D)) + ' · ' + esc(bare(x.by) + ' · ' + atL(x.at)) + '</span>' + (admin ? '<button class="linkbtn" data-act="tgDayDel" data-d="' + x.d + '">Delete</button>' : '') + '</div>').join('') + '</div>', hist.length);
   return h;
 }
 /* ---------- 1.4: داشبورد التحقيقات (حلقة التارجت + مبيعات كل يوم + حلقات صغيرة) ---------- */
@@ -3840,7 +4210,8 @@ function tgRing(pct, exp, size, opt) {
 }
 function tgDaily(M, tot) {   // مبيعات كل يوم من التحديثات (التحديث اللي بيغطي كذا يوم بيتقسم عليهم بالتساوي)
   const days = M.rec.days.slice().sort((a, b) => a.d - b.d), per = {}; let prevD = 0, prevV = 0;
-  days.forEach(x => { const v = Number(x.vals.total) || 0, span = x.d - prevD; if (span > 0) for (let d = prevD + 1; d <= x.d; d++) per[d] = { v: Math.max(0, v - prevV) / span, avg: span > 1, span }; prevD = x.d; prevV = v; });
+  const TT = Number(M.rec.targets.total) || 0;
+  days.forEach(x => { const v = tgAmt('total', x.vals, TT, x.d, M.D), span = x.d - prevD; if (span > 0) for (let d = prevD + 1; d <= x.d; d++) per[d] = { v: Math.max(0, v - prevV) / span, avg: span > 1, span }; prevD = x.d; prevV = v; });
   const W = 340, H = 150, top = 18, base = 120, D = M.D, gap = 2, bw = (W - gap * (D - 1)) / D, vals = Object.values(per).map(x => x.v);
   const max = Math.max(tot.need, ...vals, 1) * 1.12, y = v => base - (v / max) * (base - top);
   let g = '<line x1="0" x2="' + W + '" y1="' + base + '" y2="' + base + '" stroke="var(--line)" stroke-width="1"/>';
@@ -3875,7 +4246,7 @@ function tgHero(M, tot) {
 function tgMini(r, exp) {
   const cls = tgCls(r), col = cls === 'ok' ? 'var(--ok)' : cls === 'warn' ? 'var(--gold-deep)' : 'var(--bad)';
   return '<article class="card tgmini ' + cls + '"><div class="tgm-ring">' + tgRing(r.pct, exp, 74, { w: 8, color: col, anim: !TG.seen['r' + TG.month] }) + '<b class="num">' + pctS(r.pct) + '</b></div>' +
-    '<div class="tgm-t"><b>' + r.l + '</b><span class="num">' + money(r.A) + ' <span class="muted">/ ' + money(r.T) + '</span></span>' + (r.k === 'own' && r.ownPct != null ? '<span class="chip">' + esc('السيستم ' + r.ownPct + '%') + '</span>' : '') +
+    '<div class="tgm-t"><b>' + r.l + '</b><span class="num">' + money(r.A) + ' <span class="muted">/ ' + money(r.T) + '</span></span>' + (r.sysPct != null ? '<span class="chip">' + esc('السيستم ' + r.sysPct + '%') + '</span>' : '') +
     '<span class="tgm-s ' + cls + '">' + ic(TG_ST[cls][0]) + esc('المتوقع ' + pctS(r.fcPct)) + '</span><span class="muted small">' + esc('المطلوب يومياً ' + money(r.need)) + '</span></div></article>';
 }
 
@@ -3902,14 +4273,15 @@ function sheetTg(sh) {
   if (sh.t === 'target') return '<div class="hd"><div style="display:grid;gap:3px"><h2>التارجت</h2><span class="muted small">' + esc(monthLbl(sh.month) + ' — بالريال') + '</span></div>' + X + '</div><div class="tgform">' +
     TGK.map(([k, l]) => '<label class="tgf"><span>' + l + '</span><input class="num" data-tgv="' + k + '" inputmode="decimal" value="' + esc(sh.v[k] != null ? sh.v[k] : '') + '" placeholder="0"></label>').join('') + '</div><button class="btn ok block" data-act="tgSaveTarget">' + ic('check') + 'Save</button>';
   if (sh.t === 'day') {
-    const M = tgMonth(sh.month), T = M.rec.targets, D = M.D, d = +sh.d || 1, own = Number(sh.v.ownPct), ownA = isFinite(own) && sh.v.ownPct !== '' ? own / 100 * (Number(T.own) || 0) * d / D : null;
-    return '<div class="hd"><div style="display:grid;gap:3px"><h2>تحديث المبيعات</h2><span class="muted small">' + esc(monthLbl(sh.month) + ' — المبيعات من أول الشهر') + '</span></div>' + X + '</div>' +
-      '<div class="oqty"><span>المبيعات دي عن كام يوم؟</span><div class="qty"><button data-act="tgD" data-d="-1">−</button><input class="num" data-tgv="days" inputmode="numeric" value="' + d + '"><button data-act="tgD" data-d="1">+</button></div><span class="muted small">' + esc('من ' + D) + '</span></div>' +
+    const M = tgMonth(sh.month), T = M.rec.targets, D = M.D, d = +sh.d || 1;
+    const pctF = ([k, l]) => '<label class="tgf"><span>' + l + ' % <em>' + (T[k] ? esc('النسبة اللي السيستم بيديها · تارجت ' + money(T[k])) : 'سجّل التارجت الأول') + '</em></span><input class="num" data-tgv="' + k + 'Pct" inputmode="decimal" value="' + esc(sh.v[k + 'Pct'] != null ? sh.v[k + 'Pct'] : '') + '" placeholder="%"></label>' +
+      '<p class="tgcalc" id="calc-' + k + '">' + esc(tgCalcTxt(k, sh, M)) + '</p>';
+    return '<div class="hd"><div style="display:grid;gap:3px"><h2>تحديث المبيعات</h2><span class="muted small">' + esc(monthLbl(sh.month) + ' — من أول الشهر') + '</span></div>' + X + '</div>' +
+      '<div class="oqty"><span>التحديث ده عن كام يوم؟</span><div class="qty"><button data-act="tgD" data-d="-1">−</button><input class="num" data-tgv="days" inputmode="numeric" value="' + d + '"><button data-act="tgD" data-d="1">+</button></div><span class="muted small">' + esc('من ' + D) + '</span></div>' +
       '<p class="muted small">مثلاً لو بتسجّل النهارده تحقيقات لحد امبارح، اكتب رقم امبارح.</p><div class="tgform">' +
-      TGK.filter(([k]) => k !== 'own').map(([k, l]) => '<label class="tgf"><span>' + l + (T[k] ? '<em class="num">' + esc('تارجت ' + money(T[k])) + '</em>' : '') + '</span><input class="num" data-tgv="' + k + '" inputmode="decimal" value="' + esc(sh.v[k] != null ? sh.v[k] : '') + '" placeholder="0"></label>').join('') +
-      '<label class="tgf"><span>Own brand % <em>النسبة اللي السيستم بيديها</em></span><input class="num" data-tgv="ownPct" inputmode="decimal" value="' + esc(sh.v.ownPct != null ? sh.v.ownPct : '') + '" placeholder="%"></label></div>' +
-      (T.own ? '<p class="tgcalc" id="ownCalc">' + (ownA != null ? esc('يعني المبيعات الفعلية ≈ ' + money(ownA) + ' ريال') : 'اكتب النسبة وأنا أحسب المبيعات الفعلية') + '</p>' : '<p class="muted small">سجّل تارجت Own brand الأول علشان أحسب المبيعات من النسبة.</p>') +
-      '<button class="btn ok block" data-act="tgSaveDay">' + ic('check') + 'Save</button>';
+      TGK.filter(([k]) => TG_PCT.indexOf(k) > -1).map(pctF).join('') +
+      TGK.filter(([k]) => TG_PCT.indexOf(k) < 0).map(([k, l]) => '<label class="tgf"><span>' + l + (T[k] ? '<em class="num">' + esc('تارجت ' + money(T[k])) + '</em>' : '') + '</span><input class="num" data-tgv="' + k + '" inputmode="decimal" value="' + esc(sh.v[k] != null ? sh.v[k] : '') + '" placeholder="0"></label>').join('') +
+      '</div><button class="btn ok block" data-act="tgSaveDay">' + ic('check') + 'Save</button>';
   }
   if (sh.t === 'cp') {
     const c = sh.c, comp = c.kind === 'comp';
@@ -3933,6 +4305,11 @@ function sheetTg(sh) {
     '<p class="muted small">Share بيبعت الصورة لجروب الواتساب على طول من الموبايل. لو مش ظاهر، دوس على الصورة مطوّل واحفظها.</p>';
   return '';
 }
+function tgCalcTxt(k, sh, M) {
+  const T = Number(M.rec.targets[k]) || 0, p = sh.v[k + 'Pct'];
+  if (!T) return '';
+  return p !== '' && p != null && isFinite(+p) ? 'يعني المبيعات الفعلية ≈ ' + money(+p / 100 * T * (+sh.d || 1) / M.D) + ' ريال' : '';
+}
 function tgGrab() {
   const sh = S.sheet; if (!sh || sh.type !== 'tg') return;
   document.querySelectorAll('[data-tgv]').forEach(el => { if (el.dataset.tgv === 'days') sh.d = el.value; else sh.v[el.dataset.tgv] = el.value; });
@@ -3941,8 +4318,8 @@ function tgGrab() {
 }
 document.addEventListener('input', e => {
   const el = e.target, sh = S.sheet; if (!sh || sh.type !== 'tg' || !el.dataset) return;
-  if (el.dataset.tgv === 'ownPct' || el.dataset.tgv === 'days') { tgGrab(); const M = tgMonth(sh.month), T = Number(M.rec.targets.own) || 0, p = Number(sh.v.ownPct), x = document.getElementById('ownCalc');
-    if (x && T) x.textContent = tl(sh.v.ownPct !== '' && isFinite(p) ? 'يعني المبيعات الفعلية ≈ ' + money(p / 100 * T * (+sh.d || 1) / M.D) + ' ريال' : 'اكتب النسبة وأنا أحسب المبيعات الفعلية'); }
+  if (el.dataset.tgv && (/Pct$/.test(el.dataset.tgv) || el.dataset.tgv === 'days')) { tgGrab(); const M = tgMonth(sh.month);
+    TG_PCT.forEach(k => { const x = document.getElementById('calc-' + k); if (x) x.textContent = tl(tgCalcTxt(k, sh, M)); }); }
   if (el.dataset.cpq != null) { tgGrab(); const c = tgB().cps.find(x => x.id === sh.id), x = document.getElementById('cpTot'); if (x) x.textContent = tl('الإجمالي ' + money(c.items.reduce((s2, it) => s2 + (Number(sh.per[it[0]]) || 0), 0)) + ' ' + c.unit); }
 });
 document.addEventListener('change', async e => {
