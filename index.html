@@ -201,6 +201,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
 .pills{display:flex;flex-wrap:wrap;gap:6px}
 .pills button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:7px 13px;font:600 .82rem var(--f-body);cursor:pointer}
 .pills button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.wsmv{display:grid;gap:8px;padding:12px 14px}.wsmvrow{display:flex;gap:8px;align-items:center}.wsmvrow input{flex:1;min-width:0}
 .wsflt{margin-top:10px}.wsflt button b{opacity:.75;font-weight:700}.wsflt .add{padding:7px 10px;border-style:dashed}.wsflt .add .i{width:15px;height:15px;vertical-align:-3px}
 .backbtn{display:inline-flex;align-items:center;gap:4px;flex:none;border:0;border-radius:99px;background:var(--gold,#F5C25C);color:#0D1B2E;font:700 .82rem var(--f-body);padding:7px 12px 7px 10px;cursor:pointer;box-shadow:0 2px 8px rgb(0 0 0/.25)}
 .backbtn .i{width:17px;height:17px}[dir="rtl"] .backbtn .i,html:not([dir="ltr"]) .backbtn .i{transform:scaleX(-1)}[dir="ltr"] .backbtn .i{transform:none}
@@ -591,7 +592,7 @@ a.home{display:block;flex:none;border-radius:12px}
    حط رابط الـ Web app بتاع Apps Script هنا ↓ (من غيره التطبيق بيشتغل ببيانات تجريبية)
    ============================================================ */
 const API_URL = 'https://script.google.com/macros/s/AKfycbz9x4w2hm69_BxISE_oDXsy4R2Q4jKcUcDy9-U-B4e1TOu1T8nTRfqjGN_qvF-paaWI/exec';
-const APP_VERSION = '1.7';
+const APP_VERSION = '1.8';
 const NEMI_HOME = '/?pick';
 const LOGO = 'brand/icon-192.png';
 const logoImg = cls => '<img class="' + (cls || 'mark') + '" src="' + LOGO + '" alt="NEMI" onerror="this.outerHTML=\'<div class=&quot;mark&quot;>983</div>\'">';
@@ -1075,7 +1076,7 @@ function viewShifts() {
 }
 function viewMe() {
   const me = B().me;
-  return (me.role === 'worker' ? notifCard(me.uid, true) : '') + '<section class="card" style="display:grid;gap:12px"><div class="person" style="border:0;padding:0"><div class="av">' + esc(initials(me.name)) + '</div><div><div class="nm">' + esc(me.name) + '</div><div class="sub"><span>' + ROLE[me.role] + '</span><span class="ltr num">#' + esc(me.uid) + '</span></div></div><span></span></div>' +
+  return (me.role === 'worker' ? notifCard(me.uid, true) : staffNotifCard(me.uid)) + '<section class="card" style="display:grid;gap:12px"><div class="person" style="border:0;padding:0"><div class="av">' + esc(initials(me.name)) + '</div><div><div class="nm">' + esc(me.name) + '</div><div class="sub"><span>' + ROLE[me.role] + '</span><span class="ltr num">#' + esc(me.uid) + '</span></div></div><span></span></div>' +
     '<h3>تغيير الـ PIN</h3><div class="field"><label>الـ PIN الحالي</label><input id="pOld" class="pin" type="password" inputmode="numeric" maxlength="' + PIN_LEN + '" autocomplete="current-password"></div>' +
     '<div class="grid2"><div class="field"><label>الجديد</label><input id="pNew" class="pin" type="password" inputmode="numeric" maxlength="' + PIN_LEN + '" autocomplete="new-password"></div><div class="field"><label>تأكيد</label><input id="pNew2" class="pin" type="password" inputmode="numeric" maxlength="' + PIN_LEN + '" autocomplete="new-password"></div></div>' +
     '<button class="btn" data-act="changePin">' + ic('key') + 'Save</button></section>' +
@@ -1248,6 +1249,14 @@ function onPush(msg) {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') startSSE(); });
 
 /* ---- ربط إشعارات العامل (ntfy) ---- */
+function staffNotifCard(uid) {   // 1.7: تنبيهات الموبايل للصيادلة (الوصفات المترحّلة وغيرها)
+  if (!S.notif || S.notif.uid !== uid) { S.notif = { uid: uid, loading: true }; call('call.topic', { uid: uid }).then(r => { S.notif = Object.assign({ uid: uid }, r); rerender(); }).catch(e => { S.notif = { uid: uid, err: e.message }; rerender(); }); }
+  const t = S.notif;
+  return '<section class="card" style="display:grid;gap:10px"><h3>' + ic('bell') + ' تنبيهات على موبايلك</h3>' + (t.loading ? '<div class="spin"></div>' : t.err ? '<div class="err">' + esc(t.err) + '</div>' :
+    '<p class="muted small">علشان يوصلك تنبيه الوصفات المترحّلة في ميعادها حتى والتطبيق مقفول.</p><ol class="steps"><li>نزّل تطبيق <b>ntfy</b>: <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a></li>' +
+    '<li>افتحه ودوس <b>+</b>، واكتب اسم القناة ده بالظبط:<div class="topic ltr" data-act="copyTopic" data-t="' + esc(t.topic) + '">' + esc(t.topic) + '</div></li><li>دوس Subscribe واسمح بالإشعارات.</li></ol>' +
+    '<div class="actions"><button class="btn ghost" data-act="copyTopic" data-t="' + esc(t.topic) + '">' + ic('copy') + 'Copy</button><button class="btn gold" data-act="notifTest" data-uid="' + esc(uid) + '">' + ic('bell') + 'Test</button></div>') + '</section>';
+}
 function notifBodyWorker(t) {
   return '<ol class="steps"><li>نزّل تطبيق ntfy من Google Play. <a href="' + esc(t.store) + '" target="_blank" rel="noopener">الرابط</a></li>' +
     '<li>افتح التطبيق، اضغط +، واكتب اسم القناة ده بالظبط:<div class="topic ltr" data-act="copyTopic" data-t="' + esc(t.topic) + '">' + esc(t.topic) + '</div></li>' +
@@ -1558,6 +1567,7 @@ document.addEventListener('click', async e => {
     case 'tab': S.tab = D.tab === 'more' ? (S.lastIn.more || 'team') : (D.tab === 'today' && B().me.role !== 'worker' && S.lastIn.today && groupOf(S.tab, B().me.role) !== 'today' ? S.lastIn.today : D.tab); if (D.seg) S.teamSeg = D.seg; S.sheet = null; render(); window.scrollTo(0, 0); break;
     case 'refresh': await boot(); RF.loaded = ''; toast('Updated'); break;
     case 'navBack': if (!navBack()) render(); break;
+    case 'wsGoDue': { const L = (S.B && S.B.wsMv) || []; S.tab = 'refill'; RF.mod = 'ws'; WS.view = 'due'; WS.flt = ''; if (L[0] && L[0].file) WS.file = L[0].file; render(); window.scrollTo(0, 0); break; }
     case 'close': S.sheet = null; rerender(); break;
     case 'lStep': S.login.step = D.step; S.login.err = ''; if (D.step === 'id') S.login = { step: 'id', uid: S.login.uid }; render(); break;
     case 'sendCode': try { S.login.busy = true; render(); await call('auth.sendCode', { uid: S.login.uid }); S.login.sent = true; S.login.err = ''; } catch (er) { S.login.err = er.message; } S.login.busy = false; render(); break;
@@ -2169,10 +2179,12 @@ function wsRxList() {
     if (!o.phone && it.phone) o.phone = it.phone; if (!o.area && it.area) o.area = it.area;
     o.items.push(it); if (it.due && (!o.due || it.due < o.due)) o.due = it.due; if (it.last && (!o.last || it.last > o.last)) o.last = it.last;
   });
-  return Object.values(m).map(o => Object.assign(o, { urgent: !o.due }));
+  return Object.values(m).map(o => { Object.assign(o, { urgent: !o.due });
+    const a = wsLatest(o.rx); if (a && String(a.resp).indexOf('MV:') === 0) { o.moved = a.resp.slice(3); o.due = o.moved; o.urgent = false; }
+    return o; });
 }
 function wsLatest(rx) { let a = null; WS.acts.forEach(x => { if (x.rx === rx && x.state === 'ok' && (!a || x.at > a.at)) a = x; }); return a; }
-function wsSt(o) { const a = wsLatest(o.rx), r = a ? wsResp(a.resp) : null; return { a: a, color: r ? r.color : (a ? '#E0E0E0' : '') }; }
+function wsSt(o) { const a = wsLatest(o.rx), r = a ? wsResp(a.resp) : null; return { a: a, color: r ? r.color : (a && String(a.resp).indexOf('MV:') === 0 ? '#DCE6FA' : a ? '#E0E0E0' : '') }; }
 function wsPhone(p) { const d = String(p || '').replace(/\D/g, ''); if (d.length === 12 && d.indexOf('966') === 0) return '0' + d.slice(3); if (d.length === 9 && d[0] === '5') return '0' + d; return d; }
 
 function viewWs() {
@@ -2181,7 +2193,7 @@ function viewWs() {
   if (WS.file && WS.loaded !== WS.file) { wsLoad(WS.file); return '<div class="loading" style="min-height:30dvh"><div class="spin"></div></div>'; }
   const files = wsB().files;
   if (!files.length) return (admin ? wsAdmin() : '<div class="empty">لسه مفيش ملف وصفتي مرفوع.</div>');
-  const base = wsRxList(), today = calToday(), open = o => !wsSt(o).a, fl = wsFlts().find(f => f.id === WS.flt), all = fl ? base.filter(o => wsFltHit(o, fl)) : base;
+  const base = wsRxList(), today = calToday(), open = o => !wsSt(o).a || !!o.moved, fl = wsFlts().find(f => f.id === WS.flt), all = fl ? base.filter(o => wsFltHit(o, fl)) : base;
   const urg = all.filter(o => o.urgent && open(o)), due = all.filter(o => !o.urgent && o.due <= today && open(o)).sort((a, b) => a.due < b.due ? -1 : 1);
   const next = all.filter(o => !o.urgent && o.due > today && open(o)).sort((a, b) => a.due < b.due ? -1 : 1), done = all.filter(o => !open(o));
   const segs = [['urgent', 'عاجلة', urg.length], ['due', 'المستحقة', due.length], ['next', 'الجاية', next.length], ['done', 'اتسجّل', done.length]].concat(admin ? [['admin', 'الإدارة', 0]] : []);
@@ -2222,7 +2234,9 @@ function sheetWs(sh) {
   h += '<div class="card" style="display:grid;gap:4px;padding:12px 14px"><div class="sect-h"><h3>' + esc('الأصناف المطلوب صرفها (' + o.items.length + ')') + '</h3>' + (o.items.some(i => i.code) ? '<button class="btn ghost sm" data-act="wsCopy" data-t="' + esc(o.items.map(i => i.code).filter(Boolean).join('\n')) + '">' + ic('copy') + 'Copy codes</button>' : '') + '</div>' +
     o.items.map(i => '<div class="med"><span class="ds">' + esc(i.name || '—') + (i.type === 'long' ? ' <span class="chip">72</span>' : '') + '<br><span class="muted small">' + esc(i.last ? 'آخر صرف ' + rfDmy(i.last) + ' · مستحق ' + rfDmy(i.due) : 'مفيش تاريخ آخر صرف') + '</span></span><span class="cd num">' + esc(i.code) + '</span>' + (i.qty ? '<span class="qt num">× ' + esc(i.qty) + '</span>' : '') + '</div>').join('') + '</div>';
   h += '<div style="display:grid;gap:8px"><span class="lbl">الإجراء</span><div class="ropts">' + wsB().responses.filter(x => x.active !== false).map(x => '<button class="ropt" data-act="wsPick" data-r="' + esc(x.id) + '" aria-pressed="' + (sh.pick === x.id) + '" style="background:' + esc(x.color) + '"><i></i>' + esc(x.label) + '</button>').join('') + '</div>' +
-    '<textarea id="wsNote" placeholder="ملاحظة (اختياري)">' + esc(sh.note || '') + '</textarea><button class="btn ok block" data-act="wsSave"' + (sh.pick && !S.busy ? '' : ' disabled') + '>' + ic('check') + (S.busy ? 'Saving…' : 'Save') + '</button></div>';
+    '<textarea id="wsNote" placeholder="ملاحظة (اختياري)">' + esc(sh.note || '') + '</textarea><button class="btn ok block" data-act="wsSave"' + (sh.pick && !S.busy ? '' : ' disabled') + '>' + ic('check') + (S.busy ? 'Saving…' : 'Save') + '</button></div>' +
+    '<div class="card wsmv"><span class="lbl">ترحيل الوصفة لتاريخ تاني</span><p class="muted small">الوصفة هتستخبى لحد الميعاد، وبعدين ترجع في «المستحقة» ويوصل تنبيه لكل الصيادلة الساعة 10 الصبح.</p>' +
+    '<div class="wsmvrow"><input type="date" id="wsMvDate" min="' + addDays(calToday(), 1) + '" max="' + addDays(calToday(), 200) + '" value="' + esc(sh.mv || '') + '"><button class="btn sm" data-act="wsMove"' + (S.busy ? ' disabled' : '') + '>' + ic('clock') + 'Move</button></div>' + (sh.err ? '<p class="err">' + esc(sh.err) + '</p>' : '') + '</div>';
   if (hist.length) h += '<div class="feed">' + hist.map(a => { const can = a.state === 'ok' && (B().me.role === 'admin' || (a.uid === B().me.uid && Date.now() - Date.parse(a.at.replace(' ', 'T') + ':00+03:00') < 12 * 36e5));
     return '<div' + (a.state === 'void' ? ' style="opacity:.5;text-decoration:line-through"' : '') + '><time class="num">' + esc(atL(a.at)) + '</time><span style="flex:1"><b>' + esc(a.label) + '</b>' + (a.note ? ' — ' + esc(a.note) : '') + ' · ' + esc(bare(a.name)) + '</span>' +
       (can ? '<button class="linkbtn" data-act="wsUndo" data-id="' + esc(a.id) + '">Undo</button>' : '') + '</div>'; }).join('') + '</div>';
@@ -2359,6 +2373,15 @@ async function wsAct(a, D) {
     case 'wsOpen': S.sheet = { type: 'ws', k: D.k, pick: '', note: '' }; rerender(); break;
     case 'wsPick': S.sheet.note = ($('#wsNote') || {}).value || ''; S.sheet.pick = D.r; rerender(); break;
     case 'wsCopy': try { await navigator.clipboard.writeText(D.t); toast('Copied'); } catch (e) { toast('Copy failed'); } break;
+    case 'wsMove': {
+      const sh = S.sheet, o = wsRxList().find(x => x.key === sh.k); sh.note = ($('#wsNote') || {}).value || ''; sh.mv = ($('#wsMvDate') || {}).value || '';
+      if (!sh.mv) { sh.err = 'اختار التاريخ الجديد.'; rerender(); break; }
+      if (sh.mv <= calToday()) { sh.err = 'التاريخ لازم يكون بعد النهارده.'; rerender(); break; }
+      S.busy = true; rerender();
+      try { const r = await call('ws.move', { file: WS.file, rx: o.rx, nid: o.nid, date: sh.mv, note: sh.note }); if (r.act) WS.acts.push(r.act); S.busy = false; S.sheet = null; toast(r.queued ? QMSG : 'اترحّلت لـ ' + dateLbl(sh.mv, false)); rerender(); }
+      catch (e) { S.busy = false; sh.err = /غير معروف|unknown/i.test(e.message) ? 'حدّث كود Apps Script للنسخة 1.8 الأول.' : e.message; rerender(); }
+      break;
+    }
     case 'wsSave': {
       const sh = S.sheet, o = wsRxList().find(x => x.key === sh.k); sh.note = ($('#wsNote') || {}).value || ''; S.busy = true; rerender();
       try { const r = await call('ws.act', { file: WS.file, rx: o.rx, nid: o.nid, resp: sh.pick, note: sh.note }); if (r.act) WS.acts.push(r.act); S.busy = false; S.sheet = null; toast(r.queued ? QMSG : 'Saved · ' + (r.act ? r.act.label : '')); rerender(); }
@@ -4123,6 +4146,7 @@ const OPSMock = (() => {
     if (a === 'ws.data') return { ok: true, file: b.file, items: W.items[b.file] || [], acts: W.acts[b.file] || [] };
     if (a === 'ws.upload') { const id = 'WF' + (W.files.length + 1); W.files.push({ id: id, name: b.fileName, by: u.name, at: now(), rx: new Set(b.rows.map(r => r.rx)).size, n: b.rows.length, sheet: b.sheet, hdr: b.hdr });
       W.items[id] = b.rows.map(r => Object.assign({}, r, { due: r.last ? addDays(r.last, r.type === 'long' ? 72 : 25) : '' })); W.acts[id] = []; W.buf[id] = b._buf; W.b64[id] = b.file; return Object.assign({ ok: true, file: id }, st()); }
+    if (a === 'ws.move') { const x = { id: 'WA' + Date.now(), rx: b.rx, nid: b.nid, resp: 'MV:' + b.date, label: 'اترحّلت لـ ' + b.date.slice(8) + '/' + b.date.slice(5, 7), note: b.note || '', uid: u.uid, name: u.name, at: now(), state: 'ok' }; W.acts[b.file].push(x); return { ok: true, act: x }; }
     if (a === 'ws.act') { const r = (W.resp || seedR).find(x => x.id === b.resp); const x = { id: 'WA' + Date.now(), rx: b.rx, nid: b.nid, resp: r.id, label: r.label, note: b.note || '', uid: u.uid, name: u.name, at: now(), state: 'ok' }; W.acts[b.file].push(x); return { ok: true, act: x }; }
     if (a === 'ws.undo') { Object.values(W.acts).forEach(l => l.forEach(x => { if (x.id === b.id) x.state = 'void'; })); return { ok: true, undone: b.id }; }
     if (a === 'ws.resp') { W.resp = b.responses.map((r, i) => Object.assign({}, r, { id: r.id || 'W' + (i + 10) })); return Object.assign({ ok: true }, st()); }
@@ -4158,6 +4182,11 @@ function fmCompact(where) {
     list.map(m => { const st = fmStats(m), left = daysLeft(m);
       return '<button class="mrow" data-act="fmOpen" data-m="' + esc(m.id) + '"><span class="fmi sm">' + ic(FM_ICON[m.type] || 'check') + '</span><span class="mt"><b>' + esc(fmTitle(m)) + '</b><span class="muted small">' + esc(!fmStarted(m) ? 'تبدأ ' + dateLbl(m.from) : left === 0 ? 'آخر يوم' : 'باقي ' + left + ' يوم') + '</span>' + bar(st.done, st.total, st.done === st.total && st.total ? 'ok' : '') + '</span><span class="frac num">' + pct(st.done, st.total) + '%</span></button>'; }).join('') + '</div></section>';
 }
+function wsMvCard() {
+  const L = (S.B && S.B.wsMv) || []; if (!L.length || B().me.role === 'worker') return '';
+  const today = calToday(), n0 = L.filter(x => x.date === today).length;
+  return '<section class="sect"><button class="rxc" data-act="wsGoDue"><span class="strip" style="background:var(--gold-deep)"></span><span class="b"><b>' + esc('وصفتي: ' + L.length + ' وصفة مترحّلة ميعادها جه') + '</b><span class="sub"><span>' + esc(n0 ? n0 + ' ميعادها النهارده' : 'من أيام فاتت') + '</span></span></span><span class="amt">' + ic('next') + '</span></button></section>';
+}
 function viewToday() {
   const me = B().me, today = bizToday(), all = dayInst(today);
   const once = onceInst().filter(i => !i.entry || Date.now() - Date.parse(i.entry.at) < 3 * 864e5);
@@ -4170,7 +4199,7 @@ function viewToday() {
   if (!sh) h += '<div class="card" style="display:grid;gap:10px"><h3>إنت في أنهي شيفت النهارده؟</h3><div class="pills">' + phShifts().map(s => '<button data-act="setShift" data-shift="' + s.id + '">' + esc(s.name) + ' <span class="muted small">' + esc(s.start) + '</span></button>').join('') + '</div></div>';
   h += '<section class="sect"><div class="sect-h"><h2>مهامي النهارده</h2><p>' + (sh ? esc(shiftName(sh)) : '') + '</p></div><div class="list">' +
     (mine.length ? sortInst(mine).map(i => taskCard(i, { showShift: true })).join('') : '<div class="empty">مفيش مهام ليك دلوقتي</div>') + '</div></section>';
-  h += notesCard();
+  h += wsMvCard() + notesCard();
   const byShift = {};
   all.filter(i => i.t.cat === 'pharmacist' && i.shift !== '-').forEach(i => { (byShift[i.shift] = byShift[i.shift] || []).push(i); });
   const order = B().shifts.filter(s => s.active && byShift[s.id] && s.id !== sh);
@@ -4189,7 +4218,7 @@ function viewDash() {
     (missed.length > 3 ? '<details class="more" data-fold="missed"' + (S.folds.missed ? ' open' : '') + '><summary class="linkbtn">' + esc('الباقي (' + (missed.length - 3) + ')') + '</summary><div class="list">' + missed.slice(3).map(i => missedRow(i)).join('') + '</div></details>' : '') + '</section>';
   const myL = all.filter(isMine).concat(onceInst().filter(i => !i.entry || Date.now() - Date.parse(i.entry.at) < 3 * 864e5).filter(isMine));
   if (myL.length) h += '<section class="sect"><div class="sect-h"><h2>مهامي النهارده</h2></div><div class="list">' + sortInst(myL).map(i => taskCard(i, { showShift: true })).join('') + '</div></section>';
-  h += notesCard();
+  h += wsMvCard() + notesCard();
   const byShift = {};
   all.filter(i => i.t.cat === 'pharmacist').forEach(i => { const k = i.shift === '-' ? '-' : i.shift; (byShift[k] = byShift[k] || []).push(i); });
   let sh = B().shifts.filter(s => s.active && byShift[s.id]).map(s => shiftAcc(today, s.id, byShift[s.id], false)).join('');
